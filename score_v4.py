@@ -57,6 +57,16 @@ Usage: python3 score_v4.py <run-dir> [--legacy] [--out <path>]
 Reads <run-dir>/raw/<task>-<axis>.txt; default output
 <run-dir>/scores-rescore-v4.json (recorded scores.json and
 scores-rescore-v3.json files are never overwritten).
+
+Zero-task hard error (Grim Jr fix, 15 Dec 2026): on a fresh checkout
+with no task fixtures discoverable, the scorer scored zero tasks and
+exited 0 — a silent success that reads as a (terrible) result instead
+of the setup failure it is. main() now exits 3 with a clear error
+when no tasks are discovered, and likewise when no task has any
+reviewer output to score. score_run() itself is unchanged, so the
+regression gate's recorded figures cannot move. (score_v3.py shares
+the flaw but is the frozen v3 instrument — imported, never edited;
+the fix lives in the canonical v4 entry path only.)
 """
 import json
 import re
@@ -233,6 +243,24 @@ def main():
     if "--out" in sys.argv:
         out = Path(sys.argv[sys.argv.index("--out") + 1])
     result = score_run(run_dir, legacy=legacy)
+    # Zero-task hard error (Grim Jr, 15 Dec 2026): scoring nothing is
+    # a setup failure, never a result. Two shapes: no tasks were
+    # discovered at all (fresh checkout — the task fixtures are not
+    # under the scorer's ROOT), or tasks exist but not one axis of
+    # any task has reviewer output behind it (empty run dir).
+    if not result["tasks"]:
+        print("ERROR: zero tasks scored — no task fixtures were "
+              "discovered (the tasks/ tree is absent under the "
+              "scorer's ROOT). This is a setup failure, not a score; "
+              "nothing was written.", file=sys.stderr)
+        return 3
+    if not any(s == "ok" for r in result["tasks"].values()
+               for s in r["statuses"].values()):
+        print("ERROR: zero tasks scored — no reviewer outputs found "
+              f"under {run_dir}/raw (every axis is not_run / "
+              "call_failed / parse_failed). This is a setup failure, "
+              "not a score; nothing was written.", file=sys.stderr)
+        return 3
     total = result.pop("_total_filings")
     fieldless = result.pop("_fieldless_filings")
     if not legacy and total and fieldless == total:

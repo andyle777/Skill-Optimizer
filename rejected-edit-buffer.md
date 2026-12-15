@@ -321,3 +321,77 @@ below this line, dated, in the same format.)
 - **Deferred (unchanged, by design):** the grown paired
   certification board (fix-method audit, issue 3) — the release
   gate's certification instrument, not a build defect.
+
+### Independent-test fixes — 15 Dec 2026 (Grim Jr + Aether, landed)
+
+Two independent testers ran the published rig from fresh checkouts
+(Grim Jr at e3b54f8; Aether, installed as private skill-optimizer
+v1.0.0). Their findings below are LANDED as fixes at Andy's order,
+implemented and verified locally and staged into
+`~/workspace/skill-optimizer-release/` — not pushed; Andy's tap
+first.
+
+- **F-01 (Grim Jr) — vote.py crash on an omitted field: FIXED.**
+  Reproduction: the recorded task-4 patched-own probe reps (×3)
+  with `detail` stripped from every filing crashed vote.py —
+  `TypeError` in `score_v3.text_of`, because `aggregate()` built
+  the representative with `rep_filing.get(k)`, writing
+  `"detail": None` into it; a present-but-None key defeats the
+  `.get` defaults downstream, and the crash only fires on a
+  majority (kept) identity, whose representative gets scored.
+  Fix: the representative carries only keys present in the rep
+  filing — absent stays absent, so the evidence gate still judges
+  a missing citation as missing — and vote.py's local token
+  helpers tolerate explicit nulls. Regression: all five recorded
+  vote backtests (task-5 Groq ×5, task-3 own ×5, task-4 own ×5,
+  task-4 patched-Groq ×5, task-4 patched-own ×3) reproduce their
+  recorded post-vote figures exactly (aggregated, per-rep, kept /
+  abstain counts, votes, classes); the stripped repro now scores
+  the aggregate at 1.000 with both identities kept 3/3.
+- **F-02 (Grim Jr) — scorer silent success on zero tasks: FIXED
+  (v4 only).** Reproduction (simulated fresh checkout, empty
+  HOME): `score_v4.py` on an existing empty run dir scored zero
+  tasks and exited 0 with board_mean 0.0 — a setup failure dressed
+  as a result. Fix: `score_v4.main()` exits 3 with a clear stderr
+  error, writing nothing, when (a) no tasks are discovered, or
+  (b) no task has any axis with reviewer output behind it.
+  `score_run()` is untouched, so no recorded figure can move —
+  the full rescore-v4 gate re-ran PASS (0 failures) after the
+  change, and a real run (round-4 rep1) still scores 0.917 via
+  the CLI. Not applied to `score_v3.py`: it shares the flaw but
+  is the frozen v3 instrument (imported, never edited); the fix
+  lives in the canonical v4 entry path, noted in v4's header.
+- **F-03 (Aether) — check_brief.py stopped at the first failing
+  brief: FIXED.** Reproduction, her exact ordering test on a
+  truncated brief (Message Chains / Middle Man / Refused Bequest
+  removed, 9/12) plus a full brief: "trunc full" printed ONE
+  verdict, "full trunc" printed two — `all()` over a generator
+  short-circuited the batch, so the standing 12/12 pre-flight
+  claim only covered briefs before the first failure. Fix:
+  evaluate every brief, print a verdict per brief, exit non-zero
+  if any fails. Verified: both orderings now print two verdicts
+  and exit 1; the standing pre-flight on all six round-5
+  Standards briefs still PASSes 12/12, exit 0.
+- **F-04 (Grim Jr) — release repo not runnable from a fresh
+  checkout: FIXED by bundling.** The release now carries the
+  pruned code-review skill under `skill/` (SKILL.md +
+  references/smell-baseline.md) and one complete benchmark task
+  under `examples/` (task 1 — the anchor — with fixtures, diff,
+  briefs, ground truth, and Reforged Round 5 rep-1 recorded
+  outputs), plus `examples/run_example.py` and
+  `examples/README.md`. Verified from the release dir and again
+  from a copied checkout under an empty HOME: the example scores
+  task 1 at 1.000 in gate mode (2.0/2 credits, 0 FP, 0 excluded,
+  phantom check "verified"), exit 0. Supporting change:
+  check_brief.py falls back to the bundled baseline where no
+  live skill is installed — the live path still wins wherever it
+  exists, so rig behaviour is unchanged (same baseline sha).
+- **F-05 (Aether) — gate-mode trade + reproduction limit:
+  DOCUMENTED, no behaviour change.** The release README's
+  "Honest limits" and the variant doc's known limits now state
+  plainly: in gate mode an uncited filing is excluded before
+  scoring, so on a clean task uncited noise costs nothing (0.75
+  counted reads 1.0 excluded) — "a trade, not a crash"; and the
+  published rounds' run data is not in the repo, so the 0.917
+  board cannot be re-derived from the checkout alone — the
+  scripts and their gates are what reproduce.

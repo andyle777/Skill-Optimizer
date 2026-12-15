@@ -1,0 +1,31 @@
+diff --git a/src/interpreter.py b/src/interpreter.py
+index 8092e4f..d091ebc 100644
+--- a/src/interpreter.py
++++ b/src/interpreter.py
+@@ -1,10 +1,19 @@
+ """Mini interpreter core (fixed point)."""
+ 
++import math
++
+ 
+ class IrohRuntimeError(Exception):
+     pass
+ 
+ 
++_BUILTIN_IMPLS = {
++    "Sqrt": math.sqrt,
++    "Log": math.log,
++    "Exp": math.exp,
++}
++
++
+ class Interpreter:
+     def eval_binop(self, op, left, right):
+         if op == "DIV":
+@@ -18,4 +27,6 @@ class Interpreter:
+         raise IrohRuntimeError("Unknown operator %r" % op)
+ 
+     def call(self, name, args):
++        if name in _BUILTIN_IMPLS:
++            return _BUILTIN_IMPLS[name](*args)
+         raise IrohRuntimeError("%r is not callable" % name)

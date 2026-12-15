@@ -1,0 +1,52 @@
+You are a code-review sub-agent working in a fresh context. Review only the diff provided.
+
+Two-axis code review — SPEC axis only.
+Brief: Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. CLASS RULE (decisive): a behaviour the code attempts but performs incorrectly — a wrong comparison, wrong rounding, wrong condition or wrong value — is class "wrong", NEVER "missing", even when the requirement is only partially met. Class "missing" is reserved for behaviour that is absent entirely: no code attempts it at all. If your finding's own description says the code does something incorrectly, its class is "wrong". EVIDENCE RULE (decisive): every finding must cite its evidence in the "evidence" field — the exact code it rests on, quoted verbatim from the diff, with the file and line number in their fields. A finding about code that does not appear in the diff is invalid and must NOT be filed: if you cannot quote it, it is not a finding. For a finding that behaviour is absent ("missing"), the evidence field quotes the spec line requiring it and the detail names where in the diff the behaviour should have appeared.
+
+Originating spec:
+--- spec.md ---
+# Spec — math builtins
+
+Add three builtins callable from programs: `Sqrt(x)`, `Log(x)`, `Exp(x)`.
+
+Errors from builtins (for example `Sqrt` of a negative number, or `Log` of zero)
+must be reported as Iroh runtime errors, consistent with how other operations
+in the interpreter report failures.
+
+
+The change under review (unified diff, base -> changed):
+--- diff ---
+Binary files task-1-builtin-dispatch/base/src/__pycache__/interpreter.cpython-312.pyc and task-1-builtin-dispatch/changed/src/__pycache__/interpreter.cpython-312.pyc differ
+diff -ruN task-1-builtin-dispatch/base/src/interpreter.py task-1-builtin-dispatch/changed/src/interpreter.py
+--- task-1-builtin-dispatch/base/src/interpreter.py	2026-12-14 16:58:04.125504980 +0000
++++ task-1-builtin-dispatch/changed/src/interpreter.py	2026-12-14 16:58:04.127504980 +0000
+@@ -1,10 +1,19 @@
+ """Mini interpreter core (fixed point)."""
+ 
++import math
++
+ 
+ class IrohRuntimeError(Exception):
+     pass
+ 
+ 
++_BUILTIN_IMPLS = {
++    "Sqrt": math.sqrt,
++    "Log": math.log,
++    "Exp": math.exp,
++}
++
++
+ class Interpreter:
+     def eval_binop(self, op, left, right):
+         if op == "DIV":
+@@ -18,4 +27,6 @@
+         raise IrohRuntimeError("Unknown operator %r" % op)
+ 
+     def call(self, name, args):
++        if name in _BUILTIN_IMPLS:
++            return _BUILTIN_IMPLS[name](*args)
+         raise IrohRuntimeError("%r is not callable" % name)
+
+Respond with ONLY a JSON array (no prose, no markdown fences) of finding objects, each: {"defect": "<short name of the defect or smell>", "axis": "Spec", "class": "missing", "creep" or "wrong", "file": "<file path>", "line": "<line number in the changed file>", "evidence": "<the exact code the finding rests on, quoted verbatim>", "detail": "<one line: what and where>"}.
+If there are no findings, respond with exactly [].

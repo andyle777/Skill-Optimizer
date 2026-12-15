@@ -59,12 +59,12 @@ def norm_name(s):
 
 
 def tokens_of(f):
-    t = norm_name(f.get("defect", "") + " " + f.get("detail", ""))
+    t = norm_name((f.get("defect") or "") + " " + (f.get("detail") or ""))
     return set(t.split())
 
 
 def ident_tokens(f):
-    raw = (f.get("defect", "") + " " + f.get("detail", ""))
+    raw = (f.get("defect") or "") + " " + (f.get("detail") or "")
     return {w for w in re.findall(r"[A-Za-z][A-Za-z0-9_]*", raw)
             if "_" in w or re.search(r"[a-z][A-Z]", w)}
 
@@ -158,7 +158,7 @@ def aggregate(reps, task, axis):
     for i in range(len(free)):
         for j in range(i + 1, len(free)):
             fi, fj = free[i][1], free[j][1]
-            if Path(fi.get("file", "")).name != Path(fj.get("file", "")).name:
+            if Path(fi.get("file") or "").name != Path(fj.get("file") or "").name:
                 continue
             if ident_tokens(fi) & ident_tokens(fj):
                 union(i, j)
@@ -194,9 +194,17 @@ def aggregate(reps, task, axis):
                  # aggregate dropped both fields, so a voted run's filings
                  # reached scorer v4's evidence gate fieldless even though
                  # every underlying rep filing was anchored.
-                 "representative": {k: rep_filing.get(k) for k in
+                 # Grim Jr fix (15 Dec 2026): only keys PRESENT in the rep
+                 # filing are carried. Writing an absent field as None
+                 # crashed score_v3.text_of (its .get defaults never fire
+                 # on a present-but-None key) whenever a majority filing
+                 # omitted a field — e.g. detail — and would have hidden
+                 # the absence from the evidence gate besides. Absent
+                 # stays absent; the gate judges it as unanchored.
+                 "representative": {k: rep_filing[k] for k in
                                     ("defect", "axis", "class", "file",
-                                     "line", "evidence", "detail")}}
+                                     "line", "evidence", "detail")
+                                    if k in rep_filing}}
         entry["representative"]["class"] = modal_cls
         (kept if votes > n / 2 else abstain).append(entry)
     return kept, abstain

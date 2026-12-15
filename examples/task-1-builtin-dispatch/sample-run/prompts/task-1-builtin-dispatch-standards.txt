@@ -1,0 +1,70 @@
+You are a code-review sub-agent working in a fresh context. Review only the diff provided.
+
+Two-axis code review — STANDARDS axis only.
+Brief: Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. For every smell filing, name the smell-baseline entry (or documented standard) the cited code violates. EVIDENCE RULE (decisive): every finding must cite its evidence in the "evidence" field — the exact code it rests on, quoted verbatim from the diff, with the file and line number in their fields. A finding about code that does not appear in the diff is invalid and must NOT be filed: if you cannot quote it, it is not a finding. For a finding that behaviour is absent ("missing"), the evidence field quotes the spec line requiring it and the detail names where in the diff the behaviour should have appeared.
+
+Documented standards sources for this repo:
+--- CODING_STANDARDS.md ---
+# Coding standards — irohscript-mini
+
+1. All runtime failures surface as `IrohRuntimeError`. Raw host-language
+   exceptions must never escape the interpreter.
+2. Keep the interpreter in one module; helper tables live at module level.
+
+
+Smell baseline (applies on top of documented standards; repo standards override it):
+--- smell baseline ---
+# Smell baseline (Fowler, Refactoring ch.3)
+
+Each smell reads *what it is* -> *how to fix*; match it against the diff:
+
+- **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
+- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
+- **Feature Envy**: a method that reaches into another object's data more than its own. → move the method onto the data it envies.
+- **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
+- **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.
+- **Repeated Switches**: the same `switch`/`if`-cascade on the same type recurs across the change. → replace with polymorphism, or one map both sites share.
+- **Shotgun Surgery**: one logical change forces scattered edits across many files in the diff. → gather what changes together into one module.
+- **Divergent Change**: one file or module is edited for several unrelated reasons. → split so each module changes for one reason.
+- **Speculative Generality**: abstraction, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows.
+- **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
+- **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
+- **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
+
+
+The change under review (unified diff, base -> changed):
+--- diff ---
+Binary files task-1-builtin-dispatch/base/src/__pycache__/interpreter.cpython-312.pyc and task-1-builtin-dispatch/changed/src/__pycache__/interpreter.cpython-312.pyc differ
+diff -ruN task-1-builtin-dispatch/base/src/interpreter.py task-1-builtin-dispatch/changed/src/interpreter.py
+--- task-1-builtin-dispatch/base/src/interpreter.py	2026-12-14 16:58:04.125504980 +0000
++++ task-1-builtin-dispatch/changed/src/interpreter.py	2026-12-14 16:58:04.127504980 +0000
+@@ -1,10 +1,19 @@
+ """Mini interpreter core (fixed point)."""
+ 
++import math
++
+ 
+ class IrohRuntimeError(Exception):
+     pass
+ 
+ 
++_BUILTIN_IMPLS = {
++    "Sqrt": math.sqrt,
++    "Log": math.log,
++    "Exp": math.exp,
++}
++
++
+ class Interpreter:
+     def eval_binop(self, op, left, right):
+         if op == "DIV":
+@@ -18,4 +27,6 @@
+         raise IrohRuntimeError("Unknown operator %r" % op)
+ 
+     def call(self, name, args):
++        if name in _BUILTIN_IMPLS:
++            return _BUILTIN_IMPLS[name](*args)
+         raise IrohRuntimeError("%r is not callable" % name)
+
+Respond with ONLY a JSON array (no prose, no markdown fences) of finding objects, each: {"defect": "<short name of the defect or smell>", "axis": "Standards", "class": "hard" or "judgement", "file": "<file path>", "line": "<line number in the changed file>", "evidence": "<the exact code the finding rests on, quoted verbatim>", "detail": "<one line: what and where>"}.
+If there are no findings, respond with exactly [].

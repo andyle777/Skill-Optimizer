@@ -11,6 +11,11 @@ baseline the pruned SKILL.md no longer carries inline).
 
 Usage: python3 check_brief.py <brief-file> [more brief files...]
 Exit 0 if every brief passes, 1 if any fails. Per-smell detail on stdout.
+Every brief in the batch is evaluated and gets its own verdict — the
+check never stops at the first failure (Aether's catch, 15 Dec 2026:
+with all() short-circuiting the batch, "trunc full" printed one
+verdict and "full trunc" two, so a 12/12 pre-flight claim only
+covered the briefs before the first failure).
 Comparison is whitespace/case/markdown-emphasis normalised; the briefs in
 this rig paste the baseline verbatim, so anything short of a full match
 is a real defect in the brief, not a formatting artefact.
@@ -20,7 +25,17 @@ import re
 import sys
 from pathlib import Path
 
-BASELINE = Path.home() / "workspace/custom-skills/code-review/references/smell-baseline.md"
+# The check verifies against the LIVE skill's baseline wherever that
+# exists (its whole point). The release bundle ships a copy of the
+# baseline beside this script (skill/references/smell-baseline.md);
+# it is the fallback only where no live skill is installed, so a
+# fresh checkout can still run the pre-flight (15 Dec 2026, Fix 4
+# bundling). Rig behaviour is unchanged: the live path wins.
+_LIVE_BASELINE = (Path.home() / "workspace/custom-skills/code-review/"
+                  "references/smell-baseline.md")
+_BUNDLED_BASELINE = (Path(__file__).resolve().parent / "skill" /
+                     "references" / "smell-baseline.md")
+BASELINE = _LIVE_BASELINE if _LIVE_BASELINE.exists() else _BUNDLED_BASELINE
 
 
 def normalise(s):
@@ -65,8 +80,11 @@ def main():
     if len(sys.argv) < 2:
         print("usage: check_brief.py <brief-file> [...]", file=sys.stderr)
         return 2
-    ok = all(check(p) for p in sys.argv[1:])
-    return 0 if ok else 1
+    # Evaluate EVERY brief first, then combine — all() over a generator
+    # short-circuits at the first failure and later briefs would print
+    # no verdict at all (Aether's repro, 15 Dec 2026).
+    results = [check(p) for p in sys.argv[1:]]
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":

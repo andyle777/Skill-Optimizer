@@ -50,6 +50,8 @@ This variant is an implementation of `reforged-framework.md`: eight principles, 
 - Compounding unproven: live ledger has 1 entry.
 - Scoreboard is small (6 tasks, 11 expected findings) with a single-defect anchor task; real multi-file live reviews are the long-term evidence.
 - Payback, per the paper's own Table 9: pruning pays back over hundreds to thousands of runs. This variant's value so far is the validated method, the found defects, and the cheap test rig — not yet savings.
+- Gate-mode exclusion is a trade, not a free win (Aether, independent run, 15 Dec 2026): a filing failing scorer v4's evidence gate is excluded before scoring, so on a clean task uncited noise costs nothing — a task that would score 0.75 with the filing counted reads 1.0 with it excluded. Phantom protection is bought by not fining unanchored noise; legacy mode preserves the report-only behaviour for pre-D-01 sets.
+- The published board is not reproducible from the release repo alone: the rounds' raw run data is not in the repo, so the 0.917 cannot be re-derived from the checkout. The scripts and their gates are what reproduce — confirmed independently by Grim Jr and Aether from fresh checkouts; the release now bundles one complete task with recorded outputs (`examples/`) so the pipeline itself runs end-to-end.
 
 ## Amendment — 15 Dec 2026: decisive class rule in the Spec brief (Lens B)
 

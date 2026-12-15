@@ -111,6 +111,27 @@ passes per round, per-task scores identical between the rounds.
 - **Transfer is untested.** Results are for one skill, one board,
   and the routes exercised. Nothing here claims the numbers carry
   to other skills or other models.
+- **The evidence gate trades a fine for an exclusion.** In gate
+  mode, a filing that fails the evidence check is excluded before
+  scoring — it counts neither as a finding nor as a false
+  positive. So on a clean task, uncited noise costs nothing: a
+  task that would score 0.75 with the filing counted reads 1.0
+  with it excluded. That is a trade, not a crash (Aether's
+  framing, from her independent run of this rig): the gate buys
+  protection against phantom findings — defects invented about
+  code the reviewer never saw — at the price of not fining
+  unanchored noise. Legacy mode keeps the old behaviour (report,
+  never exclude) for runs whose reviewers were never asked for
+  citations.
+- **The published rounds cannot be re-derived from this repo.**
+  The run data behind the round reports — the raw reviewer
+  outputs and per-round prompts — is not included here, so the
+  0.917 board cannot be reproduced from this checkout alone.
+  What *is* reproducible is the machinery: the scorers, the vote,
+  the checks, and their regression gates, plus one complete
+  benchmark task with recorded outputs under `examples/`, which
+  runs end-to-end. Two independent testers (Grim Jr and Aether)
+  confirmed exactly this boundary from fresh checkouts.
 
 ## A note on the file names
 
