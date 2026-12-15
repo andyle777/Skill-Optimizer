@@ -395,3 +395,67 @@ first.
   published rounds' run data is not in the repo, so the 0.917
   board cannot be re-derived from the checkout alone — the
   scripts and their gates are what reproduce.
+
+### Independent-test fixes, second round — 15 Dec 2026 (Aether, landed)
+
+Aether's test of the pushed F-01…F-05 commit (c7db62c0) found
+two things she did not patch. Both are LANDED at Andy's order,
+implemented and verified locally and staged into
+`~/workspace/skill-optimizer-release/` — not pushed; Andy's tap
+first.
+
+- **F-06 (Aether) — score_v3.py silent success on zero tasks:
+  FIXED, entry point only (revises the v3 carve-out recorded
+  under F-02).** Reproduction, both shapes: (a) no tasks
+  discovered — the fresh-checkout shape; on her box the tasks/
+  tree is absent under the scorer's ROOT — scored zero tasks
+  and exited 0 with board_mean 0.0, result file written;
+  (b) an existing but empty run dir likewise exited 0
+  (board_mean 0.167 — task 5 scores 1.0 on no findings). F-02
+  had deliberately patched v4 only and left v3 frozen, so the
+  published bundle still carried the footgun in its historical
+  instrument. Fix: `score_v3.main()` now carries v4's identical
+  guard — exit 3, v4's exact error messages, nothing written —
+  in both shapes. `score_run()`, the GT matchers and the scheme
+  are untouched. Justification for breaching the freeze: the
+  freeze protects recorded scores; an empty-run exit guard
+  changes no score ever recorded, because every recorded run
+  scored >0 tasks. Regression (mandatory gate, new
+  `rescore-v3/run_gate.py`): the full legacy rescoring under v3
+  reproduces every recorded figure EXACTLY — 101 checks,
+  0 failures: all 7 recorded run sets (the rounds 1–3 boards
+  among them) per-task and board-mean, all 30 probe repeats,
+  all 5 D-01 vote backtests rebuilt from the saved probe
+  outputs, and both recorded v2→v3 movements. The rescore-v4
+  gate also re-ran PASS (0 failures) — no cross-effect.
+  Documentation: v3's header records the guard, and v4's header
+  no longer claims v3 is "never edited" (corrected in place;
+  docstring/comments only, no v4 behaviour change).
+- **F-07 (Aether) — check_brief.py baseline precedence shadows
+  the bundled example: FIXED (the example pins its baseline;
+  the rig default is unchanged).** Reproduction: with a 12-line
+  stub planted at the live baseline path (two invented smell
+  entries; the real file backed up first and restored
+  byte-identically — sha256 aea542ca2855… before and after),
+  the UNPINNED check of the bundled example's brief judged it
+  against the stub: 0/2 entries, VERDICT FAIL, exit 1 — while
+  the same brief passes 12/12 on a clean box. Her words:
+  "Your behaviour, my fixture." Fix: check_brief.py gains an
+  explicit baseline override — `--baseline <path>` or the
+  CHECK_BRIEF_BASELINE environment variable — outranking both
+  default paths; the precedence (override, then live, then
+  bundled) is documented in the script and in the release
+  README's Honest limits. `examples/run_example.py` now runs
+  the pre-flight itself, baseline pinned to the bundled copy
+  (skill/references/smell-baseline.md), before scoring, so the
+  example is self-contained. Verified: (a) clean-box run
+  (copied checkout, empty HOME) — pinned pre-flight 12/12,
+  task 1 scores 1.000, exit 0; (b) under the planted stub, the
+  pinned check passes 12/12 by flag, by environment variable,
+  and through run_example.py (score 1.000, exit 0), while the
+  unpinned check fails as above; (c) the rig's standing
+  pre-flight on all six round-5 Standards briefs still PASSes
+  12/12, exit 0, against the live baseline — and F-03's batch
+  property survives the new argument parser (both orderings
+  print two verdicts, exit 1; a nonexistent override exits 2
+  with a clear error, checking nothing).

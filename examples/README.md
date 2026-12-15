@@ -41,17 +41,31 @@ From the repository root:
 python3 examples/run_example.py
 ```
 
-It scores the sample outputs with `score_v4.py` in gate mode and
-prints the full result. Expected: **task-1-builtin-dispatch scores
-1.000** — 2.0 TP credits of 2 expected, 0 false positives, 0
-filings excluded by the evidence gate, phantom check `verified`
-(every filing's evidence quote is present in the material its
-reviewer was shown). The harness exits non-zero if the result
-differs. `check_brief.py` can be run against the bundled briefs the
-same way it gates a live round:
+It first pre-flights the bundled Standards brief with
+`check_brief.py`, then scores the sample outputs with
+`score_v4.py` in gate mode and prints the full result. Expected:
+**task-1-builtin-dispatch scores 1.000** — 2.0 TP credits of 2
+expected, 0 false positives, 0 filings excluded by the evidence
+gate, phantom check `verified` (every filing's evidence quote is
+present in the material its reviewer was shown). The harness
+exits non-zero if the result differs. `check_brief.py` can be
+run against the bundled briefs the same way it gates a live round:
 
 ```
 python3 check_brief.py examples/task-1-builtin-dispatch/prompts/task-1-builtin-dispatch-standards.txt
+```
+
+That manual command follows check_brief's default precedence —
+an explicit `--baseline` first, then a live skill's baseline
+where one exists, then the bundled copy — so on a machine with a
+stub or stale file at the live path it can fail on material this
+repo does not control. The harness does not inherit that:
+`run_example.py` pins its pre-flight to
+`skill/references/smell-baseline.md` by path. Pin a manual check
+the same way:
+
+```
+python3 check_brief.py --baseline skill/references/smell-baseline.md examples/task-1-builtin-dispatch/prompts/task-1-builtin-dispatch-standards.txt
 ```
 
 ## Scoring your own run

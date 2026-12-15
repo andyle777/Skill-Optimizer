@@ -25,6 +25,15 @@ Changes from v2 (matcher-only; scheme, classes, absorption unchanged):
 Regression gate: every saved run set re-scored v2 vs v3; the only
 movements are the two diagnosed filings above (scorer-v3-retune.md).
 
+Entry-point guard added later the same day (buffer F-06; Aether's
+catch on the published bundle): main() exits 3, writing nothing,
+when zero tasks are scored — the same silent success F-02 fixed in
+v4's entry path. The guard sits in main() only; score_run(), the
+matchers and the scheme are the v3 instrument unchanged, and the
+freeze's justification stands: every recorded run scored >0 tasks,
+so no recorded figure can move (re-verified in full by
+rescore-v3/run_gate.py after the change).
+
 Changes in v2 (from v1):
 - Widened matchers: broader keyword/synonym sets per defect identity, and
   text normalisation ("iroh runtime errors" -> "irohruntimeerror") so a
@@ -203,6 +212,27 @@ def main():
     if "--out" in sys.argv:
         out = Path(sys.argv[sys.argv.index("--out") + 1])
     result = score_run(run_dir)
+    # Zero-task hard error (buffer F-06, 15 Dec 2026; Aether's catch
+    # — the same silent success F-02 fixed in v4's entry path).
+    # Entry point only: score_run() and every matcher are untouched,
+    # so no recorded figure can move. Two shapes, with v4's messages
+    # and exit code: no tasks discovered (fresh checkout — the task
+    # fixtures are not under the scorer's ROOT), or tasks exist but
+    # not one axis of any task has reviewer output behind it (empty
+    # run dir). Nothing is written in either case.
+    if not result["tasks"]:
+        print("ERROR: zero tasks scored — no task fixtures were "
+              "discovered (the tasks/ tree is absent under the "
+              "scorer's ROOT). This is a setup failure, not a score; "
+              "nothing was written.", file=sys.stderr)
+        return 3
+    if not any(s == "ok" for r in result["tasks"].values()
+               for s in r["statuses"].values()):
+        print("ERROR: zero tasks scored — no reviewer outputs found "
+              f"under {run_dir}/raw (every axis is not_run / "
+              "call_failed / parse_failed). This is a setup failure, "
+              "not a score; nothing was written.", file=sys.stderr)
+        return 3
     result = {"scorer": "score_v3.py v3 (15 Dec 2026)", "run": sys.argv[1], **result}
     print(json.dumps(result, indent=2))
     out.write_text(json.dumps(result, indent=2))

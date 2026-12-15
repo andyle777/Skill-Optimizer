@@ -132,6 +132,23 @@ passes per round, per-task scores identical between the rounds.
   benchmark task with recorded outputs under `examples/`, which
   runs end-to-end. Two independent testers (Grim Jr and Aether)
   confirmed exactly this boundary from fresh checkouts.
+- **Which baseline a brief check uses.** `check_brief.py` chooses
+  its smell baseline in a fixed order: an explicit
+  `--baseline <path>` (or the `CHECK_BRIEF_BASELINE` environment
+  variable) first; then the live skill's baseline at
+  `~/workspace/custom-skills/code-review/references/smell-baseline.md`,
+  wherever that file exists; then the copy bundled here at
+  `skill/references/smell-baseline.md`. Live-before-bundled is
+  deliberate for the rig — the pre-flight exists to prove a brief
+  carries the baseline the installed skill actually ships — but
+  it means a stub or stale file at the live path silently shadows
+  the bundled copy. On Aether's machine her own 12-line stub sat
+  at the live path, and this bundle's example brief failed the
+  pre-flight there while passing on a clean machine — her words:
+  "Your behaviour, my fixture." The bundled example is therefore
+  self-contained: `run_example.py` pins its pre-flight to the
+  bundled baseline by path, so the example's result depends only
+  on files in this repo.
 
 ## A note on the file names
 

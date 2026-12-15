@@ -3,8 +3,10 @@
 
 Version 4 — 15 Dec 2026 (buffer item D-03 landed at Andy's tap; the
 landing standard's evidence condition was met by Reforged Round 4).
-Supersedes score_v3.py (v3), which stays untouched as the v3 record,
-as do score.py (v2) and every recorded scores file.
+Supersedes score_v3.py (v3), which stays the v3 record (its one
+later change is an entry-point guard, buffer F-06 — see the
+zero-task note below), as do score.py (v2) and every recorded
+scores file.
 
 What v4 adds — the ONLY behavioural change: an evidence gate in front
 of v3's matching. Matchers, GT, class logic, duplicate absorption and
@@ -64,9 +66,12 @@ exited 0 — a silent success that reads as a (terrible) result instead
 of the setup failure it is. main() now exits 3 with a clear error
 when no tasks are discovered, and likewise when no task has any
 reviewer output to score. score_run() itself is unchanged, so the
-regression gate's recorded figures cannot move. (score_v3.py shares
-the flaw but is the frozen v3 instrument — imported, never edited;
-the fix lives in the canonical v4 entry path only.)
+regression gate's recorded figures cannot move. (score_v3.py
+originally shared the flaw; F-02 left it there under the v3
+freeze, and F-06 — Aether's catch on the published bundle, same
+day — added the identical guard to v3's entry point only, its
+scoring semantics untouched and its full legacy rescoring gate
+re-verified.)
 """
 import json
 import re
@@ -74,7 +79,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import score_v3 as v3  # noqa: E402  (canonical v3; imported, never edited)
+import score_v3 as v3  # noqa: E402  (canonical v3; imported, not edited here)
 from check_evidence import filing_problems  # noqa: E402
 
 ROOT = v3.ROOT
