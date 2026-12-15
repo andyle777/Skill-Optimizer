@@ -1,7 +1,7 @@
 # Skill Optimizer
 
-**By Andy** — direction and design calls his; built and test-run with
-Samus, his AI agent.
+**By Andy and Samus** — Andy: direction and design; Samus: build
+and testing.
 
 A framework and test rig for optimising AI *skill files* — the
 instruction documents an agent loads to do a job — under honest
@@ -124,12 +124,9 @@ not branding.
 
 ---
 
-*Lineage, in one footnote: this work began as an attempt to
-replicate a published skill-optimisation method whose headline
-claims did not survive testing — zero independent uptake, a
-validation set too small to support its numbers, and a guard that
-counted the wrong currency. What survived the attempt was the
-problem statement. Everything else here — the framework, the rig,
-and every measurement in it — was built from first principles in
-response. This project shares nothing with that method but the
-problem it set out to solve.*
+*Inspiration: this project was inspired by **EfficientSkill**
+([arXiv:2611.19823](https://arxiv.org/abs/2611.19823)), the source
+of its core idea. The only thing that carried over intact is the
+main idea; nothing else was taken. Everything in this project —
+the framework, the rig, and every measurement in it — was built
+by Andy and Samus.*
