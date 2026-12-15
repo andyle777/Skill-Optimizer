@@ -1,0 +1,135 @@
+# Skill Optimizer
+
+**By Andy** — direction and design calls his; built and test-run with
+Samus, his AI agent.
+
+A framework and test rig for optimising AI *skill files* — the
+instruction documents an agent loads to do a job — under honest
+measurement. It grows a skill by repairing measured failures, prunes
+it only against a pre-declared accuracy guard, and refuses to report
+any number it cannot stand behind: every score carries its noise
+term, every cost is accounted net, and no efficiency claim is made
+that the ledger cannot support.
+
+The full framework is in `reforged-framework.md`. This README is the
+short version.
+
+## The eight principles
+
+1. **No anchor, no prune.** Compression is only ever applied to a
+   skill with a measured, passing baseline. Pruning from scratch
+   collapses; the guard needs something worth guarding.
+2. **A score without its noise is not a score.** Every figure
+   carries its denominator, its run count, and its known noise
+   sources. The accuracy floor is declared non-universal in
+   advance, and a marginal failure buys a repeat run, not a
+   rollback.
+3. **Route by measured reliability, per pass, per route.** Which
+   model runs a review pass is decided by that pass's measured
+   error profile, not by price or habit.
+4. **Make the error unfileable, don't tax it.** A recurring error
+   class is fixed by changing the instrument so the error cannot
+   be filed — decisive rules in the brief, evidence required for
+   every finding — rather than by fining it after the fact.
+5. **Aggregate before you trust a label.** A single run's label on
+   a contested finding is a sample, not a verdict. Passes run in
+   multiple independent reps; majority findings are kept,
+   non-majority findings go to an abstain list for a human-grade
+   look.
+6. **Edit like a training loop, not a rewrite.** Changes arrive as
+   small, bounded, individually gated edits. Rejected edits are
+   kept in a buffer and read before the next proposal, so a
+   rejected idea is never silently re-tried.
+7. **Account net, or don't claim.** No efficiency claim leaves
+   without four numbers: input cost, output cost, optimisation
+   cost, and the running break-even count. Gross compression
+   percentages are not savings.
+8. **Nothing self-applies.** Every adoption — a prune kept, a rule
+   patched, a result shared — is a human decision. The rig
+   proposes and measures; the human disposes.
+
+## The rig, and what is proven
+
+- **Warm-start pruning with the accuracy guard** — the test skill
+  was pruned 6,706 → 5,192 bytes (−22.6%) with no measured quality
+  loss, and has passed every scoreboard since (rounds 1–5).
+- **The class rule** — the project's central empirical finding,
+  stated plainly: *AI reviewers systematically mislabel behaviour
+  that code attempts but performs incorrectly as "missing" instead
+  of "wrong", on every route tested.* A single decisive rule in
+  the review brief — attempted-but-wrong is class "wrong", never
+  "missing"; "missing" is reserved for behaviour no code attempts
+  at all — eliminated the slip: 0 occurrences in 8 dedicated probe
+  runs, and the boundary's home task scored at full credit in
+  every rep of the final three rounds.
+- **Evidence-anchored briefs** — every filed defect must cite file,
+  line, and the code quoted verbatim; a finding about code the
+  reviewer was never shown is invalid by construction. In the two
+  final rounds, 38/38 and then 40/40 filings were fully anchored,
+  with **zero phantom filings** — and the one hallucination class
+  the rig was built to kill (a reviewer repeatedly inventing a
+  "missing import" for code outside the diff) has not recurred
+  since the rule landed.
+- **Majority vote with abstain** (`vote.py`) — backtests and two
+  live rounds agree on what it does: it repairs random label noise
+  and abstains one-off filings (net board effect +0.014 in both
+  live rounds), and it provably does *not* fix systematic errors —
+  which is why the evidence rule, not the vote, carries that load.
+- **Scorer v4 with the evidence gate** (`score_v4.py`) — duplicate
+  filings of one defect are absorbed to the best-credited filing;
+  in gate mode, filings that fail the evidence check are excluded
+  before matching. Adopted only after a 60-check regression gate
+  reproduced every previously recorded score exactly.
+- **Reference-integrity pre-flight** (`check_brief.py`) — a review
+  pass counts only if the brief it was sent provably contains the
+  full reference material; it has passed 12/12 on every brief
+  since adoption, and demonstrably fails a truncated brief.
+- **The rejected-edit buffer** (`rejected-edit-buffer.md`) — every
+  rejected, rolled-back, or deferred change, with its reason,
+  standing as a required read before any new edit is proposed.
+
+**Final confirmation:** two consecutive full-regime rounds
+(rounds 4 and 5, reports included) reproduced the same result —
+voted board mean **0.917** against a guard floor of **0.862**,
+single-run mean 0.903, zero parse failures across 36 reviewer
+passes per round, per-task scores identical between the rounds.
+
+## Honest limits
+
+- **Token savings are unproven.** The 22.6% figure is a size cut
+  to one skill file, not a measured token saving; this environment
+  has no tokenizer, so costs are recorded in words and bytes and
+  no token figure is invented. Whether the method pays back its
+  optimisation cost is a question the usage ledger answers over
+  time — it currently stands at one live entry.
+- **The scoreboard is a smoke test, not certification.** Six
+  tasks, eleven expected findings. It can detect catastrophic
+  regression and confirm stability; it cannot resolve differences
+  smaller than its noise term. A larger paired certification
+  board (300–500 findings) is designed in the audit record and
+  deliberately not built yet.
+- **Transfer is untested.** Results are for one skill, one board,
+  and the routes exercised. Nothing here claims the numbers carry
+  to other skills or other models.
+
+## A note on the file names
+
+The documents in this repository are the lab record of the build,
+kept under the names they were written with — the framework
+document, the variant specification, the test protocol, the round
+reports, the buffer. Their cross-references are part of the
+evidence trail and have not been mass-renamed for release. The
+project itself is **Skill Optimizer**; the file names are history,
+not branding.
+
+---
+
+*Lineage, in one footnote: this work began as an attempt to
+replicate a published skill-optimisation method whose headline
+claims did not survive testing — zero independent uptake, a
+validation set too small to support its numbers, and a guard that
+counted the wrong currency. What survived the attempt was the
+problem statement. Everything else here — the framework, the rig,
+and every measurement in it — was built from first principles in
+response. This project shares nothing with that method but the
+problem it set out to solve.*

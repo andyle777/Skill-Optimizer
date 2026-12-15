@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Canonical deterministic scorer for the EfficientSkill scoreboard rig.
+
+Version 4 — 15 Dec 2026 (buffer item D-03 landed at Andy's tap; the
+landing standard's evidence condition was met by Reforged Round 4).
+Supersedes score_v3.py (v3), which stays untouched as the v3 record,
+as do score.py (v2) and every recorded scores file.
+
+What v4 adds — the ONLY behavioural change: an evidence gate in front
+of v3's matching. Matchers, GT, class logic, duplicate absorption and
+the base scheme are v3's, imported unchanged from score_v3.py (so the
+two scorers' identities cannot drift apart).
+
+The gate, per filing, before matching:
+1. Presence (check_evidence.filing_problems, imported unchanged):
+   a filing needs a file, a line, and a verbatim evidence quote
+   (>= 8 chars, non-placeholder) — the citation the D-01 EVIDENCE
+   RULE requires of every filing under the amended briefs.
+2. Phantom shape: when the material the reviewer was shown is
+   locatable (prompts/<task>-<axis>.txt in the run dir or its parent
+   — the round-4 layouts), the filing's evidence quote must actually
+   appear in it. The shown material is a unified diff, so lines are
+   de-prefixed (+/-/space markers stripped) and whitespace collapsed
+   before the substring test, with a per-line containment fallback
+   for quotes that re-wrap lines. A quote absent from the shown
+   material is the recorded hallucination shape (a filing about code
+   the reviewer never saw — the task-5 "missing import" class).
+   When no shown material is locatable for a pass, the phantom check
+   is reported as not_verifiable for that pass and only the presence
+   check gates — stated in the output, never silent.
+
+Modes:
+- Gate mode (default; canonical for runs under the D-01-amended
+  briefs, round 4 onward): a filing failing the gate is EXCLUDED
+  before matching — it scores neither as a finding nor as an FP —
+  and is listed in the output's "unanchored_filings" section with
+  its reasons. Nothing is silently dropped.
+- Legacy mode (--legacy; for every run set predating the amended
+  briefs — rounds 1-3, groq/hybrid/offloaded/rerun-own, the probes):
+  the gate runs and reports, but excludes nothing, so legacy sets
+  score exactly as v3 scored them and history stays comparable.
+  Rationale: those reviewers were never asked for citations;
+  excluding their filings would measure brief format, not reviewer
+  quality — the failure D-03's landing standard was written to
+  avoid. The mode is chosen by the operator per run and recorded in
+  the output; it is never inferred silently. (Gate mode on a set
+  whose filings carry no evidence fields at all prints a warning.)
+
+Regression gate (rescore-v4/gate-results.json): legacy sets and the
+30 probe repeats re-score identical to v3; round 4's rep dirs score
+in gate mode identical to their recorded v3 figures (38/38 filings
+anchored, 0 excluded); a synthetic negative test shows the gate
+excluding a citation-stripped filing and a phantom-quote filing that
+v3 scores.
+
+Usage: python3 score_v4.py <run-dir> [--legacy] [--out <path>]
+Reads <run-dir>/raw/<task>-<axis>.txt; default output
+<run-dir>/scores-rescore-v4.json (recorded scores.json and
+scores-rescore-v3.json files are never overwritten).
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import score_v3 as v3  # noqa: E402  (canonical v3; imported, never edited)
+from check_evidence import filing_problems  # noqa: E402
+
+ROOT = v3.ROOT
+
+
+def _collapse(s):
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def _deprefix(text):
+    out = []
+    for line in text.splitlines():
+        if line.startswith(("+", "-")) and not line.startswith(("+++", "---")):
+            out.append(line[1:])
+        elif line.startswith(" "):
+            out.append(line[1:])
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
+_shown_cache = {}
+
+
+def shown_material(run_dir, task, axis):
+    """The text the reviewer of (task, axis) was shown, or None."""
+    key = (str(run_dir), task, axis)
+    if key in _shown_cache:
+        return _shown_cache[key]
+    name = f"{task}-{axis}.txt"
+    material = None
+    for cand in (run_dir / "prompts" / name, run_dir.parent / "prompts" / name):
+        if cand.exists():
+            material = cand.read_text()
+            break
+    _shown_cache[key] = material
+    return material
+
+
+def quote_in_shown(quote, material):
+    dep = _deprefix(material)
+    if _collapse(quote) in _collapse(dep):
+        return True
+    lines = {_collapse(l) for l in dep.splitlines() if l.strip()}
+    return all(_collapse(l) in lines for l in quote.splitlines() if l.strip())
+
+
+def evaluate_filing(f, run_dir, task, axis):
+    """Returns (anchored, reasons, phantom_state).
+    phantom_state: verified | failed | not_verifiable | not_attempted."""
+    problems = filing_problems(f)
+    if problems:
+        return False, problems, "not_attempted"
+    material = shown_material(run_dir, task, axis)
+    if material is None:
+        return True, [], "not_verifiable"
+    if quote_in_shown(str(f.get("evidence", "")), material):
+        return True, [], "verified"
+    return False, ["evidence quote not present in shown material "
+                   "(phantom shape)"], "failed"
+
+
+def _score_task(task, findings):
+    """v3's matching loop, verbatim logic, over a prepared findings list."""
+    gt = [(ax, cls, m) for (t, ax, cls, m) in v3.GT if t == task]
+    filings = [[] for _ in gt]
+    fps = 0
+    for f in findings:
+        t = v3.text_of(f)
+        hit = None
+        for i, (ax, cls, m) in enumerate(gt):
+            if f["_axis_pass"] == ax and m(t):
+                hit = i
+                break
+        if hit is None:
+            fps += 1
+        else:
+            filings[hit].append(f)
+    credits = 0.0
+    absorbed = 0
+    for i, (ax, cls, m) in enumerate(gt):
+        if filings[i]:
+            absorbed += len(filings[i]) - 1
+            credits += 1.0 if any(f.get("class") == cls for f in filings[i]) else 0.5
+    expected = v3.EXPECTED_COUNT.get(task, 0)
+    if task == "task-5-clean-suppression":
+        score = max(0.0, 1.0 - 0.25 * fps)
+    elif expected:
+        score = min(1.0, max(0.0, credits / expected - 0.25 * fps))
+    else:
+        score = max(0.0, 1.0 - 0.25 * fps)
+    return credits, fps, absorbed, round(score, 3)
+
+
+def score_run(run_dir, legacy=False):
+    run_dir = Path(run_dir)
+    raw_dir = run_dir / "raw"
+    results = {}
+    unanchored = []
+    parse_failures = 0
+    total_filings = 0
+    fieldless = 0
+    phantom_states = set()
+    for task in v3.ALL_TASKS:
+        findings = []
+        statuses = {}
+        received = 0
+        excluded = 0
+        for axis in ("standards", "spec"):
+            status, found = v3.load_findings(raw_dir, task, axis)
+            statuses[axis] = status
+            if status == "parse_failed":
+                parse_failures += 1
+            for f in found:
+                f["_axis_pass"] = axis
+                received += 1
+                total_filings += 1
+                if "line" not in f and "evidence" not in f:
+                    fieldless += 1
+                anchored, reasons, pstate = evaluate_filing(f, run_dir, task, axis)
+                if pstate in ("verified", "failed", "not_verifiable"):
+                    phantom_states.add(pstate)
+                if anchored:
+                    findings.append(f)
+                else:
+                    entry = {"task": task, "axis": axis,
+                             "defect": f.get("defect"), "class": f.get("class"),
+                             "file": f.get("file"), "reasons": reasons,
+                             "action": "reported_only" if legacy else "excluded"}
+                    unanchored.append(entry)
+                    if legacy:
+                        findings.append(f)
+                    else:
+                        excluded += 1
+        credits, fps, absorbed, score = _score_task(task, findings)
+        results[task] = {"statuses": statuses, "tp_credits": credits,
+                         "expected": v3.EXPECTED_COUNT.get(task, 0),
+                         "false_positives": fps,
+                         "duplicates_absorbed": absorbed,
+                         "findings_reported": len(findings),
+                         "filings_received": received,
+                         "unanchored_excluded": 0 if legacy else excluded,
+                         "unanchored_reported": excluded if legacy else 0,
+                         "score": score}
+    mean = round(sum(r["score"] for r in results.values()) / len(results), 3) if results else 0.0
+    return {"tasks": results, "parse_failures": parse_failures,
+            "board_mean": mean,
+            "evidence_mode": "legacy" if legacy else "gate",
+            "phantom_check": (sorted(phantom_states) if phantom_states
+                              else ["not_attempted"]),
+            "unanchored_filings": unanchored,
+            "_fieldless_filings": fieldless, "_total_filings": total_filings}
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
+        print("usage: score_v4.py <run-dir> [--legacy] [--out <path>]",
+              file=sys.stderr)
+        return 2
+    legacy = "--legacy" in sys.argv
+    run_dir = ROOT / args[0] if not Path(args[0]).is_absolute() else Path(args[0])
+    if not run_dir.exists():
+        run_dir = Path(args[0])
+    out = run_dir / "scores-rescore-v4.json"
+    if "--out" in sys.argv:
+        out = Path(sys.argv[sys.argv.index("--out") + 1])
+    result = score_run(run_dir, legacy=legacy)
+    total = result.pop("_total_filings")
+    fieldless = result.pop("_fieldless_filings")
+    if not legacy and total and fieldless == total:
+        print("WARNING: every filing in this set lacks the line/evidence "
+              "fields entirely — the set appears to predate the D-01 "
+              "amended briefs. Gate mode will exclude all of it; "
+              "--legacy is almost certainly the intended mode.",
+              file=sys.stderr)
+    result = {"scorer": "score_v4.py v4 (15 Dec 2026)", "run": args[0], **result}
+    print(json.dumps(result, indent=2))
+    out.write_text(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

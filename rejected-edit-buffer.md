@@ -1,0 +1,323 @@
+# Rejected-edit buffer — EfficientSkill Reforged rig
+
+Created 15 Dec 2026, harvested from SkillOpt's step buffer
+(`skillopt-harvest.md`, mechanism 4). This file records every edit,
+rule, routing choice, or method change this rig has **rejected,
+rolled back, superseded, or deferred**, with the score or evidence
+that decided it.
+
+**Standing rule:** this buffer is read before any new edit to the
+live skill, the brief templates, or the scorer is proposed. A proposal
+matching a buffered entry must name what has changed since the
+rejection — new evidence, a different mechanism, a bigger board — or
+it does not proceed. Each round report appends its own rejected /
+rolled-back / deferred items here.
+
+Entry format: what was proposed · when · decided by what evidence ·
+what replaced it (if anything).
+
+---
+
+## Seeded entries — from the trial record, 15 Dec 2026
+
+### R-01 · Pre-patch Spec brief class wording
+- **Proposed/standing:** Spec brief classes offered as "(a) requirements
+  missing or partial" alongside "(c) implemented but wrong", with no
+  rule for which governs a partially or incorrectly implemented
+  requirement.
+- **Rejected:** 15 Dec 2026 (Lens B). Evidence: 7 recorded
+  missing-vs-wrong boundary incidents across the trial, the offloaded
+  run, and rounds 1–2, on both routes (`reforged-probes.md`, scan
+  table). Each incident cost 0.5 credit or a −0.25 FP.
+- **Replaced by:** the decisive class rule in SPEC_BRIEF
+  (`groq-run/run_groq.py`) — attempted-but-incorrect is "wrong",
+  never "missing". Verified: 0 slips in 8 patched-brief runs.
+
+### R-02 · Hand score adjustments
+- **Proposed/standing:** correcting scores by hand after a run when
+  the scorer's strictness manufactured a wrong result (done once, at
+  Andy's order, for the offloaded run's task 1: 0.000 → 1.000;
+  adjusted board 0.792 → 0.958).
+- **Rejected as a standing practice:** 15 Dec 2026. A result that
+  needs a human edit to be true is not a measurement.
+- **Replaced by:** scorer v2's built-in duplicate absorption
+  (modification 1), which reproduces the adjusted figures
+  mechanically from the raw outputs. Scores are never hand-adjusted.
+
+### R-03 · Unpaced Groq routing
+- **Proposed:** run all Groq reviewer passes back-to-back with no
+  pacing (first Groq protocol run).
+- **Rejected:** 15 Dec 2026. Evidence: operational failure — HTTP 429
+  from call 7 onward, hard cap hit at 14 calls, only 6 of 12 passes
+  returned, task 6 never attempted (`groq-protocol-run.md`).
+- **Replaced by:** paced routing — strictly sequential, ≥40 s between
+  call starts, 60 s backoff, hard caps (variant §4). Paced runs since:
+  0 × 429 across rounds 1–2 and the probes.
+
+### R-04 · Universal α = 0.90 guard floor with single-run verdicts
+- **Proposed/standing:** the paper's floor applied universally; a
+  single run below the floor triggers rollback.
+- **Rejected as a rule:** 15 Dec 2026 (modification 3). Evidence: the
+  paper's own Gemma/SpreadsheetBench case — the 0.90 floor cost
+  accuracy (47.1% → 45.7%); loosening 5 points recovered 47.9%.
+- **Replaced by:** floor kept at 90% but declared non-universal; a
+  marginal single-run failure requires a repeated run before any
+  rollback decision.
+
+### R-05 · Per-run scorer copies
+- **Proposed/standing:** each run folder carried its own copy of the
+  scorer script.
+- **Rejected:** 15 Dec 2026 (modification 1). Divergent copies make
+  cross-run comparisons unauditable.
+- **Replaced by:** canonical `score.py` in this folder. The per-run
+  copies in `groq-run/`, `hybrid-run/`, `offloaded-run/`, `rerun-own/`
+  are frozen as part of their runs' records and are never edited.
+
+### R-06 · Seed-pruning (prune a skill from a short seed)
+- **Proposed:** EfficientSkill Phase 2 applied from scratch, without
+  a validated warm start.
+- **Rejected:** 15 Dec 2026, on the paper's own evidence — pruning
+  from scratch collapsed (20% validation vs 50% warm start; the
+  uptake research records the same collapse at 3.6% vs 72.5% on
+  Gemini/SpreadsheetBench).
+- **Replaced by:** warm-start only. The variant prunes skills already
+  proven in the field, never seeds.
+
+### R-07 · Groq reviewers on smell-heavy Standards passes
+- **Proposed:** route all Standards passes through Groq like the
+  other grunt passes.
+- **Rejected:** 15 Dec 2026. Evidence: task 2 (the smell-baseline
+  task) scored 0.167 and 0.417 under Groq vs 0.750 and 1.000 under
+  full-model reviewers, with the same wrong smell-instance target
+  twice — a reproduced targeting weakness, not noise.
+- **Replaced by:** the hybrid routing split (variant §4): task-2
+  Standards and task-5 Standards (suppression) run on own tokens;
+  Groq takes the remaining passes.
+
+### R-08 · Adjusting task 4's 0.750 in the offloaded-run adjustment
+- **Proposed:** extend Andy's task-1 score adjustment to task 4,
+  whose 0.750 in the offloaded run came from a classing slip.
+- **Rejected:** 15 Dec 2026, by Andy's deliberate decision
+  (`offloaded-protocol-run.md`, adjustment section): task 4's loss
+  was a genuine classing error by the reviewer, recorded as boundary
+  noise — not a scorer artefact. Only the scorer-manufactured zero
+  (task 1) was adjusted.
+- **Replaced by:** nothing. The 0.750 stands in the record.
+
+### R-09 · Lens A as Groq-repetition probes
+- **Proposed:** measure Groq's false-positive rate by repeating the
+  three FP-prone passes on Groq ×5 each.
+- **Rejected:** 15 Dec 2026, by Andy's redirect mid-run (stopped
+  after 7 Groq calls; outputs kept and scored). Andy's ruling: Lens A
+  runs on own tokens; Lens B becomes a fix, not a measurement.
+- **Replaced by:** own-tokens Lens A (×5 per pass) + fix-it Lens B
+  (`reforged-probes.md`). The redirect produced the audit's key
+  finding — FPs are pass-specific, not route-specific.
+
+---
+
+## Appended by rounds
+
+(Each round report adds its rejected / rolled-back / deferred items
+below this line, dated, in the same format.)
+
+### D-01 · Evidence-anchored judging + majority vote / abstain (audit fixes 1–2) — IMPLEMENTED (rig-side) 15 Dec 2026
+- **Proposed:** briefs gain a file/line/quote evidence requirement for
+  every filed defect; Groq-routed passes go 3× diversified with
+  majority vote and an abstain queue (`fix-method-audit.md`, issues
+  1–2).
+- **Deferred:** 15 Dec 2026. Andy's harvest order covered SkillOpt
+  only; these fixes are not SkillOpt mechanisms and were not part of
+  the integration. They await Andy's tap as their own amendment cycle
+  (and would consume most of its 4-edit budget).
+- **Revisit when:** Andy taps the audit fixes, or a round's FP count
+  makes the cost of waiting higher than the cost of the change.
+- **Resolution — IMPLEMENTED rig-side, 15 Dec 2026, at Andy's order**
+  (own tokens only, zero Groq calls, no board run, no live-skill or
+  scorer change; report: `d01-implementation.md`). (a) Evidence
+  anchoring landed in the brief templates (`groq-run/run_groq.py`):
+  an EVIDENCE RULE beside the Lens B class rule, and the
+  finding-object format gains `line` and `evidence` fields — a
+  finding about code outside the diff is unfileable by construction.
+  Scorer-side companion: `check_evidence.py` (standalone audit;
+  demonstrated anchored-pass / unanchored-flag on synthetic filings,
+  and flags all historical filings, which predate the fields — see
+  D-03 for the wiring proposal). (b) Majority vote landed as
+  `vote.py` (identity via score_v3's matchers; smell-baseline names
+  name-locked; strict majority kept with modal class; non-majority to
+  an abstain list) and was backtested on saved probe outputs only.
+  Vote results, per set (single-run FPs → post-vote FP): task-5 Spec
+  Groq ×5: reps [0,1,1,1,0] → **1 kept** (the "missing import" FP is
+  systematic — filed by a 3/5 majority — so the vote cannot drop it;
+  anchoring is its designated cure); task-3 Standards own ×5: reps
+  [1,1,2,3,2], 9 total → **2 kept + 1 abstained** (Speculative
+  Generality 5/5 and Divergent Change 3/5 survive as systematic;
+  Feature Envy 1/5 abstained); task-4 Spec own ×5: 0 → 0, TP 2.0;
+  task-4 Spec patched-Groq ×5: 0 → 0, and the class vote (wrong 4,
+  creep 1) repairs the residual creep mislabel — aggregate axis
+  score 1.000 vs single-run mean 0.950; task-4 Spec patched-own ×3:
+  0 → 0, 1.000. Net: the vote does what Principle 5 claims (random
+  label noise, one-off filings) and demonstrably does not do what it
+  disclaims (systematic FPs). Live exercise — a board run under the
+  amended briefs with 3× diversified Groq passes — has NOT happened
+  yet and needs Andy's tap plus Groq budget.
+
+### D-02 · Scorer matcher widening for task-1 Spec identity — RESOLVED, LANDED 15 Dec 2026 (proposed by Round 3)
+- **Proposed:** widen score.py's task-1 Spec identity matcher to
+  accept the "do not convert … raising ValueError instead" phrasing
+  family (and equivalents) for the builtin error-conversion defect.
+- **Deferred:** 15 Dec 2026. Round 3 diagnosis: Groq's Spec filing was
+  the right defect in the right class with the spec line quoted, but
+  fell outside the matcher's synonym set — scored as an FP, task 1
+  0.250, board 0.792 (`reforged-round-3.md` §2). The scorer was frozen
+  for the round by the harvest's scope, and R-02 bars hand-adjusting
+  the recorded score.
+- **Revisit when:** Andy taps it. Landing standard, per modification
+  1: the widened scorer must re-score every recorded run to its
+  recorded figures (except the single task-1 Spec filing it exists to
+  fix), verified before adoption.
+- **Resolution — LANDED as scorer v3 (`score_v3.py`), 15 Dec 2026, at
+  Andy's direct retune order** (own tokens only, zero Groq calls;
+  report: `scorer-v3-retune.md`; gate data: `rescore-v3/gate-results.json`).
+  The retune order widened the diagnosis from D-02's single filing to
+  the whole saved record; that diagnosis found exactly two instrument
+  recall failures — this entry's task-1 filing, and one more of the
+  same family: round 1's task-4 duplicate filing ("Zero discount
+  missing for subtotal == 100"), already classified in the probes'
+  incident table (#5) as the same defect, which v2 scored as an FP
+  instead of absorbing. v3 widens only those two matchers (task-1 Spec
+  conversion-failure family; task-4 threshold equality-at-boundary
+  family); class logic and identity anchors unchanged. Regression
+  gate over all 7 run sets + 30 probe repeats: **2 movements, both
+  diagnosed instrument errors with the filings quoted in the report,
+  zero unintended movements** — round 3 task 1 0.250 → 1.000 (mean
+  0.792 → 0.917, matching round 3's own predicted figure) and round 1
+  task 4 0.750 → 1.000 (mean 0.958 → 1.000), both as labelled
+  re-scores; the round reports and their recorded scores stand
+  unedited. Scope note: the second movement goes beyond D-02's
+  original single-filing wording — the retune order's gate standard
+  (every movement individually explained as a diagnosed instrument
+  error, or the widening is wrong) was applied and met, and the
+  deviation from D-02's narrower wording is recorded here and in
+  `scorer-v3-retune.md` §5 rather than passed over. v3 is canonical
+  in `test-protocol.md` from this date; `score.py` stays as the v2
+  record.
+
+### D-03 · Wire the evidence gate into canonical scoring — LANDED 15 Dec 2026 (scorer v4)
+- **Proposed:** a future scorer (v4) treats a filing without a usable
+  evidence citation (per `check_evidence.py`: file + line + verbatim
+  quote) as invalid — excluded before matching, and reported — rather
+  than letting it score as a finding or an FP.
+- **Why not landed with D-01:** every saved output in the rig predates
+  the `line`/`evidence` fields, so the gate flags 100% of historical
+  filings; there is no regression gate it could pass against the
+  recorded runs, and landing it silently would break comparability
+  with rounds 1–3 (the D-02 landing standard cannot be met on this
+  data). `score_v3.py` is untouched.
+- **Landing standard:** fresh runs under the D-01-amended briefs
+  first; the gate lands only when those runs show reviewers actually
+  supplying citations (so the gate bites on the hallucination class,
+  not on format non-compliance), and Andy taps it.
+- **Status update — 15 Dec 2026 (Reforged Round 4):** the landing
+  standard's evidence condition is now MET. Round 4 ran fresh under
+  the amended briefs (all 36 passes own tokens, zero Groq):
+  `check_evidence.py` over all 36 raw outputs — **38/38 filings
+  anchored, 0 unanchored** — and every filing's evidence quote was
+  verified present in the material its reviewer was shown
+  (0 phantom-shape filings; the task-5 "missing import" class did
+  not recur in any of the six task-5 passes). The wiring itself is
+  still NOT landed: it remains Andy's tap, now unblocked on
+  evidence. Record: `reforged-round-4.md` §4.
+- **Resolution — LANDED as scorer v4 (`score_v4.py`), 15 Dec 2026, at
+  Andy's tap** (given in voice ~18:47 AEDT, after Round 4; no new
+  reviewer runs, no Groq calls, no live-skill change). Both landing-
+  standard conditions verified and cited: (1) fresh runs under the
+  amended briefs — Round 4, 36 passes, 38/38 filings anchored, 0
+  phantom-shape filings (`reforged-round-4.md` §4); (2) Andy's tap.
+  Design: v4 imports v3's matchers/GT/class logic unchanged — the
+  gate is the only behavioural addition. Before matching, each
+  filing is checked for a usable citation (file + line + verbatim
+  quote, `check_evidence.filing_problems`) and, when the shown
+  material is locatable, for the phantom shape (quote absent from
+  what the reviewer was shown; diff markers de-prefixed, whitespace
+  collapsed). **Gate mode** (default; canonical for amended-brief
+  runs, round 4 onward) excludes a failing filing before matching
+  and lists it under `unanchored_filings` with its reasons.
+  **Legacy mode** (`--legacy`; all pre-D-01 sets) runs the check and
+  reports but excludes nothing, so history scores exactly as v3
+  scored it — chosen over excluding-with-a-legacy-column because
+  pre-D-01 reviewers were never asked for citations: excluding
+  their filings would measure brief format, not reviewer quality,
+  and break comparability with rounds 1–3 (the failure this item's
+  landing standard existed to avoid). One pipeline fix the wiring
+  required: `vote.py`'s representative filing dropped `line`/
+  `evidence` when synthesising aggregates, so a voted board would
+  have reached the gate fieldless despite anchored reps — the
+  representative now carries both fields (bounded edit, noted in
+  vote.py). Regression gate (`rescore-v4/gate-results.json`,
+  `rescore-v4/run_gate.py`): **PASS, five parts** — (A) 7 legacy run
+  sets identical to v3 per task and board; (B) 30/30 probe repeats
+  identical; (C) round 4 rep dirs in gate mode identical to recorded
+  v3 (boards 0.917 / 0.875 / 0.917, 0 unanchored); (D) voted board
+  0.917 both ways (recorded `voted/` under legacy mode, 12 aggregate
+  filings reported; rebuilt voted dir under gate mode, 0
+  unanchored, per-task identical); (E) negative test — a citation-
+  stripped filing and a phantom-quote filing ("missing import"
+  shape) that v3 scores as 2 FPs (board 0.833) are excluded by the
+  gate with their distinct reasons (board 0.917 restored) and
+  reported-not-excluded under legacy mode. `score_v3.py` untouched;
+  `test-protocol.md` names v4 canonical from this date.
+
+### Round 4 appends — 15 Dec 2026
+
+- **Rejected this round: nothing.** No edit to the live skill, the
+  briefs, or the scorer was proposed or landed. The round was a pure
+  exercise of the in-force regime (class rule + evidence rule + vote
+  + scorer v3) under a routing amendment.
+- **Routing amendment (Andy's order, this round):** zero Groq calls —
+  Groq ruled out of round 4 over its false positives and reserved
+  for other work; all 36 passes ran on own tokens. Recorded as a
+  round-specific amendment, not a standing routing change: the
+  variant §4 hybrid split is unchanged, and R-07's carve-outs stand.
+- **Deferred (unchanged, awaiting Andy):** D-03 wiring (evidence
+  condition now met — see the status update above); the grown
+  paired certification board (fix-method audit, issue 3).
+- **Noted, not proposed:** task 3's "Divergent Change" FP is now
+  confirmed systematic on the own-token route as well (3/3 reps,
+  kept by the vote as designed) — the same pass-specific class the
+  probes measured; and the task-1 Spec class boundary showed a
+  genuine interpretive split (all 3 reps "missing" vs GT "wrong",
+  on the stated ground that no conversion code exists at all). Both
+  are recorded in `reforged-round-4.md` for Andy's review; neither
+  is patched unilaterally.
+
+### Round 5 appends — 15 Dec 2026 (final confirmation round)
+
+- **Rejected this round: nothing. Hotfixes required: none.** The
+  round ran the in-force regime unchanged (class rule + evidence
+  rule + vote + scorer v4 gate mode) and surfaced no rig defect:
+  prompts byte-identical to round 4, pre-flight PASS 12/12 ×6,
+  vote aggregates carried `line`/`evidence` into gate mode with
+  0 exclusions, and the v4 regression gate re-ran PASS (0 failures)
+  with round 4's recorded figures unmoved. Per the round's hotfix
+  rule, reviewer-behaviour findings were reported, not patched.
+- **Routing ruling (Andy's order, repeated for this round):** zero
+  Groq calls — all 36 passes on own tokens. Recorded again as a
+  round-specific ruling; the variant §4 hybrid split is unchanged
+  on paper, and R-07's carve-outs stand.
+- **Noted, not proposed (carried forward, second round):** task 3's
+  "Divergent Change" FP (3/3, kept by the vote) and the task-1 Spec
+  class boundary (this round split "wrong" ×1 / "missing" ×2; the
+  vote's modal class held half credit). Both remain brief/framework
+  questions for Andy. A new one-off, abstained by the vote as
+  designed: task-2 Standards "Primitive Obsession" (1/3).
+- **Record correction noted (no edit made):** round 4's accounting
+  table prints a sent-words total of 22,086; its own per-pass rows
+  sum to 20,082, which is also round 5's exact total on identical
+  prompts. The per-pass figures agree across both rounds; only
+  round 4's total row is misstated. Historical reports are not
+  edited (R-02's spirit); the correction is recorded here and in
+  `reforged-round-5.md` §7.
+- **Deferred (unchanged, by design):** the grown paired
+  certification board (fix-method audit, issue 3) — the release
+  gate's certification instrument, not a build defect.
