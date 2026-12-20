@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Missing function validate_order0",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-1",
+    "evidence": "validate_order0(record): process one order record and return the result.",
+    "detail": "The module does not define validate_order0 as required by the spec."
+  },
+  {
+    "defect": "Missing function filter_order1",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-1",
+    "evidence": "filter_order1(record): process one order record and return the result.",
+    "detail": "The module does not define filter_order1 as required by the spec."
+  },
+  {
+    "defect": "Missing function price_order2",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-1",
+    "evidence": "price_order2(record): process one order record and return the result.",
+    "detail": "The module does not define price_order2 as required by the spec."
+  },
+  {
+    "defect": "Missing function merge_order3",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-1",
+    "evidence": "merge_order3(record): process one order record and return the result.",
+    "detail": "The module does not define merge_order3 as required by the spec."
+  },
+  {
+    "defect": "Missing function render_order4",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-1",
+    "evidence": "render_order4(record): process one order record and return the result.",
+    "detail": "The module does not define render_order4 as required by the spec."
+  },
+  {
+    "defect": "Missing function compute_order5",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-1",
+    "evidence": "compute_order5(record): process one order record and return the result.",
+    "detail": "The module does not define compute_order5 as required by the spec."
+  }
+]

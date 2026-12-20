@@ -1,0 +1,31 @@
+You are a code reviewer. Review the change below along the Spec axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- spec.md ---
+# Spec — invoice3
+
+The module must provide:
+- `check_parcel0(record)`: process one parcel record and return the result.
+- `format_parcel1(record)`: process one parcel record and return the result.
+- `validate_parcel2(record)`: process one parcel record and return the result.
+- `filter_parcel3(record)`: process one parcel record and return the result.
+- `apply_parcel4(record)`: process one parcel record and return the result.
+- `render_parcel5(record)`: process one parcel record and return the result.
+- `compute_parcel6(record)`: process one parcel record and return the result.
+- `merge_parcel7(record)`: process one parcel record and return the result.
+- `total_parcel8(record)`: process one parcel record and return the result.
+
+--- diff (base -> changed) ---
+--- a/src/invoice3.py
++++ b/src/invoice3.py
+@@ -1 +1,9 @@
+ """Module invoice3."""
++def compute_parcel6(record):
++    return record
++
++def merge_parcel7(record):
++    return record
++
++def total_parcel8(record):
++    return record

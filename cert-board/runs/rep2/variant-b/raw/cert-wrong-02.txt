@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "validate_record0: incorrect rounding",
+    "class": "SpecViolation",
+    "file": "src/report16.py",
+    "detail": "Uses math.floor to round down instead of required math.ceil to round up."
+  },
+  {
+    "defect": "format_record1: wrong exception type",
+    "class": "SpecViolation",
+    "file": "src/report16.py",
+    "detail": "Raises ValueError but the spec requires raising TypeError."
+  },
+  {
+    "defect": "apply_record2: skips last item",
+    "class": "SpecViolation",
+    "file": "src/report16.py",
+    "detail": "Returns items[:len(items)-1], omitting the last element; spec requires all items to be included."
+  },
+  {
+    "defect": "check_record3: discount applied after tax",
+    "class": "SpecViolation",
+    "file": "src/report16.py",
+    "detail": "Applies discount after adding tax ((price+tax)*(1-discount)), but spec requires discount before tax."
+  },
+  {
+    "defect": "compute_record4: incorrect cap value",
+    "class": "SpecViolation",
+    "file": "src/report16.py",
+    "detail": "Caps value at 50 instead of the required 100."
+  },
+  {
+    "defect": "render_record5: inclusive threshold",
+    "class": "SpecViolation",
+    "file": "src/report16.py",
+    "detail": "Returns True for amount == 50 (>= 50) but spec requires strictly greater than 50."
+  }
+]

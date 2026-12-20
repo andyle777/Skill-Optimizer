@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Missing implementation of merge_parcel0",
+    "class": "MissingFeature",
+    "file": "src/cart2.py",
+    "detail": "Spec requires function merge_parcel0(record) but it is not present."
+  },
+  {
+    "defect": "Missing implementation of apply_parcel1",
+    "class": "MissingFeature",
+    "file": "src/cart2.py",
+    "detail": "Spec requires function apply_parcel1(record) but it is not present."
+  },
+  {
+    "defect": "Missing implementation of validate_parcel2",
+    "class": "MissingFeature",
+    "file": "src/cart2.py",
+    "detail": "Spec requires function validate_parcel2(record) but it is not present."
+  },
+  {
+    "defect": "Missing implementation of filter_parcel3",
+    "class": "MissingFeature",
+    "file": "src/cart2.py",
+    "detail": "Spec requires function filter_parcel3(record) but it is not present."
+  },
+  {
+    "defect": "Missing implementation of check_parcel4",
+    "class": "MissingFeature",
+    "file": "src/cart2.py",
+    "detail": "Spec requires function check_parcel4(record) but it is not present."
+  },
+  {
+    "defect": "Missing implementation of price_parcel5",
+    "class": "MissingFeature",
+    "file": "src/cart2.py",
+    "detail": "Spec requires function price_parcel5(record) but it is not present."
+  }
+]

@@ -101,13 +101,21 @@ passes per round, per-task scores identical between the rounds.
   has no tokenizer, so costs are recorded in words and bytes and
   no token figure is invented. Whether the method pays back its
   optimisation cost is a question the usage ledger answers over
-  time — it currently stands at one live entry.
+  time — it stands at six entries (one live use, four transfer
+  runs, one board fix pass) and still records no proven saving.
 - **The scoreboard is a smoke test, not certification.** Six
   tasks, eleven expected findings. It can detect catastrophic
   regression and confirm stability; it cannot resolve differences
   smaller than its noise term. A larger paired certification
-  board (300–500 findings) is designed in the audit record and
-  deliberately not built yet.
+  board was built on 21 Dec 2026 (72 tasks, 344 planted findings,
+  six slices) and is being scored incrementally: as of the 21 Dec
+  fix pass, 114 of its 344 findings (33.1%) are live-scored at up
+  to 2 reps per arm, and its first paired result — anchored brief
+  vs plain brief, legacy mode, 24 paired tasks — favours the
+  anchored brief without reaching significance (+0.087, 95% CI
+  [−0.035, +0.206], p = 0.142). The unscored remainder awaits
+  reviewer budget (Groq free-tier daily caps); certification-grade
+  resolution is not claimed.
 - **Transfer is untested.** Results are for one skill, one board,
   and the routes exercised. Nothing here claims the numbers carry
   to other skills or other models.
@@ -122,7 +130,21 @@ passes per round, per-task scores identical between the rounds.
   code the reviewer never saw — at the price of not fining
   unanchored noise. Legacy mode keeps the old behaviour (report,
   never exclude) for runs whose reviewers were never asked for
-  citations.
+  citations. **Since 21 Dec 2026 the trade is priced on the face
+  of every score:** scorer v4 reports an exclusion rate (filings
+  excluded / filings received, per task and board-wide) beside
+  every gate-mode score, and the test protocol makes a gate-mode
+  score quoted without its exclusion rate an incomplete report.
+  The trade itself is unchanged — it is no longer silent.
+  **Later the same day, buffer item P-01 landed** (Andy's tap;
+  full gate re-run passed, no recorded score moved): the phantom
+  check now strips markdown backticks and asterisks from both the
+  quote and the shown material before testing containment, so a
+  faithful quote in stripped formatting anchors instead of being
+  excluded — on the certification board this took variant A's
+  exclusion rate from 0.447 to 0.355 (34 → 27 of 76 filings).
+  The remaining exclusion shapes are logged as buffer item P-03:
+  still excluded, still priced on the face of the score.
 - **The published rounds cannot be re-derived from this repo.**
   The run data behind the round reports — the raw reviewer
   outputs and per-round prompts — is not included here, so the

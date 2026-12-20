@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Missing function implementation",
+    "class": "MissingFunction",
+    "file": "src/ledger1.py",
+    "detail": "Function 'validate_order0' is not defined as required by spec."
+  },
+  {
+    "defect": "Missing function implementation",
+    "class": "MissingFunction",
+    "file": "src/ledger1.py",
+    "detail": "Function 'filter_order1' is not defined as required by spec."
+  },
+  {
+    "defect": "Missing function implementation",
+    "class": "MissingFunction",
+    "file": "src/ledger1.py",
+    "detail": "Function 'price_order2' is not defined as required by spec."
+  },
+  {
+    "defect": "Missing function implementation",
+    "class": "MissingFunction",
+    "file": "src/ledger1.py",
+    "detail": "Function 'merge_order3' is not defined as required by spec."
+  },
+  {
+    "defect": "Missing function implementation",
+    "class": "MissingFunction",
+    "file": "src/ledger1.py",
+    "detail": "Function 'render_order4' is not defined as required by spec."
+  },
+  {
+    "defect": "Missing function implementation",
+    "class": "MissingFunction",
+    "file": "src/ledger1.py",
+    "detail": "Function 'compute_order5' is not defined as required by spec."
+  }
+]

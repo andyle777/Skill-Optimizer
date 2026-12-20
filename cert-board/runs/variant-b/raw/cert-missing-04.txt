@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Missing function 'apply_parcel0'",
+    "class": "Missing Implementation",
+    "file": "src/report4.py",
+    "detail": "Spec requires apply_parcel0(record) to be implemented."
+  },
+  {
+    "defect": "Missing function 'price_parcel1'",
+    "class": "Missing Implementation",
+    "file": "src/report4.py",
+    "detail": "Spec requires price_parcel1(record) to be implemented."
+  },
+  {
+    "defect": "Missing function 'total_parcel2'",
+    "class": "Missing Implementation",
+    "file": "src/report4.py",
+    "detail": "Spec requires total_parcel2(record) to be implemented."
+  },
+  {
+    "defect": "Missing function 'check_parcel3'",
+    "class": "Missing Implementation",
+    "file": "src/report4.py",
+    "detail": "Spec requires check_parcel3(record) to be implemented."
+  },
+  {
+    "defect": "Missing function 'filter_parcel4'",
+    "class": "Missing Implementation",
+    "file": "src/report4.py",
+    "detail": "Spec requires filter_parcel4(record) to be implemented."
+  },
+  {
+    "defect": "Missing function 'format_parcel5'",
+    "class": "Missing Implementation",
+    "file": "src/report4.py",
+    "detail": "Spec requires format_parcel5(record) to be implemented."
+  }
+]

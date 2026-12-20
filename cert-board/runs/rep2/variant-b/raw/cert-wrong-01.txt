@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Uses >= 100 instead of > 100 as per spec",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "total_item0 should return amount > 100, but returns amount >= 100."
+  },
+  {
+    "defect": "Rounds down instead of rounding up",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "validate_item1 should return math.ceil(amount), but uses math.floor(amount)."
+  },
+  {
+    "defect": "Raises ValueError instead of KeyError",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "format_item2 should raise KeyError for an invalid record, but raises ValueError."
+  },
+  {
+    "defect": "Skips last item due to slicing",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "apply_item3 should process all items, but returns items[:len(items)-1], omitting the last item."
+  },
+  {
+    "defect": "Applies discount after tax instead of before tax",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "check_item4 should apply the discount before adding tax, but calculates (price + tax) * (1 - discount)."
+  },
+  {
+    "defect": "Caps at 1000 instead of 2000",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "compute_item5 should cap the value at 2000, but caps it at 1000."
+  }
+]

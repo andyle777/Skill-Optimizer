@@ -1,0 +1,34 @@
+[
+  {
+    "defect": "print statement in library code",
+    "class": "wrong",
+    "file": "src/planner55.py",
+    "line": "4",
+    "evidence": "print('debug:', record)",
+    "detail": "The function total_invoice0 prints debug information, violating the hard rule that prohibits print() in library code."
+  },
+  {
+    "defect": "bare except clause",
+    "class": "wrong",
+    "file": "src/planner55.py",
+    "line": "10",
+    "evidence": "except:",
+    "detail": "The validate_invoice1 function uses a bare except clause, which violates the hard rule against bare except statements."
+  },
+  {
+    "defect": "mutable default argument",
+    "class": "wrong",
+    "file": "src/planner55.py",
+    "line": "13",
+    "evidence": "def format_invoice2(record, seen=[]):",
+    "detail": "Using a mutable default argument 'seen=[]' violates the hard rule that disallows mutable default arguments."
+  },
+  {
+    "defect": "mutation of module-level global",
+    "class": "wrong",
+    "file": "src/planner55.py",
+    "line": "21",
+    "evidence": "COUNT += 1",
+    "detail": "The function apply_invoice3 modifies the global variable COUNT, violating the hard rule that prohibits mutation of module-level globals."
+  }
+]

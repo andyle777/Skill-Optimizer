@@ -1,0 +1,26 @@
+[
+  {
+    "defect": "Bare except",
+    "class": "BareExcept",
+    "file": "src/billing56.py",
+    "detail": "The function validate_parcel0 uses a bare except clause."
+  },
+  {
+    "defect": "Mutable default argument",
+    "class": "MutableDefaultArgument",
+    "file": "src/billing56.py",
+    "detail": "The function format_parcel1 has a mutable list as a default argument."
+  },
+  {
+    "defect": "Global variable mutation",
+    "class": "GlobalMutation",
+    "file": "src/billing56.py",
+    "detail": "The function apply_parcel2 modifies the global variable COUNT."
+  },
+  {
+    "defect": "Print statement in library code",
+    "class": "PrintInLibrary",
+    "file": "src/billing56.py",
+    "detail": "The function check_parcel3 contains a print statement."
+  }
+]

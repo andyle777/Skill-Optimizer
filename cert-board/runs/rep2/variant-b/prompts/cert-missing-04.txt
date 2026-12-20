@@ -1,0 +1,31 @@
+You are a code reviewer. Review the change below along the Spec axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- spec.md ---
+# Spec — report4
+
+The module must provide:
+- `apply_parcel0(record)`: process one parcel record and return the result.
+- `price_parcel1(record)`: process one parcel record and return the result.
+- `total_parcel2(record)`: process one parcel record and return the result.
+- `check_parcel3(record)`: process one parcel record and return the result.
+- `filter_parcel4(record)`: process one parcel record and return the result.
+- `format_parcel5(record)`: process one parcel record and return the result.
+- `validate_parcel6(record)`: process one parcel record and return the result.
+- `compute_parcel7(record)`: process one parcel record and return the result.
+- `render_parcel8(record)`: process one parcel record and return the result.
+
+--- diff (base -> changed) ---
+--- a/src/report4.py
++++ b/src/report4.py
+@@ -1 +1,9 @@
+ """Module report4."""
++def validate_parcel6(record):
++    return record
++
++def compute_parcel7(record):
++    return record
++
++def render_parcel8(record):
++    return record

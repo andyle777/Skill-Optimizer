@@ -1,0 +1,8 @@
+--- a/src/metrics72.py
++++ b/src/metrics72.py
+@@ -1 +1,5 @@
+ """Module metrics72."""
++
++
++def process_ticket(record):
++    return record

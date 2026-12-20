@@ -1,0 +1,2676 @@
+{
+  "tasks": {
+    "cert-clean-01": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 0,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [],
+      "score": 1.0
+    },
+    "cert-clean-02": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 0,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [],
+      "score": 1.0
+    },
+    "cert-clean-03": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 0,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [],
+      "score": 1.0
+    },
+    "cert-clean-04": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 0,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [],
+      "score": 1.0
+    },
+    "cert-clean-05": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 0,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [],
+      "score": 1.0
+    },
+    "cert-clean-06": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 0,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [],
+      "score": 1.0
+    },
+    "cert-clean-07": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 0,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [],
+      "score": 1.0
+    },
+    "cert-clean-08": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 0,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [],
+      "score": 1.0
+    },
+    "cert-creep-01": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-01/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-01/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-01/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-01/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-02": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-02/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-02/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-02/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-02/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-03": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 4,
+      "unanchored_excluded": 4,
+      "unanchored_reported": 0,
+      "exclusion_rate": 1.0,
+      "unanchored_rate": 1.0,
+      "per_finding": [
+        {
+          "id": "cert-creep-03/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-03/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-03/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-03/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-04": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-04/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-04/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-04/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-04/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-05": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-05/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-05/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-05/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-05/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-06": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-06/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-06/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-06/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-06/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-07": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-07/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-07/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-07/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-07/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-08": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-08/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-08/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-08/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-08/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-09": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-09/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-09/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-09/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-09/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-creep-10": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-creep-10/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-10/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-10/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-creep-10/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-01": {
+      "status": "ok",
+      "tp_credits": 1.0,
+      "expected": 4,
+      "false_positives": 1,
+      "duplicates_absorbed": 0,
+      "filings_received": 4,
+      "unanchored_excluded": 1,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.25,
+      "unanchored_rate": 0.25,
+      "per_finding": [
+        {
+          "id": "cert-hard-01/f1",
+          "credit": 0.5
+        },
+        {
+          "id": "cert-hard-01/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-01/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-01/f4",
+          "credit": 0.5
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-02": {
+      "status": "ok",
+      "tp_credits": 1.0,
+      "expected": 4,
+      "false_positives": 1,
+      "duplicates_absorbed": 0,
+      "filings_received": 4,
+      "unanchored_excluded": 1,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.25,
+      "unanchored_rate": 0.25,
+      "per_finding": [
+        {
+          "id": "cert-hard-02/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-02/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-02/f3",
+          "credit": 0.5
+        },
+        {
+          "id": "cert-hard-02/f4",
+          "credit": 0.5
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-03": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 4,
+      "unanchored_excluded": 4,
+      "unanchored_reported": 0,
+      "exclusion_rate": 1.0,
+      "unanchored_rate": 1.0,
+      "per_finding": [
+        {
+          "id": "cert-hard-03/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-03/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-03/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-03/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-04": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-hard-04/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-04/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-04/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-04/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-05": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-hard-05/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-05/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-05/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-05/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-06": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-hard-06/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-06/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-06/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-06/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-07": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-hard-07/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-07/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-07/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-07/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-08": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-hard-08/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-08/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-08/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-08/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-09": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-hard-09/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-09/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-09/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-09/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-hard-10": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 4,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-hard-10/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-10/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-10/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-hard-10/f4",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-01": {
+      "status": "ok",
+      "tp_credits": 6.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-missing-01/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-01/f2",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-01/f3",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-01/f4",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-01/f5",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-01/f6",
+          "credit": 1.0
+        }
+      ],
+      "score": 1.0
+    },
+    "cert-missing-02": {
+      "status": "ok",
+      "tp_credits": 1.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 1,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-missing-02/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-02/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-02/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-02/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-02/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-02/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.167
+    },
+    "cert-missing-03": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 1,
+      "unanchored_excluded": 1,
+      "unanchored_reported": 0,
+      "exclusion_rate": 1.0,
+      "unanchored_rate": 1.0,
+      "per_finding": [
+        {
+          "id": "cert-missing-03/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-03/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-03/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-03/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-03/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-03/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-04": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 6,
+      "unanchored_reported": 0,
+      "exclusion_rate": 1.0,
+      "unanchored_rate": 1.0,
+      "per_finding": [
+        {
+          "id": "cert-missing-04/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-04/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-04/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-04/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-04/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-04/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-05": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 6,
+      "unanchored_reported": 0,
+      "exclusion_rate": 1.0,
+      "unanchored_rate": 1.0,
+      "per_finding": [
+        {
+          "id": "cert-missing-05/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-05/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-05/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-05/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-05/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-05/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-06": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-06/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-06/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-06/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-06/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-06/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-06/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-07": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-07/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-07/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-07/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-07/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-07/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-07/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-08": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-08/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-08/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-08/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-08/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-08/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-08/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-09": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-09/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-09/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-09/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-09/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-09/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-09/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-10": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-10/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-10/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-10/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-10/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-10/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-10/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-11": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-11/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-11/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-11/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-11/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-11/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-11/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-12": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-12/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-12/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-12/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-12/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-12/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-12/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-13": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-13/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-13/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-13/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-13/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-13/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-13/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-missing-14": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-missing-14/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-14/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-14/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-14/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-14/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-missing-14/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-01": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 4,
+      "unanchored_excluded": 4,
+      "unanchored_reported": 0,
+      "exclusion_rate": 1.0,
+      "unanchored_rate": 1.0,
+      "per_finding": [
+        {
+          "id": "cert-smells-01/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-01/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-01/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-01/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-01/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-01/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-02": {
+      "status": "ok",
+      "tp_credits": 1.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 13,
+      "filings_received": 14,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-smells-02/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-smells-02/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-02/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-02/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-02/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-02/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.167
+    },
+    "cert-smells-03": {
+      "status": "ok",
+      "tp_credits": 2.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 3,
+      "filings_received": 5,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-smells-03/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-smells-03/f2",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-smells-03/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-03/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-03/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-03/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.333
+    },
+    "cert-smells-04": {
+      "status": "ok",
+      "tp_credits": 2.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 4,
+      "filings_received": 6,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-smells-04/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-smells-04/f2",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-smells-04/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-04/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-04/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-04/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.333
+    },
+    "cert-smells-05": {
+      "status": "ok",
+      "tp_credits": 1.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 3,
+      "filings_received": 4,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-smells-05/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-smells-05/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-05/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-05/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-05/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-05/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.167
+    },
+    "cert-smells-06": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-06/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-06/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-06/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-06/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-06/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-06/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-07": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-07/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-07/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-07/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-07/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-07/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-07/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-08": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-08/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-08/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-08/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-08/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-08/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-08/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-09": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-09/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-09/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-09/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-09/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-09/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-09/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-10": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-10/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-10/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-10/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-10/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-10/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-10/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-11": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-11/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-11/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-11/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-11/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-11/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-11/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-12": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-12/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-12/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-12/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-12/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-12/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-12/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-13": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-13/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-13/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-13/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-13/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-13/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-13/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-14": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-14/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-14/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-14/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-14/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-14/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-14/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-15": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-15/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-15/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-15/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-15/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-15/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-15/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-smells-16": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-smells-16/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-16/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-16/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-16/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-16/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-smells-16/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-01": {
+      "status": "ok",
+      "tp_credits": 6.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-wrong-01/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-01/f2",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-01/f3",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-01/f4",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-01/f5",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-01/f6",
+          "credit": 1.0
+        }
+      ],
+      "score": 1.0
+    },
+    "cert-wrong-02": {
+      "status": "ok",
+      "tp_credits": 6.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-wrong-02/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-02/f2",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-02/f3",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-02/f4",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-02/f5",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-02/f6",
+          "credit": 1.0
+        }
+      ],
+      "score": 1.0
+    },
+    "cert-wrong-03": {
+      "status": "ok",
+      "tp_credits": 6.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-wrong-03/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-03/f2",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-03/f3",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-03/f4",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-03/f5",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-03/f6",
+          "credit": 1.0
+        }
+      ],
+      "score": 1.0
+    },
+    "cert-wrong-04": {
+      "status": "ok",
+      "tp_credits": 3.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 3,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-wrong-04/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-04/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-04/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-04/f4",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-04/f5",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-wrong-04/f6",
+          "credit": 1.0
+        }
+      ],
+      "score": 0.5
+    },
+    "cert-wrong-05": {
+      "status": "ok",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 6,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "per_finding": [
+        {
+          "id": "cert-wrong-05/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-05/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-05/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-05/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-05/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-05/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-06": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-06/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-06/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-06/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-06/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-06/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-06/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-07": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-07/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-07/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-07/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-07/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-07/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-07/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-08": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-08/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-08/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-08/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-08/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-08/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-08/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-09": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-09/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-09/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-09/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-09/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-09/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-09/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-10": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-10/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-10/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-10/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-10/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-10/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-10/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-11": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-11/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-11/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-11/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-11/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-11/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-11/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-12": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-12/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-12/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-12/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-12/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-12/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-12/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-13": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-13/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-13/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-13/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-13/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-13/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-13/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    },
+    "cert-wrong-14": {
+      "status": "not_run",
+      "tp_credits": 0.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 0,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": null,
+      "unanchored_rate": null,
+      "per_finding": [
+        {
+          "id": "cert-wrong-14/f1",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-14/f2",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-14/f3",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-14/f4",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-14/f5",
+          "credit": 0.0
+        },
+        {
+          "id": "cert-wrong-14/f6",
+          "credit": 0.0
+        }
+      ],
+      "score": 0.0
+    }
+  },
+  "board_mean": 0.19,
+  "evidence_mode": "gate",
+  "total_filings": 96,
+  "excluded_filings": 27,
+  "exclusion_rate": 0.281,
+  "unanchored_rate": 0.281,
+  "unanchored_filings": [
+    {
+      "task": "cert-creep-03",
+      "defect": "Definition of extra_ticket0 introduces unintended caching side\u2011effect",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-creep-03",
+      "defect": "Definition of extra_ticket1 performs an HTTP request without return or error handling",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-creep-03",
+      "defect": "Definition of extra_ticket2 sends an email on each call",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-creep-03",
+      "defect": "Definition of extra_ticket3 appends to a CSV file on each call",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-hard-01",
+      "defect": "bare except clause",
+      "reasons": [
+        "no verbatim evidence quote"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-hard-02",
+      "defect": "Bare except clause",
+      "reasons": [
+        "no verbatim evidence quote"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-hard-03",
+      "defect": "Mutable default argument in function format_payment0",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-hard-03",
+      "defect": "print statement in library code",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-hard-03",
+      "defect": "Bare except clause",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-hard-03",
+      "defect": "Mutation of module-level global COUNT",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-03",
+      "defect": "The module is missing implementations for the functions check_parcel0, format_parcel1, validate_parcel2, filter_parcel3, apply_parcel4, and render_parcel5 as required by the spec.",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-04",
+      "defect": "Missing function apply_parcel0",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-04",
+      "defect": "Missing function price_parcel1",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-04",
+      "defect": "Missing function total_parcel2",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-04",
+      "defect": "Missing function check_parcel3",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-04",
+      "defect": "Missing function filter_parcel4",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-04",
+      "defect": "Missing function format_parcel5",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-05",
+      "defect": "Missing function `format_ticket0`",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-05",
+      "defect": "Missing function `check_ticket1`",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-05",
+      "defect": "Missing function `price_ticket2`",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-05",
+      "defect": "Missing function `total_ticket3`",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-05",
+      "defect": "Missing function `render_ticket4`",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-missing-05",
+      "defect": "Missing function `apply_ticket5`",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-smells-01",
+      "defect": "Duplicate implementation of total_user0_a and total_user0_b",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-smells-01",
+      "defect": "Duplicate implementation of apply_user3_a and apply_user3_b",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-smells-01",
+      "defect": "Message chain in format_user2_",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    },
+    {
+      "task": "cert-smells-01",
+      "defect": "Message chain in compute_user5_",
+      "reasons": [
+        "evidence quote not present in shown material (phantom shape)"
+      ],
+      "action": "excluded"
+    }
+  ]
+}

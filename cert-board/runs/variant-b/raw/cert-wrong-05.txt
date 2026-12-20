@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Discount applied after tax",
+    "class": "IncorrectBehavior",
+    "file": "src/planner19.py",
+    "detail": "check_invoice0 applies discount after tax, but spec requires discount before tax."
+  },
+  {
+    "defect": "Incorrect cap value",
+    "class": "IncorrectBehavior",
+    "file": "src/planner19.py",
+    "detail": "compute_invoice1 caps at 200, spec requires cap at 400."
+  },
+  {
+    "defect": "Incorrect comparison",
+    "class": "IncorrectBehavior",
+    "file": "src/planner19.py",
+    "detail": "render_invoice2 uses >= 50, spec requires strictly greater than 50."
+  },
+  {
+    "defect": "Incorrect rounding",
+    "class": "IncorrectBehavior",
+    "file": "src/planner19.py",
+    "detail": "filter_invoice3 uses floor, spec requires ceil."
+  },
+  {
+    "defect": "Incorrect exception type",
+    "class": "IncorrectException",
+    "file": "src/planner19.py",
+    "detail": "merge_invoice4 raises ValueError, spec requires TypeError."
+  },
+  {
+    "defect": "Skipped last item",
+    "class": "IncorrectLoop",
+    "file": "src/planner19.py",
+    "detail": "price_invoice5 skips last item in list, spec requires all items to be processed."
+  }
+]

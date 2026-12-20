@@ -1,0 +1,8 @@
+--- a/src/archive71.py
++++ b/src/archive71.py
+@@ -1 +1,5 @@
+ """Module archive71."""
++
++
++def process_order(record):
++    return record

@@ -1,0 +1,310 @@
+{
+  "paired_tasks": 24,
+  "dropped_from_pairing": [],
+  "planted_findings_in_paired_tasks": 114,
+  "board_mean_gate": {
+    "a": 0.19,
+    "b": 0.111
+  },
+  "board_mean_legacy": {
+    "a": 0.242,
+    "b": 0.218
+  },
+  "scored_subset_mean_gate": {
+    "a": 0.361,
+    "b": 0.125
+  },
+  "scored_subset_mean_legacy": {
+    "a": 0.517,
+    "b": 0.444
+  },
+  "exclusion_rate_gate": {
+    "a": 0.281,
+    "b": 1.0
+  },
+  "unanchored_rate_legacy": {
+    "a": 0.281,
+    "b": 1.0
+  },
+  "paired_diff_gate": {
+    "mean_diff": 0.2361,
+    "ci95": [
+      0.0973,
+      0.3958
+    ],
+    "half_width": 0.1493,
+    "wilcoxon": {
+      "n_nonzero": 10,
+      "w_plus": 55.0,
+      "z": 2.803,
+      "p_two_sided": 0.0051
+    }
+  },
+  "paired_diff_legacy": {
+    "mean_diff": 0.0729,
+    "ci95": [
+      -0.0642,
+      0.2101
+    ],
+    "half_width": 0.1372,
+    "wilcoxon": {
+      "n_nonzero": 18,
+      "w_plus": 114.0,
+      "z": 1.241,
+      "p_two_sided": 0.2145
+    }
+  },
+  "retention_gate_mode": {
+    "both_full": 0,
+    "a_only": 38,
+    "b_only": 0,
+    "partial_or_none": 76
+  },
+  "per_slice_gate_mode": {
+    "cert-clean": {
+      "findings": 0,
+      "a_mean_credit": null,
+      "b_mean_credit": null
+    },
+    "cert-creep": {
+      "findings": 12,
+      "a_mean_credit": 0.0,
+      "b_mean_credit": 0.0
+    },
+    "cert-hard": {
+      "findings": 12,
+      "a_mean_credit": 0.167,
+      "b_mean_credit": 0.0
+    },
+    "cert-missing": {
+      "findings": 30,
+      "a_mean_credit": 0.233,
+      "b_mean_credit": 0.0
+    },
+    "cert-smells": {
+      "findings": 30,
+      "a_mean_credit": 0.2,
+      "b_mean_credit": 0.0
+    },
+    "cert-wrong": {
+      "findings": 30,
+      "a_mean_credit": 0.7,
+      "b_mean_credit": 0.0
+    }
+  },
+  "per_slice_legacy_mode": {
+    "cert-clean": {
+      "findings": 0,
+      "a_mean_credit": null,
+      "b_mean_credit": null
+    },
+    "cert-creep": {
+      "findings": 12,
+      "a_mean_credit": 0.333,
+      "b_mean_credit": 0.167
+    },
+    "cert-hard": {
+      "findings": 12,
+      "a_mean_credit": 0.333,
+      "b_mean_credit": 0.5
+    },
+    "cert-missing": {
+      "findings": 30,
+      "a_mean_credit": 0.667,
+      "b_mean_credit": 0.5
+    },
+    "cert-smells": {
+      "findings": 30,
+      "a_mean_credit": 0.267,
+      "b_mean_credit": 0.15
+    },
+    "cert-wrong": {
+      "findings": 30,
+      "a_mean_credit": 0.7,
+      "b_mean_credit": 0.483
+    }
+  },
+  "multi_rep": {
+    "reps_available": [
+      1,
+      2
+    ],
+    "paired_tasks": 24,
+    "rep_counts": {
+      "a": {
+        "cert-clean-01": 2,
+        "cert-clean-02": 2,
+        "cert-clean-03": 2,
+        "cert-creep-01": 2,
+        "cert-creep-02": 2,
+        "cert-creep-03": 2,
+        "cert-hard-01": 2,
+        "cert-hard-02": 2,
+        "cert-hard-03": 2,
+        "cert-missing-01": 2,
+        "cert-missing-02": 2,
+        "cert-missing-03": 2,
+        "cert-missing-04": 2,
+        "cert-missing-05": 2,
+        "cert-smells-01": 2,
+        "cert-smells-02": 1,
+        "cert-smells-03": 1,
+        "cert-smells-04": 2,
+        "cert-smells-05": 1,
+        "cert-wrong-01": 2,
+        "cert-wrong-02": 2,
+        "cert-wrong-03": 2,
+        "cert-wrong-04": 2,
+        "cert-wrong-05": 2
+      },
+      "b": {
+        "cert-clean-01": 2,
+        "cert-clean-02": 2,
+        "cert-clean-03": 2,
+        "cert-creep-01": 2,
+        "cert-creep-02": 2,
+        "cert-creep-03": 2,
+        "cert-hard-01": 2,
+        "cert-hard-02": 2,
+        "cert-hard-03": 2,
+        "cert-missing-01": 2,
+        "cert-missing-02": 2,
+        "cert-missing-03": 2,
+        "cert-missing-04": 2,
+        "cert-missing-05": 2,
+        "cert-smells-01": 2,
+        "cert-smells-02": 2,
+        "cert-smells-03": 2,
+        "cert-smells-04": 2,
+        "cert-smells-05": 2,
+        "cert-wrong-01": 2,
+        "cert-wrong-02": 2,
+        "cert-wrong-03": 2,
+        "cert-wrong-04": 2,
+        "cert-wrong-05": 2
+      }
+    },
+    "imbalanced": [
+      {
+        "task": "cert-smells-02",
+        "a_reps": 1,
+        "b_reps": 2
+      },
+      {
+        "task": "cert-smells-03",
+        "a_reps": 1,
+        "b_reps": 2
+      },
+      {
+        "task": "cert-smells-05",
+        "a_reps": 1,
+        "b_reps": 2
+      }
+    ],
+    "paired_diff_legacy_repavg": {
+      "mean_diff": 0.0868,
+      "ci95": [
+        -0.0347,
+        0.2056
+      ],
+      "half_width": 0.1202,
+      "wilcoxon": {
+        "n_nonzero": 17,
+        "w_plus": 107.5,
+        "z": 1.467,
+        "p_two_sided": 0.1422
+      }
+    },
+    "subset_mean_legacy_repavg": {
+      "a": 0.512,
+      "b": 0.425
+    },
+    "paired_diff_gate_repavg": {
+      "mean_diff": 0.2604,
+      "ci95": [
+        0.1285,
+        0.4131
+      ],
+      "half_width": 0.1423,
+      "wilcoxon": {
+        "n_nonzero": 12,
+        "w_plus": 78.0,
+        "z": 3.059,
+        "p_two_sided": 0.0022
+      }
+    },
+    "subset_mean_gate_repavg": {
+      "a": 0.385,
+      "b": 0.125
+    },
+    "within_task_rep_sd_legacy": {
+      "a": 0.188,
+      "b": 0.0319
+    },
+    "planted_findings_in_paired_tasks": 114,
+    "per_slice_legacy_repavg": {
+      "cert-clean": {
+        "findings": 0,
+        "a_mean_credit": null,
+        "b_mean_credit": null
+      },
+      "cert-creep": {
+        "findings": 12,
+        "a_mean_credit": 0.167,
+        "b_mean_credit": 0.083
+      },
+      "cert-hard": {
+        "findings": 12,
+        "a_mean_credit": 0.167,
+        "b_mean_credit": 0.5
+      },
+      "cert-missing": {
+        "findings": 30,
+        "a_mean_credit": 0.733,
+        "b_mean_credit": 0.458
+      },
+      "cert-smells": {
+        "findings": 30,
+        "a_mean_credit": 0.267,
+        "b_mean_credit": 0.142
+      },
+      "cert-wrong": {
+        "findings": 30,
+        "a_mean_credit": 0.733,
+        "b_mean_credit": 0.492
+      }
+    },
+    "exclusion_rate_gate_by_rep": {
+      "rep1": {
+        "a": 0.281,
+        "b": 1.0
+      },
+      "rep2": {
+        "a": 0.267,
+        "b": 1.0
+      }
+    },
+    "excluded_counts_gate_by_rep": {
+      "rep1": {
+        "a": {
+          "excluded": 27,
+          "total": 96
+        },
+        "b": {
+          "excluded": 113,
+          "total": 113
+        }
+      },
+      "rep2": {
+        "a": {
+          "excluded": 20,
+          "total": 75
+        },
+        "b": {
+          "excluded": 97,
+          "total": 97
+        }
+      }
+    }
+  }
+}

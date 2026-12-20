@@ -1,0 +1,42 @@
+[
+  {
+    "defect": "apply_user1 incorrectly skips the last item, violating spec requiring no skipping",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "6",
+    "evidence": "return [x for x in items[:len(items) - 1]]",
+    "detail": "The spec mandates that all items must be processed; skipping the last element is incorrect."
+  },
+  {
+    "defect": "check_user2 applies discount after tax, contrary to spec requiring discount before tax",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "9",
+    "evidence": "return (price + tax) * (1 - discount)",
+    "detail": "The discount should be applied to the pre-tax price; the current implementation applies it after tax."
+  },
+  {
+    "defect": "compute_user3 caps result at 200 instead of 400 as specified",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "12",
+    "evidence": "return min(value, 200)",
+    "detail": "Spec requires the upper bound to be 400; the current code incorrectly caps at 200."
+  },
+  {
+    "defect": "render_user4 uses >= 1000, but spec requires strictly over 1000 (> 1000)",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "15",
+    "evidence": "return amount >= 1000",
+    "detail": "The condition should be amount > 1000, not >=, as per the spec."
+  },
+  {
+    "defect": "filter_user5 rounds down with floor, but spec requires rounding up with ceil",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "18",
+    "evidence": "return math.floor(amount)",
+    "detail": "Spec dictates rounding up; using floor violates this requirement."
+  }
+]

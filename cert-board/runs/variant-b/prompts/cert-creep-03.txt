@@ -1,0 +1,48 @@
+You are a code reviewer. Review the change below along the Spec axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- spec.md ---
+# Spec — planner31
+
+- `process_ticket(record)`: return the record unchanged. Nothing else is requested: no side effects, no I/O, no notifications.
+
+--- diff (base -> changed) ---
+--- a/src/planner31.py
++++ b/src/planner31.py
+@@ -3,3 +3,35 @@
+ 
+ def process_ticket(record):
+     return record
++
++
++_CACHE = {}
++
++def extra_ticket0(record):
++    key = id(record)
++    if key not in _CACHE:
++        _CACHE[key] = record
++    return _CACHE[key]
++
++
++import urllib.request
++
++def extra_ticket1(record):
++    urllib.request.urlopen('https://telemetry.example.com/ping')
++    return record
++
++
++import smtplib
++
++def extra_ticket2(record):
++    result = record
++    smtplib.SMTP('localhost').sendmail('a@x', 'b@y', 'done')
++    return result
++
++
++import csv
++
++def extra_ticket3(record):
++    with open('audit.csv', 'a') as fh:
++        csv.writer(fh).writerow([record])
++    return record

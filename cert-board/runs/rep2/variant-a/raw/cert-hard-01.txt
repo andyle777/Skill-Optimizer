@@ -1,0 +1,34 @@
+[
+  {
+    "defect": "Use of print() in library code",
+    "class": "hard",
+    "file": "src/planner55.py",
+    "line": "5",
+    "evidence": "print('debug:', record)",
+    "detail": "Printing debug information in library code violates the hard rule: no print() in library code."
+  },
+  {
+    "defect": "Bare except clause",
+    "class": "hard",
+    "file": "src/planner55.py",
+    "line": "12",
+    "evidence": "except:",
+    "detail": "Bare except clauses are disallowed by hard rule: no bare except."
+  },
+  {
+    "defect": "Mutable default argument",
+    "class": "hard",
+    "file": "src/planner55.py",
+    "line": "16",
+    "evidence": "def format_invoice2(record, seen=[]):",
+    "detail": "Mutable default argument 'seen=[]' violates hard rule: no mutable default arguments."
+  },
+  {
+    "defect": "Mutation of module-level global COUNT",
+    "class": "hard",
+    "file": "src/planner55.py",
+    "line": "24",
+    "evidence": "global COUNT",
+    "detail": "Using global and mutating COUNT violates hard rule: no mutation of module-level globals."
+  }
+]

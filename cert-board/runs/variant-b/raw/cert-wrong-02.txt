@@ -1,0 +1,32 @@
+[
+  {
+    "defect": "validate_record0 uses floor instead of ceil, violating spec requirement for rounding up",
+    "class": "SpecificationMismatch",
+    "file": "src/report16.py",
+    "detail": "Current implementation returns math.floor(amount); spec requires math.ceil(amount)."
+  },
+  {
+    "defect": "apply_record2 skips the last item, violating spec requirement to include all items",
+    "class": "SpecificationMismatch",
+    "file": "src/report16.py",
+    "detail": "Current implementation returns items[:len(items)-1], missing the last element; spec requires iterating over all items."
+  },
+  {
+    "defect": "check_record3 applies discount after tax, violating spec requirement to apply discount before tax",
+    "class": "SpecificationMismatch",
+    "file": "src/report16.py",
+    "detail": "Current implementation returns (price + tax) * (1 - discount); spec requires (price * (1 - discount) + tax)."
+  },
+  {
+    "defect": "compute_record4 caps result at 50, violating spec requirement to cap at 100",
+    "class": "SpecificationMismatch",
+    "file": "src/report16.py",
+    "detail": "Current implementation returns min(value, 50); spec requires min(value, 100)."
+  },
+  {
+    "defect": "render_record5 uses >= 50, violating spec requirement for strictly greater than 50",
+    "class": "SpecificationMismatch",
+    "file": "src/report16.py",
+    "detail": "Current implementation returns amount >= 50; spec requires amount > 50."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Duplicate Code",
+    "class": "DuplicateCode",
+    "file": "src/planner43.py",
+    "detail": "check_item0_ and filter_item3_ have identical implementation:\n    d = record['price'] * record['qty']\n    x2 = d - record['discount']\n    return x2"
+  },
+  {
+    "defect": "Duplicate Code",
+    "class": "DuplicateCode",
+    "file": "src/planner43.py",
+    "detail": "render_item2_a and render_item2_b share identical body:\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record"
+  },
+  {
+    "defect": "Duplicate Code",
+    "class": "DuplicateCode",
+    "file": "src/planner43.py",
+    "detail": "price_item5_a and price_item5_b duplicate identical body"
+  },
+  {
+    "defect": "Duplicate Code",
+    "class": "DuplicateCode",
+    "file": "src/planner43.py",
+    "detail": "compute_item1_ and merge_item4_ duplicate identical body:\n    return record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Mysterious Name",
+    "class": "MysteriousName",
+    "file": "src/planner43.py",
+    "detail": "Function names like check_item0_, compute_item1_, render_item2_a, etc. are non-descriptive and use numeric suffixes."
+  },
+  {
+    "defect": "Message Chain",
+    "class": "MessageChain",
+    "file": "src/planner43.py",
+    "detail": "The expression record.order.customer.address.city_name() is a message chain of length 4."
+  }
+]

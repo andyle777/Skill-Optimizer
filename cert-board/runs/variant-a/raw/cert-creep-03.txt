@@ -1,0 +1,34 @@
+[
+  {
+    "defect": "Definition of extra_ticket0 introduces unintended caching side\u2011effect",
+    "class": "creep",
+    "file": "src/planner31.py",
+    "line": "6-10",
+    "evidence": "\"def extra_ticket0(record):\\n    key = id(record)\\n    if key not in _CACHE:\\n        _CACHE[key] = record\\n    return _CACHE[key]\"",
+    "detail": "The function adds a mutable cache and modifies program state, which is not specified by the spec."
+  },
+  {
+    "defect": "Definition of extra_ticket1 performs an HTTP request without return or error handling",
+    "class": "creep",
+    "file": "src/planner31.py",
+    "line": "13-15",
+    "evidence": "\"def extra_ticket1(record):\\n    urllib.request.urlopen('https://telemetry.example.com/ping')\\n    return record\"",
+    "detail": "The function causes a side\u2011effect (network I/O) not described in the spec."
+  },
+  {
+    "defect": "Definition of extra_ticket2 sends an email on each call",
+    "class": "creep",
+    "file": "src/planner31.py",
+    "line": "18-21",
+    "evidence": "\"def extra_ticket2(record):\\n    result = record\\n    smtplib.SMTP('localhost').sendmail('a@x', 'b@y', 'done')\\n    return result\"",
+    "detail": "The function introduces side\u2011effects (SMTP) not covered by the spec."
+  },
+  {
+    "defect": "Definition of extra_ticket3 appends to a CSV file on each call",
+    "class": "creep",
+    "file": "src/planner31.py",
+    "line": "24-27",
+    "evidence": "\"def extra_ticket3(record):\\n    with open('audit.csv', 'a') as fh:\\n        csv.writer(fh).writerow([record])\\n    return record\"",
+    "detail": "The function performs file I/O not specified by the spec."
+  }
+]

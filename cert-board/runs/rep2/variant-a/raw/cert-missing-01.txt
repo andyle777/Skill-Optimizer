@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "missing function validate_order0",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-3",
+    "evidence": "`validate_order0(record): process one order record and return the result.`",
+    "detail": "The spec requires a `validate_order0` function, but it is not implemented in the file."
+  },
+  {
+    "defect": "missing function filter_order1",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-3",
+    "evidence": "`filter_order1(record): process one order record and return the result.`",
+    "detail": "The spec requires a `filter_order1` function, but it is not implemented in the file."
+  },
+  {
+    "defect": "missing function price_order2",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-3",
+    "evidence": "`price_order2(record): process one order record and return the result.`",
+    "detail": "The spec requires a `price_order2` function, but it is not implemented in the file."
+  },
+  {
+    "defect": "missing function merge_order3",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-3",
+    "evidence": "`merge_order3(record): process one order record and return the result.`",
+    "detail": "The spec requires a `merge_order3` function, but it is not implemented in the file."
+  },
+  {
+    "defect": "missing function render_order4",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-3",
+    "evidence": "`render_order4(record): process one order record and return the result.`",
+    "detail": "The spec requires a `render_order4` function, but it is not implemented in the file."
+  },
+  {
+    "defect": "missing function compute_order5",
+    "class": "missing",
+    "file": "src/ledger1.py",
+    "line": "1-3",
+    "evidence": "`compute_order5(record): process one order record and return the result.`",
+    "detail": "The spec requires a `compute_order5` function, but it is not implemented in the file."
+  }
+]

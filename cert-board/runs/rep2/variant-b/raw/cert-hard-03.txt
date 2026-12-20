@@ -1,0 +1,26 @@
+[
+  {
+    "defect": "Mutable default argument used in function definition",
+    "class": "Mutable default argument",
+    "file": "src/search57.py",
+    "detail": "format_payment0(record, seen=[]) defines a mutable default argument which is mutated inside the function, leading to shared state across calls."
+  },
+  {
+    "defect": "Mutation of module-level global variable",
+    "class": "Global variable mutation",
+    "file": "src/search57.py",
+    "detail": "apply_payment1 modifies the global variable COUNT using the global keyword, violating the rule against mutating module-level globals."
+  },
+  {
+    "defect": "Print statement present in library code",
+    "class": "Print statement",
+    "file": "src/search57.py",
+    "detail": "check_payment2 contains print('debug:', record), which is disallowed in library code per the standards."
+  },
+  {
+    "defect": "Bare except clause used",
+    "class": "Bare except",
+    "file": "src/search57.py",
+    "detail": "compute_payment3 uses a bare except: clause, which should be avoided in favor of specific exception handling."
+  }
+]

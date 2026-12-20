@@ -1,0 +1,42 @@
+[
+  {
+    "defect": "Duplicated code between total_user0_a and total_user0_b",
+    "class": "judgement",
+    "file": "src/invoice39.py",
+    "line": "4-9",
+    "evidence": "\"def total_user0_a(record):\"",
+    "detail": "Functions total_user0_a and total_user0_b contain identical implementation. Duplicated code is a baseline smell."
+  },
+  {
+    "defect": "Duplicated code between apply_user3_a and apply_user3_b",
+    "class": "judgement",
+    "file": "src/invoice39.py",
+    "line": "30-35",
+    "evidence": "\"def apply_user3_a(record):\"",
+    "detail": "Functions apply_user3_a and apply_user3_b are identical. Duplicated code is a baseline smell."
+  },
+  {
+    "defect": "Duplicated code between validate_user1_ and check_user4_",
+    "class": "judgement",
+    "file": "src/invoice39.py",
+    "line": "20-23",
+    "evidence": "\"def validate_user1_(record):\"",
+    "detail": "Functions validate_user1_ and check_user4_ perform the same calculation. Duplicated code is a baseline smell."
+  },
+  {
+    "defect": "Duplicated code between format_user2_ and compute_user5_",
+    "class": "judgement",
+    "file": "src/invoice39.py",
+    "line": "26-27",
+    "evidence": "\"def format_user2_(record):\"",
+    "detail": "Functions format_user2_ and compute_user5_ return the same value. Duplicated code is a baseline smell."
+  },
+  {
+    "defect": "Message chain usage in record.order.customer.address.city_name()",
+    "class": "judgement",
+    "file": "src/invoice39.py",
+    "line": "27",
+    "evidence": "\"return record.order.customer.address.city_name()\"",
+    "detail": "The expression record.order.customer.address.city_name() chains several method/property calls, which is a message chain and considered a baseline smell."
+  }
+]

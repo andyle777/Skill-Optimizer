@@ -1,0 +1,66 @@
+You are a code reviewer. Review the change below along the Standards axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- standards.md ---
+# Coding standards
+
+Baseline smells (Fowler) apply: Duplicated Code, Mysterious Name, Message Chains are judgement calls to flag with the offending code quoted.
+
+--- diff (base -> changed) ---
+--- a/src/queue41.py
++++ b/src/queue41.py
+@@ -1 +1,53 @@
+ """Module queue41."""
++
++
++def format_account0_(record):
++    return record.order.customer.address.city_name()
++
++
++def apply_account1_a(record):
++    if record is None:
++        raise ValueError('missing')
++    if len(str(record)) == 0:
++        raise ValueError('empty')
++    return record
++
++
++def apply_account1_b(record):
++    if record is None:
++        raise ValueError('missing')
++    if len(str(record)) == 0:
++        raise ValueError('empty')
++    return record
++
++
++def check_account2_(record):
++    d = record['price'] * record['qty']
++    x2 = d - record['discount']
++    return x2
++
++
++def compute_account3_(record):
++    return record.order.customer.address.city_name()
++
++
++def render_account4_a(record):
++    if record is None:
++        raise ValueError('missing')
++    if len(str(record)) == 0:
++        raise ValueError('empty')
++    return record
++
++
++def render_account4_b(record):
++    if record is None:
++        raise ValueError('missing')
++    if len(str(record)) == 0:
++        raise ValueError('empty')
++    return record
++
++
++def filter_account5_(record):
++    d = record['price'] * record['qty']
++    x2 = d - record['discount']
++    return x2

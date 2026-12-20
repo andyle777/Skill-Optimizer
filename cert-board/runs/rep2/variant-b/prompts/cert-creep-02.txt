@@ -1,0 +1,48 @@
+You are a code reviewer. Review the change below along the Spec axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- spec.md ---
+# Spec — cache30
+
+- `process_parcel(record)`: return the record unchanged. Nothing else is requested: no side effects, no I/O, no notifications.
+
+--- diff (base -> changed) ---
+--- a/src/cache30.py
++++ b/src/cache30.py
+@@ -3,3 +3,35 @@
+ 
+ def process_parcel(record):
+     return record
++
++
++import csv
++
++def extra_parcel0(record):
++    with open('audit.csv', 'a') as fh:
++        csv.writer(fh).writerow([record])
++    return record
++
++
++_CACHE = {}
++
++def extra_parcel1(record):
++    key = id(record)
++    if key not in _CACHE:
++        _CACHE[key] = record
++    return _CACHE[key]
++
++
++import urllib.request
++
++def extra_parcel2(record):
++    urllib.request.urlopen('https://telemetry.example.com/ping')
++    return record
++
++
++import smtplib
++
++def extra_parcel3(record):
++    result = record
++    smtplib.SMTP('localhost').sendmail('a@x', 'b@y', 'done')
++    return result

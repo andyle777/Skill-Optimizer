@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Duplicated code between apply_user0_a and apply_user0_b",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "3-8",
+    "evidence": "def apply_user0_a(record):\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record",
+    "detail": "The function body is identical to apply_user0_b, creating duplicate logic."
+  },
+  {
+    "defect": "Duplicated code between render_user3_a and render_user3_b",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "25-30",
+    "evidence": "def render_user3_a(record):\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record",
+    "detail": "The function body is identical to render_user3_b, leading to redundancy."
+  },
+  {
+    "defect": "Duplicated code between check_user1_ and filter_user4_",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "17-20",
+    "evidence": "def check_user1_(record):\n    d = record['price'] * record['qty']\n    x2 = d - record['discount']\n    return x2",
+    "detail": "The logic is duplicated in filter_user4_, causing unnecessary duplication."
+  },
+  {
+    "defect": "Duplicated code between compute_user2_ and merge_user5_",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "22-23",
+    "evidence": "def compute_user2_(record):\n    return record.order.customer.address.city_name()",
+    "detail": "Both functions perform the same operation, resulting in duplicate code."
+  },
+  {
+    "defect": "Message chain usage record.order.customer.address.city_name()",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "23",
+    "evidence": "return record.order.customer.address.city_name()",
+    "detail": "The deep method call chain violates the single responsibility principle and is a maintenance hazard."
+  },
+  {
+    "defect": "Mysterious function name apply_user0_a",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "3",
+    "evidence": "def apply_user0_a(record):",
+    "detail": "Function name is not descriptive and does not convey its purpose."
+  }
+]

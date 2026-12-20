@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Missing function apply_parcel0",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "apply_parcel0(record): process one parcel record and return the result.",
+    "detail": "The spec requires a function named apply_parcel0, but the module does not define it."
+  },
+  {
+    "defect": "Missing function price_parcel1",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "price_parcel1(record): process one parcel record and return the result.",
+    "detail": "The spec requires a function named price_parcel1, but the module does not define it."
+  },
+  {
+    "defect": "Missing function total_parcel2",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "total_parcel2(record): process one parcel record and return the result.",
+    "detail": "The spec requires a function named total_parcel2, but the module does not define it."
+  },
+  {
+    "defect": "Missing function check_parcel3",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "check_parcel3(record): process one parcel record and return the result.",
+    "detail": "The spec requires a function named check_parcel3, but the module does not define it."
+  },
+  {
+    "defect": "Missing function filter_parcel4",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "filter_parcel4(record): process one parcel record and return the result.",
+    "detail": "The spec requires a function named filter_parcel4, but the module does not define it."
+  },
+  {
+    "defect": "Missing function format_parcel5",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "format_parcel5(record): process one parcel record and return the result.",
+    "detail": "The spec requires a function named format_parcel5, but the module does not define it."
+  }
+]

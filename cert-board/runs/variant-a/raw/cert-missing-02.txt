@@ -1,0 +1,10 @@
+[
+  {
+    "defect": "Missing required functions: merge_parcel0, apply_parcel1, validate_parcel2, filter_parcel3, check_parcel4, price_parcel5",
+    "class": "missing",
+    "file": "src/cart2.py",
+    "line": "1-10",
+    "evidence": "merge_parcel0(record): process one parcel record and return the result.\napply_parcel1(record): process one parcel record and return the result.\nvalidate_parcel2(record): process one parcel record and return the result.\nfilter_parcel3(record): process one parcel record and return the result.\ncheck_parcel4(record): process one parcel record and return the result.\nprice_parcel5(record): process one parcel record and return the result.",
+    "detail": "Functions are not implemented in cart2.py; only total_parcel6, format_parcel7, render_parcel8 are defined."
+  }
+]

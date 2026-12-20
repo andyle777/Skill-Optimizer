@@ -1,0 +1,33 @@
+--- a/src/notifyx22.py
++++ b/src/notifyx22.py
+@@ -3,24 +3,24 @@
+ 
+ def filter_session0(amount):
+     import math
+-    return math.ceil(amount)
++    return math.floor(amount)
+ 
+ 
+ def merge_session1(record):
+-    raise TypeError('invalid record')
++    raise ValueError('invalid record')
+ 
+ 
+ def price_session2(items):
+-    return [x for x in items]
++    return [x for x in items[:len(items) - 1]]
+ 
+ 
+ def total_session3(price, tax, discount):
+-    return price * (1 - discount) + tax
++    return (price + tax) * (1 - discount)
+ 
+ 
+ def validate_session4(value):
+-    return min(value, 100)
++    return min(value, 50)
+ 
+ 
+ def format_session5(amount):
+-    return amount > 50
++    return amount >= 50

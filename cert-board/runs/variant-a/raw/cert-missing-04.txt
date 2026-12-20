@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Missing function apply_parcel0",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "- `apply_parcel0(record)`: process one parcel record and return the result.",
+    "detail": "The module does not provide the required apply_parcel0 function as specified."
+  },
+  {
+    "defect": "Missing function price_parcel1",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "- `price_parcel1(record)`: process one parcel record and return the result.",
+    "detail": "The module does not provide the required price_parcel1 function as specified."
+  },
+  {
+    "defect": "Missing function total_parcel2",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "- `total_parcel2(record)`: process one parcel record and return the result.",
+    "detail": "The module does not provide the required total_parcel2 function as specified."
+  },
+  {
+    "defect": "Missing function check_parcel3",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "- `check_parcel3(record)`: process one parcel record and return the result.",
+    "detail": "The module does not provide the required check_parcel3 function as specified."
+  },
+  {
+    "defect": "Missing function filter_parcel4",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "- `filter_parcel4(record)`: process one parcel record and return the result.",
+    "detail": "The module does not provide the required filter_parcel4 function as specified."
+  },
+  {
+    "defect": "Missing function format_parcel5",
+    "class": "missing",
+    "file": "src/report4.py",
+    "line": "1-1",
+    "evidence": "- `format_parcel5(record)`: process one parcel record and return the result.",
+    "detail": "The module does not provide the required format_parcel5 function as specified."
+  }
+]

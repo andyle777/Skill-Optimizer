@@ -1,0 +1,44 @@
+[
+  {
+    "defect": "Duplicate Code",
+    "class": "Duplicate Code",
+    "file": "src/cache42.py",
+    "detail": "Functions apply_user0_a, apply_user0_b, render_user3_a, render_user3_b contain identical logic."
+  },
+  {
+    "defect": "Duplicate Code",
+    "class": "Duplicate Code",
+    "file": "src/cache42.py",
+    "detail": "Functions check_user1_, filter_user4_ contain identical logic."
+  },
+  {
+    "defect": "Duplicate Code",
+    "class": "Duplicate Code",
+    "file": "src/cache42.py",
+    "detail": "Functions compute_user2_, merge_user5_ contain identical logic."
+  },
+  {
+    "defect": "Message Chain",
+    "class": "Message Chain",
+    "file": "src/cache42.py",
+    "detail": "Functions compute_user2_ and merge_user5_ access record.order.customer.address.city_name(), violating message chain principle."
+  },
+  {
+    "defect": "Missing Docstrings",
+    "class": "Missing Docstring",
+    "file": "src/cache42.py",
+    "detail": "All functions lack docstrings."
+  },
+  {
+    "defect": "Unnecessary Underscore in Function Names",
+    "class": "Naming Issue",
+    "file": "src/cache42.py",
+    "detail": "Functions ending with '_' (e.g., check_user1_, filter_user4_) have an unnecessary trailing underscore."
+  },
+  {
+    "defect": "Hardcoded Exception Messages",
+    "class": "Exception Handling",
+    "file": "src/cache42.py",
+    "detail": "Raise ValueError with generic messages 'missing' and 'empty' instead of descriptive messages."
+  }
+]

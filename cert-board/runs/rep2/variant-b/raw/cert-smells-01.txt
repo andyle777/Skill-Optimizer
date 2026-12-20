@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/invoice39.py",
+    "detail": "Functions total_user0_a and total_user0_b have identical implementation:\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record"
+  },
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/invoice39.py",
+    "detail": "Functions apply_user3_a and apply_user3_b have identical implementation:\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record"
+  },
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/invoice39.py",
+    "detail": "Functions validate_user1_ and check_user4_ compute the same expression:\n    d = record['price'] * record['qty']\n    x2 = d - record['discount']\n    return x2"
+  },
+  {
+    "defect": "Message Chain",
+    "class": "Message Chain",
+    "file": "src/invoice39.py",
+    "detail": "Function format_user2_ contains message chain: record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Message Chain",
+    "class": "Message Chain",
+    "file": "src/invoice39.py",
+    "detail": "Function compute_user5_ contains message chain: record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Mysterious Name",
+    "class": "Mysterious Name",
+    "file": "src/invoice39.py",
+    "detail": "Functions have obscure names like total_user0_a, total_user0_b, apply_user3_a, apply_user3_b, validate_user1_, format_user2_, check_user4_, compute_user5_"
+  }
+]

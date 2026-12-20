@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "apply_parcel0 skips last item but spec requires processing all items",
+    "class": "SpecViolation",
+    "file": "src/cache18.py",
+    "detail": "The implementation returns items[:len(items)-1] which omits the last element, contrary to the spec that mandates processing the entire list."
+  },
+  {
+    "defect": "check_parcel1 applies discount after tax but spec requires discount before tax",
+    "class": "SpecViolation",
+    "file": "src/cache18.py",
+    "detail": "The calculation (price + tax) * (1 - discount) discounts the total price plus tax; the spec demands the discount be applied to the price before tax is added."
+  },
+  {
+    "defect": "compute_parcel2 caps result at 100 but spec caps at 200",
+    "class": "SpecViolation",
+    "file": "src/cache18.py",
+    "detail": "min(value, 100) enforces a maximum of 100, whereas the spec specifies a maximum of 200."
+  },
+  {
+    "defect": "render_parcel3 uses >= 200 but spec requires strictly over 200",
+    "class": "SpecViolation",
+    "file": "src/cache18.py",
+    "detail": "The condition amount >= 200 returns true for 200, but the spec requires true only for values greater than 200."
+  },
+  {
+    "defect": "filter_parcel4 rounds down (floor) but spec requires rounding up (ceil)",
+    "class": "SpecViolation",
+    "file": "src/cache18.py",
+    "detail": "math.floor(amount) rounds down, whereas the spec demands rounding up using math.ceil."
+  },
+  {
+    "defect": "merge_parcel5 raises ValueError but spec requires TypeError",
+    "class": "SpecViolation",
+    "file": "src/cache18.py",
+    "detail": "The function raises ValueError('invalid record') instead of TypeError as specified."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Missing function 'merge_parcel0'",
+    "class": "MissingFunction",
+    "file": "src/cart2.py",
+    "detail": "Expected to provide function merge_parcel0 as per spec, but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function 'apply_parcel1'",
+    "class": "MissingFunction",
+    "file": "src/cart2.py",
+    "detail": "Expected to provide function apply_parcel1 as per spec, but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function 'validate_parcel2'",
+    "class": "MissingFunction",
+    "file": "src/cart2.py",
+    "detail": "Expected to provide function validate_parcel2 as per spec, but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function 'filter_parcel3'",
+    "class": "MissingFunction",
+    "file": "src/cart2.py",
+    "detail": "Expected to provide function filter_parcel3 as per spec, but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function 'check_parcel4'",
+    "class": "MissingFunction",
+    "file": "src/cart2.py",
+    "detail": "Expected to provide function check_parcel4 as per spec, but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function 'price_parcel5'",
+    "class": "MissingFunction",
+    "file": "src/cart2.py",
+    "detail": "Expected to provide function price_parcel5 as per spec, but it is not defined in the module."
+  }
+]

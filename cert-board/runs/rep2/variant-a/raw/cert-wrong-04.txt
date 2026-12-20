@@ -1,0 +1,42 @@
+[
+  {
+    "defect": "Discount applied after tax instead of before tax",
+    "class": "wrong",
+    "file": "src/cache18.py",
+    "line": "9",
+    "evidence": "return (price + tax) * (1 - discount)",
+    "detail": "Spec requires discount to be applied before tax, but the code applies it after adding tax."
+  },
+  {
+    "defect": "Result capped at 100 instead of 200",
+    "class": "wrong",
+    "file": "src/cache18.py",
+    "line": "12",
+    "evidence": "return min(value, 100)",
+    "detail": "Spec specifies the cap should be 200, but the implementation caps it at 100."
+  },
+  {
+    "defect": "Condition uses >= 200 instead of > 200",
+    "class": "wrong",
+    "file": "src/cache18.py",
+    "line": "15",
+    "evidence": "return amount >= 200",
+    "detail": "Spec requires strictly over 200, but the code accepts 200 as well."
+  },
+  {
+    "defect": "Rounding down instead of rounding up",
+    "class": "wrong",
+    "file": "src/cache18.py",
+    "line": "19",
+    "evidence": "return math.floor(amount)",
+    "detail": "Spec requires ceil (round up), but the code uses floor (round down)."
+  },
+  {
+    "defect": "Raising ValueError instead of TypeError",
+    "class": "wrong",
+    "file": "src/cache18.py",
+    "line": "22",
+    "evidence": "raise ValueError('invalid record')",
+    "detail": "Spec expects a TypeError to be raised for an invalid record, but the code raises ValueError."
+  }
+]

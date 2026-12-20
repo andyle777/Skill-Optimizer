@@ -1,0 +1,26 @@
+[
+  {
+    "defect": "Mutable default argument used",
+    "class": "MutableDefaultArgument",
+    "file": "src/search57.py",
+    "detail": "Function format_payment0 has a mutable default argument 'seen=[]' at line 3."
+  },
+  {
+    "defect": "Mutation of module-level global variable",
+    "class": "GlobalMutation",
+    "file": "src/search57.py",
+    "detail": "Function apply_payment1 modifies global COUNT at line 10-11."
+  },
+  {
+    "defect": "Print statement in library code",
+    "class": "PrintInLibrary",
+    "file": "src/search57.py",
+    "detail": "Function check_payment2 contains print('debug:', record) at line 14."
+  },
+  {
+    "defect": "Bare except clause",
+    "class": "BareExcept",
+    "file": "src/search57.py",
+    "detail": "Function compute_payment3 contains bare except clause at line 20."
+  }
+]

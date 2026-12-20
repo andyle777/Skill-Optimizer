@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/cache42.py",
+    "detail": "Functions apply_user0_a and apply_user0_b contain identical logic for validating record."
+  },
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/cache42.py",
+    "detail": "Functions render_user3_a and render_user3_b are identical."
+  },
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/cache42.py",
+    "detail": "Functions check_user1_ and filter_user4_ compute the same expression: price * qty - discount."
+  },
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/cache42.py",
+    "detail": "Functions compute_user2_ and merge_user5_ both return record.order.customer.address.city_name()."
+  },
+  {
+    "defect": "Mysterious Name",
+    "class": "Mysterious Name",
+    "file": "src/cache42.py",
+    "detail": "Function names like apply_user0_a, render_user3_b, etc., are non-descriptive and use arbitrary suffixes."
+  },
+  {
+    "defect": "Message Chain",
+    "class": "Message Chain",
+    "file": "src/cache42.py",
+    "detail": "Function compute_user2_ (and merge_user5_) use a long message chain record.order.customer.address.city_name() which may be fragile."
+  }
+]

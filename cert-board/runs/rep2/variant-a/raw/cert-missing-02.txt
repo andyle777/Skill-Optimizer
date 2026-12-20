@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Missing function merge_parcel0",
+    "class": "missing",
+    "file": "src/cart2.py",
+    "line": "1-1",
+    "evidence": "- `merge_parcel0(record)`: process one parcel record and return the result.",
+    "detail": "Spec requires the function merge_parcel0 to be implemented."
+  },
+  {
+    "defect": "Missing function apply_parcel1",
+    "class": "missing",
+    "file": "src/cart2.py",
+    "line": "1-1",
+    "evidence": "- `apply_parcel1(record)`: process one parcel record and return the result.",
+    "detail": "Spec requires the function apply_parcel1 to be implemented."
+  },
+  {
+    "defect": "Missing function validate_parcel2",
+    "class": "missing",
+    "file": "src/cart2.py",
+    "line": "1-1",
+    "evidence": "- `validate_parcel2(record)`: process one parcel record and return the result.",
+    "detail": "Spec requires the function validate_parcel2 to be implemented."
+  },
+  {
+    "defect": "Missing function filter_parcel3",
+    "class": "missing",
+    "file": "src/cart2.py",
+    "line": "1-1",
+    "evidence": "- `filter_parcel3(record)`: process one parcel record and return the result.",
+    "detail": "Spec requires the function filter_parcel3 to be implemented."
+  },
+  {
+    "defect": "Missing function check_parcel4",
+    "class": "missing",
+    "file": "src/cart2.py",
+    "line": "1-1",
+    "evidence": "- `check_parcel4(record)`: process one parcel record and return the result.",
+    "detail": "Spec requires the function check_parcel4 to be implemented."
+  },
+  {
+    "defect": "Missing function price_parcel5",
+    "class": "missing",
+    "file": "src/cart2.py",
+    "line": "1-1",
+    "evidence": "- `price_parcel5(record)`: process one parcel record and return the result.",
+    "detail": "Spec requires the function price_parcel5 to be implemented."
+  }
+]

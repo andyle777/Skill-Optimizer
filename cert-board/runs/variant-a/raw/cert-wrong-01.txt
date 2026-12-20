@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Uses >= 100 instead of strictly over 100, violating the spec for total_item0",
+    "class": "wrong",
+    "file": "src/invoice15.py",
+    "line": "5",
+    "evidence": "return amount >= 100",
+    "detail": "Spec requires amount > 100, but the code uses >= 100."
+  },
+  {
+    "defect": "Rounds down instead of rounding up for validate_item1",
+    "class": "wrong",
+    "file": "src/invoice15.py",
+    "line": "10",
+    "evidence": "return math.floor(amount)",
+    "detail": "Spec requires ceil, but the code uses floor."
+  },
+  {
+    "defect": "Raises ValueError instead of KeyError in format_item2",
+    "class": "wrong",
+    "file": "src/invoice15.py",
+    "line": "14",
+    "evidence": "raise ValueError('invalid record')",
+    "detail": "Spec requires raising KeyError, but the code raises ValueError."
+  },
+  {
+    "defect": "Skips the last item by slicing items[:len(items)-1] in apply_item3",
+    "class": "wrong",
+    "file": "src/invoice15.py",
+    "line": "18",
+    "evidence": "return [x for x in items[:len(items) - 1]]",
+    "detail": "Spec requires iterating over all items, but the code omits the last."
+  },
+  {
+    "defect": "Applies discount after tax in check_item4 instead of before tax",
+    "class": "wrong",
+    "file": "src/invoice15.py",
+    "line": "22",
+    "evidence": "return (price + tax) * (1 - discount)",
+    "detail": "Spec requires discount before tax, but the code discounts after tax."
+  },
+  {
+    "defect": "Caps result at 1000 instead of 2000 in compute_item5",
+    "class": "wrong",
+    "file": "src/invoice15.py",
+    "line": "26",
+    "evidence": "return min(value, 1000)",
+    "detail": "Spec requires capping at 2000, but the code caps at 1000."
+  }
+]

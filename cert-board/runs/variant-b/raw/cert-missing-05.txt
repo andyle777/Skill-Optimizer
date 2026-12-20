@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Missing function format_ticket0(record)",
+    "class": "MissingFunction",
+    "file": "src/queue5.py",
+    "detail": "Spec requires format_ticket0 but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function check_ticket1(record)",
+    "class": "MissingFunction",
+    "file": "src/queue5.py",
+    "detail": "Spec requires check_ticket1 but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function price_ticket2(record)",
+    "class": "MissingFunction",
+    "file": "src/queue5.py",
+    "detail": "Spec requires price_ticket2 but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function total_ticket3(record)",
+    "class": "MissingFunction",
+    "file": "src/queue5.py",
+    "detail": "Spec requires total_ticket3 but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function render_ticket4(record)",
+    "class": "MissingFunction",
+    "file": "src/queue5.py",
+    "detail": "Spec requires render_ticket4 but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function apply_ticket5(record)",
+    "class": "MissingFunction",
+    "file": "src/queue5.py",
+    "detail": "Spec requires apply_ticket5 but it is not defined in the module."
+  }
+]

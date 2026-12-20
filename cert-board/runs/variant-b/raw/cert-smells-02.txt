@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Duplicated code in validate_ticket0_ and check_ticket3_",
+    "class": "Duplicated Code",
+    "file": "src/report40.py",
+    "detail": "Both functions compute d = record['price'] * record['qty']; x2 = d - record['discount']; return x2."
+  },
+  {
+    "defect": "Duplicated code in apply_ticket2_a and apply_ticket2_b",
+    "class": "Duplicated Code",
+    "file": "src/report40.py",
+    "detail": "Both functions perform null and empty check and return record."
+  },
+  {
+    "defect": "Duplicated code in render_ticket5_a and render_ticket5_b",
+    "class": "Duplicated Code",
+    "file": "src/report40.py",
+    "detail": "Both functions perform null and empty check and return record."
+  },
+  {
+    "defect": "Duplicated code in format_ticket1_ and compute_ticket4_",
+    "class": "Duplicated Code",
+    "file": "src/report40.py",
+    "detail": "Both return record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Message chain record.order.customer.address.city_name()",
+    "class": "Message Chain",
+    "file": "src/report40.py",
+    "detail": "Accesses chain of attributes to get city name."
+  },
+  {
+    "defect": "Mysterious function names using numeric suffixes and underscore",
+    "class": "Mysterious Name",
+    "file": "src/report40.py",
+    "detail": "Functions such as validate_ticket0_, format_ticket1_, apply_ticket2_a, etc., lack descriptive names."
+  }
+]

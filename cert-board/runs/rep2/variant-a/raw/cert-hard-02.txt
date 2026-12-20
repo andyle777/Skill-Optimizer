@@ -1,0 +1,34 @@
+[
+  {
+    "defect": "Bare except used",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "line": "7",
+    "evidence": "except:",
+    "detail": "Using a bare except clause can swallow unexpected exceptions."
+  },
+  {
+    "defect": "Mutable default argument",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "line": "11",
+    "evidence": "def format_parcel1(record, seen=[]):",
+    "detail": "Mutable default arguments can lead to shared state across calls."
+  },
+  {
+    "defect": "Mutation of module-level global",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "line": "19",
+    "evidence": "COUNT += 1",
+    "detail": "Modifying the module-level global COUNT violates immutability rule."
+  },
+  {
+    "defect": "Print statement in library code",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "line": "25",
+    "evidence": "print('debug:', record)",
+    "detail": "Print statements in library code are disallowed by hard rules."
+  }
+]

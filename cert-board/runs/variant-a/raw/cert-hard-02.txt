@@ -1,0 +1,34 @@
+[
+  {
+    "defect": "Bare except clause",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "line": "7",
+    "evidence": "except:",
+    "detail": "Using a bare except clause in validate_parcel0 hides all exceptions and violates the hard rule against bare excepts."
+  },
+  {
+    "defect": "Mutable default argument",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "line": "11",
+    "evidence": "def format_parcel1(record, seen=[]):",
+    "detail": "The default value for seen is a mutable list that gets mutated by seen.append(record), violating the hard rule against mutable default arguments."
+  },
+  {
+    "defect": "Mutation of global variable",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "line": "20",
+    "evidence": "COUNT += 1",
+    "detail": "apply_parcel2 modifies the module-level global COUNT, which is disallowed by the hard rule against mutation of module-level globals."
+  },
+  {
+    "defect": "Print statement in library code",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "line": "25",
+    "evidence": "print('debug:', record)",
+    "detail": "check_parcel3 uses print, violating the hard rule that library code must not contain print statements."
+  }
+]

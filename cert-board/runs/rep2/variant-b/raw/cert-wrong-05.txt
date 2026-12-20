@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "check_invoice0 applies discount after tax",
+    "class": "LogicError",
+    "file": "src/planner19.py",
+    "detail": "The function now returns (price + tax) * (1 - discount), which applies the discount after tax; the spec requires the discount to be applied before tax."
+  },
+  {
+    "defect": "compute_invoice1 caps at 200 instead of 400",
+    "class": "LogicError",
+    "file": "src/planner19.py",
+    "detail": "The function now returns min(value, 200), but the spec requires capping at 400."
+  },
+  {
+    "defect": "render_invoice2 uses >= 50 instead of > 50",
+    "class": "LogicError",
+    "file": "src/planner19.py",
+    "detail": "The function now returns amount >= 50, whereas the spec requires amount > 50 for a valid invoice."
+  },
+  {
+    "defect": "filter_invoice3 rounds down instead of up",
+    "class": "LogicError",
+    "file": "src/planner19.py",
+    "detail": "The function now returns math.floor(amount); the spec requires rounding up with math.ceil."
+  },
+  {
+    "defect": "merge_invoice4 raises ValueError instead of TypeError",
+    "class": "LogicError",
+    "file": "src/planner19.py",
+    "detail": "The function now raises ValueError('invalid record'), but the spec requires raising a TypeError."
+  },
+  {
+    "defect": "price_invoice5 skips last item",
+    "class": "LogicError",
+    "file": "src/planner19.py",
+    "detail": "The function now returns items[:len(items) - 1], excluding the last item; the spec requires returning all items."
+  }
+]

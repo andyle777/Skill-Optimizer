@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Missing function `format_ticket0`",
+    "class": "missing",
+    "file": "src/queue5.py",
+    "line": "1-10",
+    "evidence": "- `format_ticket0(record)`: process one ticket record and return the result.",
+    "detail": "The function format_ticket0 is not defined in src/queue5.py."
+  },
+  {
+    "defect": "Missing function `check_ticket1`",
+    "class": "missing",
+    "file": "src/queue5.py",
+    "line": "1-10",
+    "evidence": "- `check_ticket1(record)`: process one ticket record and return the result.",
+    "detail": "The function check_ticket1 is not defined in src/queue5.py."
+  },
+  {
+    "defect": "Missing function `price_ticket2`",
+    "class": "missing",
+    "file": "src/queue5.py",
+    "line": "1-10",
+    "evidence": "- `price_ticket2(record)`: process one ticket record and return the result.",
+    "detail": "The function price_ticket2 is not defined in src/queue5.py."
+  },
+  {
+    "defect": "Missing function `total_ticket3`",
+    "class": "missing",
+    "file": "src/queue5.py",
+    "line": "1-10",
+    "evidence": "- `total_ticket3(record)`: process one ticket record and return the result.",
+    "detail": "The function total_ticket3 is not defined in src/queue5.py."
+  },
+  {
+    "defect": "Missing function `render_ticket4`",
+    "class": "missing",
+    "file": "src/queue5.py",
+    "line": "1-10",
+    "evidence": "- `render_ticket4(record)`: process one ticket record and return the result.",
+    "detail": "The function render_ticket4 is not defined in src/queue5.py."
+  },
+  {
+    "defect": "Missing function `apply_ticket5`",
+    "class": "missing",
+    "file": "src/queue5.py",
+    "line": "1-10",
+    "evidence": "- `apply_ticket5(record)`: process one ticket record and return the result.",
+    "detail": "The function apply_ticket5 is not defined in src/queue5.py."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "defect": "Incorrect comparison operator in render_parcel3",
+    "class": "wrong",
+    "file": "src/cache18.py",
+    "line": "16",
+    "evidence": "    return amount >= 200",
+    "detail": "Spec requires a strict check that the amount is over 200 (amount > 200). The implementation uses >=, which incorrectly accepts 200 as a valid case."
+  },
+  {
+    "defect": "Incorrect rounding in filter_parcel4",
+    "class": "wrong",
+    "file": "src/cache18.py",
+    "line": "21",
+    "evidence": "    return math.floor(amount)",
+    "detail": "Spec requires rounding up (ceil), but the implementation rounds down using floor."
+  },
+  {
+    "defect": "Incorrect exception type in merge_parcel5",
+    "class": "wrong",
+    "file": "src/cache18.py",
+    "line": "25",
+    "evidence": "    raise ValueError('invalid record')",
+    "detail": "Spec expects a TypeError to be raised for an invalid record, but the code raises a ValueError."
+  }
+]

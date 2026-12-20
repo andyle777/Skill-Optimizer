@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "check_invoice0 applies discount after tax, contrary to spec requirement of discount before tax",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "4",
+    "evidence": "return (price + tax) * (1 - discount)",
+    "detail": "Spec mandates discount before tax; code incorrectly discounts after adding tax."
+  },
+  {
+    "defect": "compute_invoice1 caps result at 200 instead of 400 as specified",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "8",
+    "evidence": "return min(value, 200)",
+    "detail": "Spec requires a cap of 400; code incorrectly caps at 200."
+  },
+  {
+    "defect": "render_invoice2 uses >= 50 instead of strictly > 50",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "12",
+    "evidence": "return amount >= 50",
+    "detail": "Spec demands amount must be strictly greater than 50; code allows 50."
+  },
+  {
+    "defect": "filter_invoice3 floors amount instead of ceils",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "17",
+    "evidence": "return math.floor(amount)",
+    "detail": "Spec requires rounding up using ceil; code incorrectly rounds down."
+  },
+  {
+    "defect": "merge_invoice4 raises ValueError instead of TypeError",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "21",
+    "evidence": "raise ValueError('invalid record')",
+    "detail": "Spec specifies raising TypeError; code raises ValueError."
+  },
+  {
+    "defect": "price_invoice5 skips the last item in the list",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "25",
+    "evidence": "return [x for x in items[:len(items) - 1]]",
+    "detail": "Spec requires iterating over all items; code omits the final element."
+  }
+]

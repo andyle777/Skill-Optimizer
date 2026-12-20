@@ -1,0 +1,34 @@
+[
+  {
+    "defect": "Duplicate code found: check_item0_ and filter_item3_",
+    "class": "judgement",
+    "file": "src/planner43.py",
+    "line": "4-7",
+    "evidence": "    d = record['price'] * record['qty']\n    x2 = d - record['discount']\n    return x2",
+    "detail": "Both functions perform the same calculation; duplication may lead to maintenance issues."
+  },
+  {
+    "defect": "Duplicate code found: compute_item1_ and merge_item4_",
+    "class": "judgement",
+    "file": "src/planner43.py",
+    "line": "10-11",
+    "evidence": "    return record.order.customer.address.city_name()",
+    "detail": "Both functions return the same value; duplicate logic increases code churn."
+  },
+  {
+    "defect": "Duplicate code found: render_item2_a and render_item2_b",
+    "class": "judgement",
+    "file": "src/planner43.py",
+    "line": "14-19",
+    "evidence": "    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record",
+    "detail": "Identical validation logic appears twice; refactoring could consolidate into a single helper."
+  },
+  {
+    "defect": "Duplicate code found: price_item5_a and price_item5_b",
+    "class": "judgement",
+    "file": "src/planner43.py",
+    "line": "40-45",
+    "evidence": "    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record",
+    "detail": "Redundant validation logic; a single implementation would suffice."
+  }
+]

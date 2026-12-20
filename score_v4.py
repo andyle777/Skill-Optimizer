@@ -48,6 +48,42 @@ Modes:
   the output; it is never inferred silently. (Gate mode on a set
   whose filings carry no evidence fields at all prints a warning.)
 
+Exclusion rate (21 Dec 2026, Andy's order): every score this scorer
+emits now carries the gate's price on its face. Per task and for the
+board: "exclusion_rate" = filings excluded by the gate / filings
+received (structurally 0 in legacy mode, which excludes nothing),
+and "unanchored_rate" = filings that failed the evidence check /
+filings received (the same filings, counted in both modes — excluded
+in gate mode, reported-only in legacy). Rates are null for a task
+that received no filings. Reporting rule (test-protocol.md): a
+gate-mode score quoted without its exclusion rate is an incomplete
+report — a 1.0 bought by excluding a fifth of the filings must read
+differently from a 1.0 that excluded nothing. Scoring maths is
+unchanged: the rates are computed from counts the scorer already
+tracked. One reporting field is corrected in passing: per-task
+"unanchored_reported" in legacy mode previously read the gate-mode
+exclusion counter (always 0 in legacy); it now counts the filings
+actually reported. No score, credit, FP count or board mean moves —
+verified by the v3 101-check gate and the rescore-v4 gate including
+its new Part F, which pins the rate arithmetic.
+
+P-01 — backtick-tolerant quote matching (landed 21 Dec 2026,
+Andy's tap; proposed in the rejected-edit buffer after the
+certification-board run): the phantom check's substring test now
+also runs with markdown marker characters (backticks and asterisks)
+stripped from BOTH the quote and the shown material. Evidence: on
+the grown board, variant A took 32 phantom-shape exclusions, 20 of
+them cert-missing filings whose quotes differed from the spec lines
+they cited only by stripped backticks (``- `validate_order0(record)`:
+...`` quoted as `validate_order0(record): ...`). The rig's
+historical corpus never hit this because its quotes are code lines.
+Underscores are deliberately not stripped (identifier characters).
+The change is additive — every quote that anchored before still
+anchors — and the full gate re-run at landing (v3 101/101,
+rescore-v4 incl. Part F, bundled example 1.000) confirms no
+recorded score moved; legacy mode is untouched in behaviour
+(legacy excludes nothing either way).
+
 Regression gate (rescore-v4/gate-results.json): legacy sets and the
 30 probe repeats re-score identical to v3; round 4's rep dirs score
 in gate mode identical to their recorded v3 figures (38/38 filings
@@ -119,12 +155,33 @@ def shown_material(run_dir, task, axis):
     return material
 
 
+def _strip_md(s):
+    # P-01 (landed 21 Dec 2026, Andy's tap): markdown-marker
+    # tolerance. A reviewer quoting a spec line often drops its
+    # inline-code backticks (and bold/italic asterisks) while the
+    # shown material keeps them, so a faithful quote in stripped
+    # formatting read as absent — 32 phantom-shape exclusions on
+    # the 21 Dec certification-board run, 20 of them cert-missing
+    # filings whose only delta from the material was backticks.
+    # Strip those marker characters from BOTH sides before the
+    # substring test. Underscores are NOT stripped: they are
+    # identifier characters in code (snake_case), and removing
+    # them would blur distinct names into false anchors.
+    return s.replace("`", "").replace("*", "")
+
+
 def quote_in_shown(quote, material):
     dep = _deprefix(material)
     if _collapse(quote) in _collapse(dep):
         return True
+    if _collapse(_strip_md(quote)) in _collapse(_strip_md(dep)):
+        return True
     lines = {_collapse(l) for l in dep.splitlines() if l.strip()}
-    return all(_collapse(l) in lines for l in quote.splitlines() if l.strip())
+    if all(_collapse(l) in lines for l in quote.splitlines() if l.strip()):
+        return True
+    md_lines = {_collapse(_strip_md(l)) for l in dep.splitlines() if l.strip()}
+    return all(_collapse(_strip_md(l)) in md_lines
+               for l in quote.splitlines() if l.strip())
 
 
 def evaluate_filing(f, run_dir, task, axis):
@@ -188,6 +245,7 @@ def score_run(run_dir, legacy=False):
         statuses = {}
         received = 0
         excluded = 0
+        unanchored_n = 0
         for axis in ("standards", "spec"):
             status, found = v3.load_findings(raw_dir, task, axis)
             statuses[axis] = status
@@ -205,6 +263,7 @@ def score_run(run_dir, legacy=False):
                 if anchored:
                     findings.append(f)
                 else:
+                    unanchored_n += 1
                     entry = {"task": task, "axis": axis,
                              "defect": f.get("defect"), "class": f.get("class"),
                              "file": f.get("file"), "reasons": reasons,
@@ -222,12 +281,26 @@ def score_run(run_dir, legacy=False):
                          "findings_reported": len(findings),
                          "filings_received": received,
                          "unanchored_excluded": 0 if legacy else excluded,
-                         "unanchored_reported": excluded if legacy else 0,
+                         "unanchored_reported": unanchored_n if legacy else 0,
+                         "exclusion_rate": (round(excluded / received, 3)
+                                            if received and not legacy
+                                            else (0.0 if received else None)),
+                         "unanchored_rate": (round(unanchored_n / received, 3)
+                                             if received else None),
                          "score": score}
     mean = round(sum(r["score"] for r in results.values()) / len(results), 3) if results else 0.0
+    excluded_total = sum(r["unanchored_excluded"] for r in results.values())
+    unanchored_total = sum(r["unanchored_excluded"] + r["unanchored_reported"]
+                           for r in results.values())
     return {"tasks": results, "parse_failures": parse_failures,
             "board_mean": mean,
             "evidence_mode": "legacy" if legacy else "gate",
+            "total_filings": total_filings,
+            "excluded_filings": excluded_total,
+            "exclusion_rate": (round(excluded_total / total_filings, 3)
+                               if total_filings else None),
+            "unanchored_rate": (round(unanchored_total / total_filings, 3)
+                                if total_filings else None),
             "phantom_check": (sorted(phantom_states) if phantom_states
                               else ["not_attempted"]),
             "unanchored_filings": unanchored,

@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "apply_parcel0 skips the last item but spec requires processing all items",
+    "class": "SpecificationMismatch",
+    "file": "src/cache18.py",
+    "detail": "The implementation returns items[:len(items) - 1], which excludes the last element, whereas the spec specifies that the function should include all items."
+  },
+  {
+    "defect": "check_parcel1 applies discount after adding tax, but spec requires discount before tax",
+    "class": "SpecificationMismatch",
+    "file": "src/cache18.py",
+    "detail": "The function computes (price + tax) * (1 - discount) applying the discount after tax, contrary to the spec that mandates discount before tax."
+  },
+  {
+    "defect": "compute_parcel2 caps result at 100 but spec caps at 200",
+    "class": "SpecificationMismatch",
+    "file": "src/cache18.py",
+    "detail": "The function uses min(value, 100) to cap the result, whereas the spec requires the cap to be 200."
+  },
+  {
+    "defect": "render_parcel3 uses >= 200 but spec requires strictly over 200",
+    "class": "SpecificationMismatch",
+    "file": "src/cache18.py",
+    "detail": "The function returns amount >= 200, which is inclusive, but the spec requires the check to be amount > 200."
+  },
+  {
+    "defect": "filter_parcel4 rounds down with floor but spec requires rounding up (ceil)",
+    "class": "SpecificationMismatch",
+    "file": "src/cache18.py",
+    "detail": "The implementation returns math.floor(amount), whereas the spec specifies that the amount should be rounded up using math.ceil."
+  },
+  {
+    "defect": "merge_parcel5 raises ValueError but spec requires TypeError",
+    "class": "SpecificationMismatch",
+    "file": "src/cache18.py",
+    "detail": "The function raises a ValueError for an invalid record, but the spec mandates raising a TypeError."
+  }
+]

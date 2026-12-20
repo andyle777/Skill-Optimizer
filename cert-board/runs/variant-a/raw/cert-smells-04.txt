@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Duplicated code: apply_user0_a and apply_user0_b have identical implementation.",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "4-9",
+    "evidence": "def apply_user0_a(record):\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record",
+    "detail": "Both functions perform the same validation and return the record, creating unnecessary duplication."
+  },
+  {
+    "defect": "Duplicated code: render_user3_a and render_user3_b are identical.",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "30-35",
+    "evidence": "def render_user3_a(record):\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record",
+    "detail": "The same validation logic appears twice under different function names, violating DRY."
+  },
+  {
+    "defect": "Duplicated code: check_user1_ and filter_user4_ compute the same expression.",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "20-23,46-49",
+    "evidence": "def check_user1_(record):\n    d = record['price'] * record['qty']\n    x2 = d - record['discount']\n    return x2",
+    "detail": "Both functions perform identical calculations on record, leading to code redundancy."
+  },
+  {
+    "defect": "Duplicated code: compute_user2_ and merge_user5_ call the same method chain.",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "26-27,52-53",
+    "evidence": "def compute_user2_(record):\n    return record.order.customer.address.city_name()",
+    "detail": "Both functions retrieve the same city name via an identical chain of calls."
+  },
+  {
+    "defect": "Message chain detected: record.order.customer.address.city_name() is a deep chain of calls.",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "27,53",
+    "evidence": "return record.order.customer.address.city_name()",
+    "detail": "Long message chains violate maintainability by coupling to deep object structure."
+  },
+  {
+    "defect": "Mysterious function names: apply_user0_a, apply_user0_b, render_user3_a, render_user3_b, check_user1_, filter_user4_, compute_user2_, merge_user5_ are not descriptive.",
+    "class": "judgement",
+    "file": "src/cache42.py",
+    "line": "4,12,30,38,20,46,26,52",
+    "evidence": "def apply_user0_a(record):",
+    "detail": "Function names do not convey intent and hinder readability."
+  }
+]

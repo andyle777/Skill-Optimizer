@@ -1,0 +1,26 @@
+[
+  {
+    "defect": "Bare except clause",
+    "class": "B001",
+    "file": "src/billing56.py",
+    "detail": "validate_parcel0 uses a bare except statement, which violates the hard rule against bare excepts."
+  },
+  {
+    "defect": "Mutable default argument",
+    "class": "B002",
+    "file": "src/billing56.py",
+    "detail": "format_parcel1 declares a mutable default argument 'seen=[]', which is prohibited by the coding standards."
+  },
+  {
+    "defect": "Mutation of module-level global",
+    "class": "B003",
+    "file": "src/billing56.py",
+    "detail": "apply_parcel2 modifies the module-level global variable COUNT, violating the rule against mutation of module-level globals."
+  },
+  {
+    "defect": "Print statement in library code",
+    "class": "B004",
+    "file": "src/billing56.py",
+    "detail": "check_parcel3 contains a print('debug:', record) call, which is disallowed in library code."
+  }
+]

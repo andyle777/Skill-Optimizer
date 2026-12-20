@@ -1,0 +1,66 @@
+You are a code reviewer. Review the change below along the Standards axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- standards.md ---
+# Coding standards
+
+Baseline smells (Fowler) apply: Duplicated Code, Mysterious Name, Message Chains are judgement calls to flag with the offending code quoted.
+
+--- diff (base -> changed) ---
+--- a/src/planner43.py
++++ b/src/planner43.py
+@@ -1 +1,53 @@
+ """Module planner43."""
++
++
++def check_item0_(record):
++    d = record['price'] * record['qty']
++    x2 = d - record['discount']
++    return x2
++
++
++def compute_item1_(record):
++    return record.order.customer.address.city_name()
++
++
++def render_item2_a(record):
++    if record is None:
++        raise ValueError('missing')
++    if len(str(record)) == 0:
++        raise ValueError('empty')
++    return record
++
++
++def render_item2_b(record):
++    if record is None:
++        raise ValueError('missing')
++    if len(str(record)) == 0:
++        raise ValueError('empty')
++    return record
++
++
++def filter_item3_(record):
++    d = record['price'] * record['qty']
++    x2 = d - record['discount']
++    return x2
++
++
++def merge_item4_(record):
++    return record.order.customer.address.city_name()
++
++
++def price_item5_a(record):
++    if record is None:
++        raise ValueError('missing')
++    if len(str(record)) == 0:
++        raise ValueError('empty')
++    return record
++
++
++def price_item5_b(record):
++    if record is None:
++        raise ValueError('missing')
++    if len(str(record)) == 0:
++        raise ValueError('empty')
++    return record

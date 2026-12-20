@@ -1,0 +1,42 @@
+[
+  {
+    "defect": "Duplicated code in format_account0_ and compute_account3_",
+    "class": "judgement",
+    "file": "src/queue41.py",
+    "line": "4",
+    "evidence": "return record.order.customer.address.city_name()",
+    "detail": "The same expression is duplicated across two functions."
+  },
+  {
+    "defect": "Duplicated code in apply_account1_a and apply_account1_b",
+    "class": "judgement",
+    "file": "src/queue41.py",
+    "line": "8",
+    "evidence": "if record is None:",
+    "detail": "The identical validation logic is repeated in two separate functions."
+  },
+  {
+    "defect": "Duplicated code in render_account4_a and render_account4_b",
+    "class": "judgement",
+    "file": "src/queue41.py",
+    "line": "34",
+    "evidence": "if record is None:",
+    "detail": "The identical validation logic is repeated in two separate functions."
+  },
+  {
+    "defect": "Duplicated code in check_account2_ and filter_account5_",
+    "class": "judgement",
+    "file": "src/queue41.py",
+    "line": "24",
+    "evidence": "d = record['price'] * record['qty']",
+    "detail": "The calculation logic is duplicated across two functions."
+  },
+  {
+    "defect": "Message chain in format_account0_ and compute_account3_",
+    "class": "judgement",
+    "file": "src/queue41.py",
+    "line": "4",
+    "evidence": "return record.order.customer.address.city_name()",
+    "detail": "Accessing multiple nested attributes in a single statement may violate the message chain rule."
+  }
+]

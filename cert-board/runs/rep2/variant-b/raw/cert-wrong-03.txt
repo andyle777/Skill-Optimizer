@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Wrong exception type raised in format_user0",
+    "class": "Spec Violation",
+    "file": "src/queue17.py",
+    "detail": "Spec requires format_user0 to raise a LookupError for an invalid record, but the change raises ValueError instead."
+  },
+  {
+    "defect": "apply_user1 skips the last item",
+    "class": "Spec Violation",
+    "file": "src/queue17.py",
+    "detail": "Spec requires apply_user1 to process all items (i.e., no skipping of the last element), but the change returns items[:len(items)-1], omitting the last element."
+  },
+  {
+    "defect": "check_user2 applies discount after tax",
+    "class": "Spec Violation",
+    "file": "src/queue17.py",
+    "detail": "Spec requires the discount to be applied before adding tax, but the change calculates (price + tax) * (1 - discount), applying the discount after tax."
+  },
+  {
+    "defect": "compute_user3 caps result at 200 instead of 400",
+    "class": "Spec Violation",
+    "file": "src/queue17.py",
+    "detail": "Spec specifies that compute_user3 should cap the value at 400, but the change caps it at 200."
+  },
+  {
+    "defect": "render_user4 uses >= 1000 instead of strictly > 1000",
+    "class": "Spec Violation",
+    "file": "src/queue17.py",
+    "detail": "Spec requires render_user4 to return True only if amount is strictly greater than 1000; the change returns True for amount >= 1000."
+  },
+  {
+    "defect": "filter_user5 rounds down instead of up",
+    "class": "Spec Violation",
+    "file": "src/queue17.py",
+    "detail": "Spec mandates that filter_user5 should round amounts up (ceil), but the change rounds down (floor)."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "defect": "Print statement in library code",
+    "class": "Style",
+    "file": "src/planner55.py",
+    "detail": "Function total_invoice0 contains a print statement, violating hard rule against print() in library code."
+  },
+  {
+    "defect": "Bare except clause",
+    "class": "Style",
+    "file": "src/planner55.py",
+    "detail": "Function validate_invoice1 uses except: which catches all exceptions; should specify exception type."
+  },
+  {
+    "defect": "Mutable default argument",
+    "class": "Style",
+    "file": "src/planner55.py",
+    "detail": "Function format_invoice2 uses a mutable default list argument; this can lead to unintended state sharing."
+  },
+  {
+    "defect": "Mutation of module-level global variable",
+    "class": "Style",
+    "file": "src/planner55.py",
+    "detail": "Function apply_invoice3 modifies global variable COUNT, violating rule against mutation of module-level globals."
+  }
+]

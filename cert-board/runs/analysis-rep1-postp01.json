@@ -1,0 +1,138 @@
+{
+  "paired_tasks": 22,
+  "dropped_from_pairing": [
+    {
+      "task": "cert-smells-02",
+      "a": "parse_failed",
+      "b": "parse_failed"
+    },
+    {
+      "task": "cert-smells-04",
+      "a": "parse_failed",
+      "b": "ok"
+    }
+  ],
+  "planted_findings_in_paired_tasks": 102,
+  "board_mean_gate": {
+    "a": 0.183,
+    "b": 0.111
+  },
+  "board_mean_legacy": {
+    "a": 0.235,
+    "b": 0.216
+  },
+  "scored_subset_mean_gate": {
+    "a": 0.371,
+    "b": 0.136
+  },
+  "scored_subset_mean_legacy": {
+    "a": 0.542,
+    "b": 0.473
+  },
+  "exclusion_rate_gate": {
+    "a": 0.355,
+    "b": 1.0
+  },
+  "unanchored_rate_legacy": {
+    "a": 0.355,
+    "b": 1.0
+  },
+  "paired_diff_gate": {
+    "mean_diff": 0.2349,
+    "ci95": [
+      0.0909,
+      0.4015
+    ],
+    "half_width": 0.1553,
+    "wilcoxon": {
+      "n_nonzero": 8,
+      "w_plus": 36.0,
+      "z": 2.521,
+      "p_two_sided": 0.0117
+    }
+  },
+  "paired_diff_legacy": {
+    "mean_diff": 0.0682,
+    "ci95": [
+      -0.0795,
+      0.2159
+    ],
+    "half_width": 0.1477,
+    "wilcoxon": {
+      "n_nonzero": 16,
+      "w_plus": 91.0,
+      "z": 1.189,
+      "p_two_sided": 0.2343
+    }
+  },
+  "retention_gate_mode": {
+    "both_full": 0,
+    "a_only": 35,
+    "b_only": 0,
+    "partial_or_none": 67
+  },
+  "per_slice_gate_mode": {
+    "cert-clean": {
+      "findings": 0,
+      "a_mean_credit": null,
+      "b_mean_credit": null
+    },
+    "cert-creep": {
+      "findings": 12,
+      "a_mean_credit": 0.0,
+      "b_mean_credit": 0.0
+    },
+    "cert-hard": {
+      "findings": 12,
+      "a_mean_credit": 0.167,
+      "b_mean_credit": 0.0
+    },
+    "cert-missing": {
+      "findings": 30,
+      "a_mean_credit": 0.233,
+      "b_mean_credit": 0.0
+    },
+    "cert-smells": {
+      "findings": 18,
+      "a_mean_credit": 0.167,
+      "b_mean_credit": 0.0
+    },
+    "cert-wrong": {
+      "findings": 30,
+      "a_mean_credit": 0.7,
+      "b_mean_credit": 0.0
+    }
+  },
+  "per_slice_legacy_mode": {
+    "cert-clean": {
+      "findings": 0,
+      "a_mean_credit": null,
+      "b_mean_credit": null
+    },
+    "cert-creep": {
+      "findings": 12,
+      "a_mean_credit": 0.333,
+      "b_mean_credit": 0.167
+    },
+    "cert-hard": {
+      "findings": 12,
+      "a_mean_credit": 0.333,
+      "b_mean_credit": 0.5
+    },
+    "cert-missing": {
+      "findings": 30,
+      "a_mean_credit": 0.667,
+      "b_mean_credit": 0.5
+    },
+    "cert-smells": {
+      "findings": 18,
+      "a_mean_credit": 0.278,
+      "b_mean_credit": 0.167
+    },
+    "cert-wrong": {
+      "findings": 30,
+      "a_mean_credit": 0.7,
+      "b_mean_credit": 0.483
+    }
+  }
+}

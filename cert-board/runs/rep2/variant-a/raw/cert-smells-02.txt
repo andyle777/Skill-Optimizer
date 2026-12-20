@@ -1,0 +1,29 @@
+[
+    {
+        "defect": "Duplicated code between validate_ticket0_ and check_ticket3_",
+        "class": "judgement",
+        "file": "src/report40.py",
+        "line": "3-6",
+        "evidence": "    d = record['price'] * record['qty']",
+        "detail": "Both functions compute the same value using identical logic, creating unnecessary duplication."
+    },
+    {
+        "defect": "Duplicated code between format_ticket1_ and compute_ticket4_",
+        "class": "judgement",
+        "file": "src/report40.py",
+        "line": "8-9",
+        "evidence": "    return record.order.customer.address.city_name()",
+        "detail": "Both functions perform the same address retrieval, duplicating implementation."
+    },
+    {
+        "defect": "Duplicated code between apply_ticket2_a and apply_ticket2_b",
+        "class": "judgement",
+        "file": "src/report40.py",
+        "line": "11-16",
+        "evidence": "    if record is None:",
+        "detail": "Both functions perform identical validation logic, resulting in code duplication."
+    },
+    {
+        "defect": "Duplicated code between render_ticket5_a and render_ticket5_b",
+        "class": "judgement",
+        "file": "src/report

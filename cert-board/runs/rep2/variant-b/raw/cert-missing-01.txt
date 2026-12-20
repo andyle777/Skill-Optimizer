@@ -1,0 +1,8 @@
+[
+  {
+    "defect": "Missing function(s) required by spec",
+    "class": "MissingFunction",
+    "file": "src/ledger1.py",
+    "detail": "Functions validate_order0, filter_order1, price_order2, merge_order3, render_order4, compute_order5 are not defined."
+  }
+]

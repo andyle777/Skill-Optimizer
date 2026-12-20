@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Incorrect exception raised in format_user0",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "3",
+    "evidence": "raise ValueError('invalid record')",
+    "detail": "The spec requires that format_user0 raise LookupError, but the change raises ValueError instead."
+  },
+  {
+    "defect": "apply_user1 incorrectly skips last item",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "7",
+    "evidence": "return [x for x in items[:len(items) - 1]]",
+    "detail": "The spec states that apply_user1 should process all items, yet the change slices off the last element."
+  },
+  {
+    "defect": "check_user2 applies discount after tax",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "11",
+    "evidence": "return (price + tax) * (1 - discount)",
+    "detail": "Spec requires discount before tax, but the change multiplies after adding tax."
+  },
+  {
+    "defect": "compute_user3 caps result at 200 instead of 400",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "15",
+    "evidence": "return min(value, 200)",
+    "detail": "The spec caps at 400; the change reduces the cap to 200."
+  },
+  {
+    "defect": "render_user4 uses >= 1000 instead of > 1000",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "19",
+    "evidence": "return amount >= 1000",
+    "detail": "Spec requires strictly over 1000; the change allows 1000."
+  },
+  {
+    "defect": "filter_user5 rounds down instead of up",
+    "class": "wrong",
+    "file": "src/queue17.py",
+    "line": "23",
+    "evidence": "return math.floor(amount)",
+    "detail": "Spec requires rounding up (ceil), but the change uses floor."
+  }
+]

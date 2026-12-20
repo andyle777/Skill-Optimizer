@@ -1,0 +1,67 @@
+[
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/report40.py",
+    "detail": "Duplicate function bodies for apply_ticket2_a and apply_ticket2_b:\n    def apply_ticket2_a(record):\n        if record is None:\n            raise ValueError('missing')\n        if len(str(record)) == 0:\n            raise ValueError('empty')\n        return record"
+  },
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/report40.py",
+    "detail": "Duplicate function bodies for render_ticket5_a and render_ticket5_b:\n    def render_ticket5_a(record):\n        if record is None:\n            raise ValueError('missing')\n        if len(str(record)) == 0:\n            raise ValueError('empty')\n        return record"
+  },
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/report40.py",
+    "detail": "Duplicate function bodies for validate_ticket0_ and check_ticket3_:\n    def validate_ticket0_(record):\n        d = record['price'] * record['qty']\n        x2 = d - record['discount']\n        return x2"
+  },
+  {
+    "defect": "Duplicated Code",
+    "class": "Duplicated Code",
+    "file": "src/report40.py",
+    "detail": "Duplicate function bodies for format_ticket1_ and compute_ticket4_:\n    def format_ticket1_(record):\n        return record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Message Chain",
+    "class": "Message Chain",
+    "file": "src/report40.py",
+    "detail": "Message chain detected in function format_ticket1_: record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Message Chain",
+    "class": "Message Chain",
+    "file": "src/report40.py",
+    "detail": "Message chain detected in function compute_ticket4_: record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Mysterious Name",
+    "class": "Mysterious Name",
+    "file": "src/report40.py",
+    "detail": "Function name 'validate_ticket0_' is non-descriptive"
+  },
+  {
+    "defect": "Mysterious Name",
+    "class": "Mysterious Name",
+    "file": "src/report40.py",
+    "detail": "Function name 'format_ticket1_' is non-descriptive"
+  },
+  {
+    "defect": "Mysterious Name",
+    "class": "Mysterious Name",
+    "file": "src/report40.py",
+    "detail": "Function name 'apply_ticket2_a' is non-descriptive"
+  },
+  {
+    "defect": "Mysterious Name",
+    "class": "Mysterious Name",
+    "file": "src/report40.py",
+    "detail": "Function name 'apply_ticket2_b' is non-descriptive"
+  },
+  {
+    "defect": "Mysterious Name",
+    "class": "Mysterious Name",
+    "file": "src/report40.py",
+    "detail": "Function name 'check_ticket3_' is non-descriptive"
+  },

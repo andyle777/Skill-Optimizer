@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Duplicate implementation of calculation logic",
+    "class": "Duplicate Code",
+    "file": "src/planner43.py",
+    "detail": "Functions check_item0_ and filter_item3_ perform identical operations on 'price', 'qty', 'discount'."
+  },
+  {
+    "defect": "Duplicate implementation of location resolution logic",
+    "class": "Duplicate Code",
+    "file": "src/planner43.py",
+    "detail": "Functions compute_item1_ and merge_item4_ both return record.order.customer.address.city_name()."
+  },
+  {
+    "defect": "Duplicate validation logic",
+    "class": "Duplicate Code",
+    "file": "src/planner43.py",
+    "detail": "Functions render_item2_a and render_item2_b both validate record is not None or empty and return it."
+  },
+  {
+    "defect": "Duplicate validation logic",
+    "class": "Duplicate Code",
+    "file": "src/planner43.py",
+    "detail": "Functions price_item5_a and price_item5_b both validate record is not None or empty and return it."
+  },
+  {
+    "defect": "Functions have unclear and non-descriptive names",
+    "class": "Mysterious Name",
+    "file": "src/planner43.py",
+    "detail": "Functions like check_item0_, compute_item1_, render_item2_a, etc. use cryptic naming with numeric suffixes."
+  },
+  {
+    "defect": "Message chain longer than allowed length",
+    "class": "Message Chain",
+    "file": "src/planner43.py",
+    "detail": "Functions compute_item1_ and merge_item4_ use chain record.order.customer.address.city_name()."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "defect": "Mutable default argument in function format_payment0",
+    "class": "hard",
+    "file": "src/search57.py",
+    "line": 4,
+    "evidence": "\"def format_payment0(record, seen=[]):\"",
+    "detail": "Mutable default arguments are disallowed by hard rules."
+  },
+  {
+    "defect": "print statement in library code",
+    "class": "hard",
+    "file": "src/search57.py",
+    "line": 18,
+    "evidence": "\"print('debug:', record)\"",
+    "detail": "print() is disallowed in library code."
+  },
+  {
+    "defect": "Bare except clause",
+    "class": "hard",
+    "file": "src/search57.py",
+    "line": 25,
+    "evidence": "\"except:\"",
+    "detail": "Bare except clauses violate hard rules."
+  },
+  {
+    "defect": "Mutation of module-level global COUNT",
+    "class": "hard",
+    "file": "src/search57.py",
+    "line": 13,
+    "evidence": "\"COUNT += 1\"",
+    "detail": "Module-level globals should not be mutated."
+  }
+]

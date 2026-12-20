@@ -1,0 +1,114 @@
+[
+  {
+    "defect": "Duplicate code between validate_ticket0_ and check_ticket3_.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "5",
+    "evidence": "    d = record['price'] * record['qty']",
+    "detail": "Both functions compute the same value using identical lines."
+  },
+  {
+    "defect": "Duplicate code between format_ticket1_ and compute_ticket4_.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "11",
+    "evidence": "    return record.order.customer.address.city_name()",
+    "detail": "Both functions return the same city name using identical logic."
+  },
+  {
+    "defect": "Duplicate code between apply_ticket2_a and apply_ticket2_b.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "15",
+    "evidence": "    if record is None:",
+    "detail": "Both functions perform identical validation and return the record."
+  },
+  {
+    "defect": "Duplicate code between render_ticket5_a and render_ticket5_b.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "41",
+    "evidence": "    if record is None:",
+    "detail": "Both functions perform identical validation and return the record."
+  },
+  {
+    "defect": "Long attribute access chain (message chain) in format_ticket1_.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "11",
+    "evidence": "    return record.order.customer.address.city_name()",
+    "detail": "Accessing record.order.customer.address.city_name() violates the message chain smell."
+  },
+  {
+    "defect": "Long attribute access chain (message chain) in compute_ticket4_.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "37",
+    "evidence": "    return record.order.customer.address.city_name()",
+    "detail": "Accessing record.order.customer.address.city_name() violates the message chain smell."
+  },
+  {
+    "defect": "Mysterious function name: validate_ticket0_.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "4",
+    "evidence": "def validate_ticket0_(record):",
+    "detail": "Function name includes a numeric suffix and an underscore, which is unclear."
+  },
+  {
+    "defect": "Mysterious function name: format_ticket1_.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "10",
+    "evidence": "def format_ticket1_(record):",
+    "detail": "Function name includes a numeric suffix and an underscore, which is unclear."
+  },
+  {
+    "defect": "Mysterious function name: apply_ticket2_a.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "14",
+    "evidence": "def apply_ticket2_a(record):",
+    "detail": "Function name includes a numeric suffix and an underscore, which is unclear."
+  },
+  {
+    "defect": "Mysterious function name: apply_ticket2_b.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "22",
+    "evidence": "def apply_ticket2_b(record):",
+    "detail": "Function name includes a numeric suffix and an underscore, which is unclear."
+  },
+  {
+    "defect": "Mysterious function name: check_ticket3_.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "30",
+    "evidence": "def check_ticket3_(record):",
+    "detail": "Function name includes a numeric suffix and an underscore, which is unclear."
+  },
+  {
+    "defect": "Mysterious function name: compute_ticket4_.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "36",
+    "evidence": "def compute_ticket4_(record):",
+    "detail": "Function name includes a numeric suffix and an underscore, which is unclear."
+  },
+  {
+    "defect": "Mysterious function name: render_ticket5_a.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "40",
+    "evidence": "def render_ticket5_a(record):",
+    "detail": "Function name includes a numeric suffix and an underscore, which is unclear."
+  },
+  {
+    "defect": "Mysterious function name: render_ticket5_b.",
+    "class": "judgement",
+    "file": "src/report40.py",
+    "line": "48",
+    "evidence": "def render_ticket5_b(record):",
+    "detail": "Function name includes a numeric suffix and an underscore, which is unclear."
+  }
+]

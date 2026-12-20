@@ -1,0 +1,8 @@
+--- a/src/planner67.py
++++ b/src/planner67.py
+@@ -1 +1,5 @@
+ """Module planner67."""
++
++
++def process_user(record):
++    return record

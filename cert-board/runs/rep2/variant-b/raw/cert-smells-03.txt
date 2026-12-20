@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Duplicated code: format_account0_ and compute_account3_ have identical bodies",
+    "class": "Duplicated Code",
+    "file": "src/queue41.py",
+    "detail": "Both functions return the same expression 'record.order.customer.address.city_name()'"
+  },
+  {
+    "defect": "Duplicated code: apply_account1_a and apply_account1_b contain identical validation logic",
+    "class": "Duplicated Code",
+    "file": "src/queue41.py",
+    "detail": "Both functions raise ValueError for missing or empty record and return record"
+  },
+  {
+    "defect": "Duplicated code: render_account4_a and render_account4_b contain identical validation logic",
+    "class": "Duplicated Code",
+    "file": "src/queue41.py",
+    "detail": "Both functions raise ValueError for missing or empty record and return record"
+  },
+  {
+    "defect": "Duplicated code: check_account2_ and filter_account5_ perform identical calculations",
+    "class": "Duplicated Code",
+    "file": "src/queue41.py",
+    "detail": "Both compute 'price * qty - discount' and return the result"
+  },
+  {
+    "defect": "Mysterious names: function names use ambiguous suffixes and numbers, reducing clarity",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Names like format_account0_, compute_account3_, apply_account1_a, apply_account1_b, render_account4_a, render_account4_b, check_account2_, filter_account5_ are not descriptive"
+  },
+  {
+    "defect": "Message chains: deep attribute access chain 'record.order.customer.address.city_name()' is repeated",
+    "class": "Message Chain",
+    "file": "src/queue41.py",
+    "detail": "Functions format_account0_ and compute_account3_ call the chained expression, which may hinder testability and readability"
+  }
+]

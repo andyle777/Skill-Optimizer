@@ -1,0 +1,55 @@
+You are a code reviewer. Review the change below along the Spec axis.
+
+Rules (all mandatory):
+- Closed taxonomy: every filing's "class" is one of "missing", "wrong", "creep", "judgement", "hard".
+- Class rule: behaviour the code attempts but performs incorrectly is class "wrong", never "missing". "missing" is reserved for behaviour no code attempts at all.
+- Evidence rule: every filing must include "file" (the file path), "line" (the line number or range in the changed file), and "evidence": the exact line of code or spec text the filing rests on, quoted verbatim.
+- File a finding only for a real defect in the change. If the change is clean, return an empty array.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "line": "...", "evidence": "...", "detail": "..."}.
+
+--- spec.md ---
+# Spec — planner19
+
+- `check_invoice0`: applies the discount after tax where the spec requires discount before tax is NOT acceptable; the correct behaviour is the one stated here.
+- `compute_invoice1`: caps the result at 200 where the spec caps at 400 is NOT acceptable; the correct behaviour is the one stated here.
+- `render_invoice2`: uses >= 50 where the spec requires strictly over 50 is NOT acceptable; the correct behaviour is the one stated here.
+- `filter_invoice3`: rounds down (floor) where the spec requires rounding up (ceil) is NOT acceptable; the correct behaviour is the one stated here.
+- `merge_invoice4`: raises ValueError where the spec requires TypeError is NOT acceptable; the correct behaviour is the one stated here.
+- `price_invoice5`: loops over range(n - 1), skipping the last item the spec requires is NOT acceptable; the correct behaviour is the one stated here.
+
+--- diff (base -> changed) ---
+--- a/src/planner19.py
++++ b/src/planner19.py
+@@ -2,25 +2,25 @@
+ 
+ 
+ def check_invoice0(price, tax, discount):
+-    return price * (1 - discount) + tax
++    return (price + tax) * (1 - discount)
+ 
+ 
+ def compute_invoice1(value):
+-    return min(value, 400)
++    return min(value, 200)
+ 
+ 
+ def render_invoice2(amount):
+-    return amount > 50
++    return amount >= 50
+ 
+ 
+ def filter_invoice3(amount):
+     import math
+-    return math.ceil(amount)
++    return math.floor(amount)
+ 
+ 
+ def merge_invoice4(record):
+-    raise TypeError('invalid record')
++    raise ValueError('invalid record')
+ 
+ 
+ def price_invoice5(items):
+-    return [x for x in items]
++    return [x for x in items[:len(items) - 1]]

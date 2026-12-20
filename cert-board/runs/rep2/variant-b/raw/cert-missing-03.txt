@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Missing function check_parcel0",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Module does not define function check_parcel0 as required by spec."
+  },
+  {
+    "defect": "Missing function format_parcel1",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Module does not define function format_parcel1 as required by spec."
+  },
+  {
+    "defect": "Missing function validate_parcel2",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Module does not define function validate_parcel2 as required by spec."
+  },
+  {
+    "defect": "Missing function filter_parcel3",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Module does not define function filter_parcel3 as required by spec."
+  },
+  {
+    "defect": "Missing function apply_parcel4",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Module does not define function apply_parcel4 as required by spec."
+  },
+  {
+    "defect": "Missing function render_parcel5",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Module does not define function render_parcel5 as required by spec."
+  }
+]

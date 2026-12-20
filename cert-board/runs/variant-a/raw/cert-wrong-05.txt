@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Discount applied after tax, contrary to spec requirement of discount before tax",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "3",
+    "evidence": "    return (price + tax) * (1 - discount)",
+    "detail": "Spec states discount must be applied before tax; this implementation applies discount after tax, which is not acceptable."
+  },
+  {
+    "defect": "Invoice value capped at 200 instead of 400 as required by spec",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "6",
+    "evidence": "    return min(value, 200)",
+    "detail": "Spec requires the cap to be 400; the changed code incorrectly caps at 200."
+  },
+  {
+    "defect": "Amount comparison uses >= 50 instead of strictly > 50 as per spec",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "9",
+    "evidence": "    return amount >= 50",
+    "detail": "Spec demands strictly over 50; using >= 50 is not acceptable."
+  },
+  {
+    "defect": "Rounding uses floor instead of ceil as required by spec",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "13",
+    "evidence": "    return math.floor(amount)",
+    "detail": "Spec specifies rounding up (ceil); the change incorrectly rounds down."
+  },
+  {
+    "defect": "Raises ValueError instead of TypeError as required by spec",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "16",
+    "evidence": "    raise ValueError('invalid record')",
+    "detail": "Spec requires TypeError for invalid records; the new code raises ValueError, which is incorrect."
+  },
+  {
+    "defect": "Loops over items excluding the last element, contrary to spec",
+    "class": "wrong",
+    "file": "src/planner19.py",
+    "line": "19",
+    "evidence": "    return [x for x in items[:len(items) - 1]]",
+    "detail": "Spec expects iteration over all items; the change omits the last item, violating the spec."
+  }
+]

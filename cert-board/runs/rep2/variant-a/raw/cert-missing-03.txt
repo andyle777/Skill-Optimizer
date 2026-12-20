@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "Missing function check_parcel0 as per spec",
+    "class": "missing",
+    "file": "src/invoice3.py",
+    "line": "1",
+    "evidence": "- check_parcel0(record): process one parcel record and return the result.",
+    "detail": "Spec requires a function named check_parcel0(record) but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function format_parcel1 as per spec",
+    "class": "missing",
+    "file": "src/invoice3.py",
+    "line": "1",
+    "evidence": "- format_parcel1(record): process one parcel record and return the result.",
+    "detail": "Spec requires a function named format_parcel1(record) but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function validate_parcel2 as per spec",
+    "class": "missing",
+    "file": "src/invoice3.py",
+    "line": "1",
+    "evidence": "- validate_parcel2(record): process one parcel record and return the result.",
+    "detail": "Spec requires a function named validate_parcel2(record) but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function filter_parcel3 as per spec",
+    "class": "missing",
+    "file": "src/invoice3.py",
+    "line": "1",
+    "evidence": "- filter_parcel3(record): process one parcel record and return the result.",
+    "detail": "Spec requires a function named filter_parcel3(record) but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function apply_parcel4 as per spec",
+    "class": "missing",
+    "file": "src/invoice3.py",
+    "line": "1",
+    "evidence": "- apply_parcel4(record): process one parcel record and return the result.",
+    "detail": "Spec requires a function named apply_parcel4(record) but it is not defined in the module."
+  },
+  {
+    "defect": "Missing function render_parcel5 as per spec",
+    "class": "missing",
+    "file": "src/invoice3.py",
+    "line": "1",
+    "evidence": "- render_parcel5(record): process one parcel record and return the result.",
+    "detail": "Spec requires a function named render_parcel5(record) but it is not defined in the module."
+  }
+]

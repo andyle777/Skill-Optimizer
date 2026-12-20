@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Wrong exception type: format_user0 raises ValueError instead of LookupError per spec",
+    "class": "SpecMismatch",
+    "file": "src/queue17.py",
+    "detail": "Spec requires LookupError, but code raises ValueError."
+  },
+  {
+    "defect": "apply_user1 excludes last item, spec requires all items included",
+    "class": "SpecMismatch",
+    "file": "src/queue17.py",
+    "detail": "Code returns items[:len(items)-1], missing the last element."
+  },
+  {
+    "defect": "check_user2 applies discount after tax, spec requires discount before tax",
+    "class": "SpecMismatch",
+    "file": "src/queue17.py",
+    "detail": "Code applies discount after adding tax, violating spec."
+  },
+  {
+    "defect": "compute_user3 caps at 200 instead of 400 per spec",
+    "class": "SpecMismatch",
+    "file": "src/queue17.py",
+    "detail": "Spec expects min(value, 400), code uses min(value, 200)."
+  },
+  {
+    "defect": "render_user4 uses >= 1000, spec requires > 1000",
+    "class": "SpecMismatch",
+    "file": "src/queue17.py",
+    "detail": "Condition should be amount > 1000, not amount >= 1000."
+  },
+  {
+    "defect": "filter_user5 floors amount, spec requires ceil",
+    "class": "SpecMismatch",
+    "file": "src/queue17.py",
+    "detail": "Code uses math.floor, spec wants math.ceil."
+  }
+]

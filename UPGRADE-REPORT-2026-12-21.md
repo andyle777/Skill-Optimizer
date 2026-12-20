@@ -1,0 +1,491 @@
+# Skill Optimizer — Upgrade Report, 21 Dec 2026
+
+**Order:** Andy, 21 Dec 2026 (voice call) — upgrade Skill Optimizer
+and test it today; install into Samus's harness only after this
+report (the install step is *not* done here; variants are staged,
+nothing was copied into `~/workspace/custom-skills/`, nothing was
+pushed anywhere). Additions on the same call: a research-papers
+sweep, and Groq authorised for public grunt work only.
+
+**Before state (verified 21 Dec 2026, before any change):**
+v3 regression gate `PASS (101 checks, 0 failures)`; rescore-v4
+gate `PASS (0 failures)`; bundled example `PASS — task 1 scores
+1.000 in gate mode`. Release and rig copies of all five scripts
+byte-identical.
+
+---
+
+## Lever 1 — Gate loophole: exclusion rate on every score ✅ LANDED
+
+**The hole (README, Honest limits):** in gate mode, a filing that
+fails the evidence check is excluded before scoring, so uncited
+noise cost nothing — a task that would score 0.75 with the filing
+counted read 1.0 with it excluded.
+
+**The fix:** `score_v4.py` (rig copy edited, staged byte-identical
+to the release) now computes, per task and board-wide:
+
+- `exclusion_rate` = filings excluded by the gate / filings received
+  (structurally 0 in legacy mode, which excludes nothing);
+- `unanchored_rate` = filings that failed the evidence check /
+  filings received (counted in both modes);
+- plus `total_filings` and `excluded_filings` counts on the face of
+  the output.
+
+Scoring maths is **unchanged** — the rates are computed from counts
+the scorer already tracked. One reporting field was corrected in
+passing and is flagged here per the work order: per-task
+`unanchored_reported` in legacy mode previously read the gate-mode
+exclusion counter (always 0 in legacy, i.e. wrong); it now counts
+the filings actually reported. No score, credit, FP count, or board
+mean moved — proven by the gates below.
+
+**Reporting guidance:** `test-protocol.md` gains a section
+("Exclusion rate — stated on every gate-mode score, 21 Dec 2026"):
+a gate-mode score quoted without its exclusion rate is an
+incomplete report; the required format is score, noise term,
+exclusion rate with its counts. The README's Honest-limits gate
+bullet is amended to record that the trade is now priced on the
+face of every score. The trade itself is unchanged — it is no
+longer silent.
+
+**Actual output (regression negative test, gate mode):**
+
+```
+negative-test board: 0.917 | exclusion_rate: 0.133 | excluded: 2 of 15 filings
+```
+
+Before this change, that board read simply "0.917". It now reads
+"0.917, exclusion rate 0.133 — 2 of 15 filings excluded", which is
+the difference the fix exists to make.
+
+**New tests:** `rescore-v4/run_gate.py` gains **Part F** (24 checks,
+all pass): rate arithmetic per task and board-wide in both modes,
+legacy excludes-nothing-but-reports, and round-4 rep1 at exclusion
+rate 0.0 (38/38 anchored, as recorded).
+
+---
+
+## Lever 4 — Regression gate ✅ ALL PASS (final state, 21 Dec 2026)
+
+```
+v3 gate verdict: PASS (101 checks, 0 failures)
+gate verdict: PASS (0 failures)            [rescore-v4, parts A–F]
+EXAMPLE: PASS — task 1 scores 1.000 in gate mode, evidence gate
+         and phantom check exercised
+```
+
+Recorded scores reproduce exactly, including every figure the
+exclusion-rate change could have touched. Release and rig copies
+of `score_v4.py`, `score_v3.py`, `test-protocol.md`, and
+`rejected-edit-buffer.md` verified byte-identical after staging.
+
+---
+
+## Lever 2 — Transfer runs over Samus's own skills ✅ DONE
+
+The optimiser's method (taxonomy classification +
+offload-to-references under a guard) run over four skills it was
+**not** tuned on. Guard = a retention audit defined in
+`transfer-runs/run_transfer.py` (load-bearing items — headings,
+backtick-quoted tokens, normative sentences — must survive in the
+variant or its references at ≥0.9 word containment per item). It is
+a transfer proxy, **not** the board score, and is labelled as such
+everywhere it is quoted. Variants are staged at
+`transfer-runs/2026-12-21/<skill>/`; the live skills were not
+modified. Sizes are bytes and words (`wc -c` / `wc -w`) — no token
+figures exist in this environment and none were invented.
+
+| Skill | Main file before | Main file after | Δ bytes | Excluded from main | Retention audit (of N items) | Verdict |
+|---|---|---|---|---|---|---|
+| power-suit | 9,802 B / 1,498 w | 4,463 B / 703 w | −54.5% | 3 blocks, 5,339 B → 3 reference files (6,434 B) | 20/20 ≥0.9, mean 1.000 | Prune kept |
+| ether-memories | 2,954 B / 357 w | 2,383 B / 281 w | −19.3% | 1 block, 571 B → 1 reference file (1,017 B) | 44/44 ≥0.9, mean 1.000 | Prune kept |
+| senses | 4,505 B / 699 w | 4,364 B / 675 w | −3.1% | 1 clause, 141 B → 1 reference file (513 B) | 17/17 ≥0.9, mean 1.000 | Prune kept |
+| gearbox | 2,971 B / 482 w | 2,971 B / 482 w | 0% | 0 | 8/8, trivially 1.000 | **No prune — correct negative** |
+
+Notes, honestly stated:
+
+- power-suit's offload is the real one: three mode modules
+  (Brainstorm, Monk-Philosopher, GM Commander Engine) moved
+  verbatim to `references/`, heading + activation paragraph +
+  pointer kept in the main file — the rig's own progressive-
+  disclosure shape. Reference files carry offload headers, so the
+  variant *total* exceeds the original; the saving is in what
+  loads by default, reported that way, not as a total-bytes cut.
+- senses is already at anchor density: the only background content
+  was the UEL gauntlet record inside one bullet (141 bytes).
+- gearbox is the control result: classification found every
+  section core, so the optimiser's correct output was the original
+  file, byte-identical. The method does not manufacture prunes.
+- Audit score "before" is 1.000 by construction (the original
+  against itself); the meaningful figure is the after-audit, which
+  is 1.000 mean containment on all four because every move was
+  verbatim relocation — nothing was paraphrased or cut.
+
+**Ledger:** all four runs are recorded in the project's usage
+ledger (`~/workspace/samus/efficient-skill-test/live-ledger.md`,
+entries #2–#5 appended in its format; entry #1 untouched). The
+ledger's open question — whether any of this pays back — stays
+open: these are optimiser runs, not live uses of the variants.
+
+---
+
+## Lever 3 — Certification board ✅ BUILT; live-scored subset reported with its fraction
+
+**Design followed** (fix-method-audit issue 3; framework
+Principle 2): fixtures built like the smoke board's — planted
+defects with cached ground truth — sliced by task type; paired
+comparisons only; bootstrap CIs on the difference; per-slice
+retention kept visible instead of collapsed to one scalar.
+
+**Built:** `cert-board/` — generator (`generate_board.py`, fixed
+seed, reproducible), **72 tasks, 344 planted findings** (inside the
+design's 300–500 range), all 344 with cached evidence quotes:
+
+| Slice | Tasks | Findings |
+|---|---|---|
+| cert-missing | 14 | 84 |
+| cert-wrong | 14 | 84 |
+| cert-smells | 16 | 96 |
+| cert-creep | 10 | 40 |
+| cert-hard | 10 | 40 |
+| cert-clean (control) | 8 | 0 |
+
+**Live run (Groq, `openai/gpt-oss-20b`, the rig's recorded
+route):** paired arms on the same fixtures — variant A = the rig's
+brief discipline (closed taxonomy, class rule, evidence rule);
+variant B = a plain brief (no evidence requirement, no class rule,
+free labels). Subset sized by measured per-call cost (~3,000
+tokens/call incl. reasoning, calibrated on cert-wrong-01 before
+the run): 24 tasks per arm, 48 passes. **45 of 48 passes returned
+usable output; 3 parse-failed** (variant A on cert-smells-02 and
+cert-smells-04 returned empty replies — reasoning consumed the
+budget; variant B on cert-smells-02 returned non-JSON text).
+**22 tasks paired; 102 planted findings live-scored = 29.7% of
+the board's 344 findings.** The remaining 242 findings are built
+and awaiting reviewer budget — reported as unscored coverage, not
+dropped. Groq spend: **74,861 tokens across the 48 run passes**
+(run log), plus 5,319 tokens across 2 calibration calls before
+the run — stated separately, not summed into one figure.
+
+**Results — legacy mode is the quality comparison** (both arms'
+filings counted; gate mode on variant B is the documented misuse
+shape — B was never asked for citations, so the gate excludes
+100% of its filings by construction):
+
+- Scored-subset task means (22 paired tasks): **A 0.542, B 0.473**.
+- Paired difference (A − B): **+0.068**, bootstrap 95% CI
+  **[−0.080, +0.216]** (10,000 resamples), Wilcoxon signed-rank
+  p = 0.234 — direction favours the anchored brief; **not
+  significant at this N**, and reported as such.
+- Per-slice mean credit per planted finding (legacy mode):
+
+| Slice | Findings | A | B |
+|---|---|---|---|
+| cert-wrong | 30 | 0.700 | 0.483 |
+| cert-missing | 30 | 0.667 | 0.500 |
+| cert-creep | 12 | 0.333 | 0.167 |
+| cert-smells | 18 | 0.278 | 0.167 |
+| cert-hard | 12 | 0.333 | **0.500** |
+| cert-clean | 0 planted | 0 FPs in 3 tasks | 0 FPs in 3 tasks |
+
+  A ≥ B on five of six slices; B beat A on cert-hard. Absolute
+  levels are low for both arms — this board is far harder for
+  gpt-oss-20b than the 6-task smoke board, or its matchers are
+  stricter; either way the levels are reported, not hidden.
+- Filing volume: A filed 76, B filed 107, on the same fixtures —
+  the unanchored brief produced ~41% more filings for less credit.
+
+**Gate mode on the grown board (Lever 1's reporting doing its
+job):** exclusion rates — **A 0.447 (34 of 76 filings), B 1.000
+(107 of 107)**. B's 1.000 is by construction (see above). A's
+0.447 is a real instrument finding: 20 of the exclusions are
+cert-missing filings whose evidence quotes stripped the spec
+line's markdown backticks, which the shipped phantom check
+(literal substring after whitespace collapse) reads as absent.
+The gate behaved as shipped; the friction is real, is now visible
+on the face of the score instead of buried in it, and the
+candidate fix is logged as buffer item **P-01** (backtick-tolerant
+quote matching) — **proposed, not landed**: it changes a shipped
+instrument and needs the full gate re-run plus Andy's tap.
+
+**Resolution vs the smoke board:** the smoke board (6 tasks /
+11 findings) moves 0.042 of board mean per false positive, and a
+finding-level proportion at N=11 carries a 95% CI half-width of
+±0.295 (p=0.5 worst case). This run's paired-difference CI
+half-width is **0.148** at 22 paired tasks, and the finding-level
+half-width at N=102 is **±0.097** — roughly a 3× cut. Scoring the
+full 344-finding board would bring ±0.053. Certification-grade
+resolution is still not claimed: per Wang (below), the next
+power purchase should be repeat reps per fixture, not more
+fixtures — logged as buffer item P-02.
+
+---
+
+## Research — papers checked against the rig's own record
+
+Full sweep (26 papers, verified links) in
+`research-sweep-2026-12-21.md`. What was used, rejected, or
+confirmed — each checked against this project's recorded results
+first (a paper is a compass, not a map):
+
+- **Wang, "Measuring all the noises of LLM Evals"**
+  (arXiv:2512.21326, Dec 2025) — **ADOPTED as a design
+  correction.** Paired prediction noise usually exceeds data
+  noise; repeats per item buy more power than more items. Checked
+  against our record: consistent (rounds 4–5 already run 3 reps;
+  the 30 probe repeats exist because single-run labels flip).
+  Applied honestly in reverse: this board run bought items
+  before reps (1 rep per arm) — logged as P-02 so the next round
+  reverses the order.
+- **CALM / "Justice or Prejudice?"** (arXiv:2410.02736) +
+  **CiteCheck** (arXiv:2605.27700) + **ALCE** (EMNLP 2023) —
+  **CONFIRM existing design, no change.** CALM's authority bias
+  (fabricated citations sway LLM judges) is exactly why this
+  rig's evidence check is a deterministic retrieve-then-verify
+  (quote must appear in the shown material), not a judge's
+  opinion. The board run reconfirmed the value: the phantom
+  check caught format-stripped quotes mechanically, with reasons
+  printed.
+- **Cost-of-Pass** (arXiv:2504.13359) — **ADOPTED in principle,
+  BLOCKED in practice.** Cost per attempt ÷ pass rate is the
+  right headline for the ledger, but this environment still has
+  no tokenizer and no per-call price feed for own-token runs, so
+  the ledger keeps its four-numbers discipline in bytes/words.
+  Recorded as the ledger's next metric, not claimed as live.
+- **EvoSkill v2** (arXiv:2610.25931, author-only) —
+  **REJECTED for this rig.** Its accept-every-epoch, no-selection
+  stance contradicts both Andy's gate doctrine and our own
+  record: the rejected-edit buffer and the guard exist because
+  selection on measured regressions demonstrably caught real
+  damage here (rounds 1–2 guard holds). Its cost-per-point-gained
+  reporting is noted as worth borrowing if the ledger ever gets
+  prices.
+- **SCULPT** (ACL 2025, arXiv:2410.20788) — **ADOPTED as
+  description.** Tree/node-local edits are what the transfer
+  builder in fact did (section-granular moves, nothing flat-
+  rewritten); the paper gives the pattern a name and a citation.
+- **FrugalPrompt** (arXiv:2510.16439) — **CONFIRMS a standing
+  refusal.** Token-level compression collapses on reasoning/
+  procedural content; the audit already rejected structure-blind
+  compression (LLMLingua) for skill text on local evidence. No
+  change; the warning now has a second source.
+- **SkillsBench** (arXiv:2602.12670, author-only) — **NOTED
+  only.** Its "focused skills of 2–3 modules beat comprehensive
+  bundles" points the same way as the power-suit offload (3
+  modules out, core kept); its tasks are not ours, so none of
+  its numbers are imported.
+- **CAPO racing** (AutoML 2025, arXiv:2504.16005) —
+  **DEFERRED.** Early elimination would cut board evaluation
+  cost, but this board scores saved outputs deterministically;
+  racing applies to candidate *generation*, which this upgrade
+  did not do. Candidate for a future candidate-screening round.
+
+## Groq use — what it was and wasn't used for
+
+Used: the 48 certification-board reviewer passes (plus 2
+calibration calls) — bulk review of **synthetic, generic fixtures
+generated for this board**. No private material of any kind went
+through Groq: no custom-skill contents, no files of Andy's, no
+memory content. Not used for the papers sweep: web search results
+carried it, and per the order, Groq was not burned for its own
+sake. Total Groq tokens: 74,861 (run) + 5,319 (calibration),
+inside the free tier's documented daily limits, paced at 25 s.
+
+## What failed, was interrupted, or was not done — plainly
+
+- **3 of 48 board passes parse-failed** (causes above); 2 tasks
+  dropped from pairing, counted and named in `runs/analysis.json`.
+- **The board run was interrupted once** by a service restart
+  after 2 calls; the runner is resumable and completed without
+  re-spending those calls.
+- **Full-board scoring not done:** 102 of 344 findings (29.7%)
+  live-scored. The board itself is built to full design size;
+  the unscored remainder awaits reviewer budget (Groq free-tier
+  daily caps), and per P-02 the next spend should buy reps first.
+- **P-01 (backtick-tolerant quote matching) not landed** — needs
+  Andy's tap and a full gate re-run; the exclusion rate keeps
+  its cost visible meanwhile.
+- **Token savings remain unproven** — unchanged from the README.
+  Nothing in this upgrade manufactures a tokenizer.
+- **Nothing pushed, nothing installed.** All work is local:
+  rig + release dirs. The staged transfer variants wait at
+  `transfer-runs/2026-12-21/`; installing any of them into
+  `~/workspace/custom-skills/` is a separate step at Andy's tap.
+
+## Files changed / created
+
+- `score_v4.py` — exclusion-rate reporting (rig + release, identical)
+- `test-protocol.md` — exclusion-rate reporting rule (rig + release)
+- `README.md` — Honest-limits gate bullet amended (release)
+- `rejected-edit-buffer.md` — P-00/P-01/P-02 recorded (rig + release)
+- `rescore-v4/run_gate.py` — Part F added (rig; the gate lives there)
+- `transfer-runs/` — builder, 4 staged variants + references, `results.json`
+- `cert-board/` — generator, board (72 tasks + manifest), board
+  scorer, Groq runner, run outputs, `runs/analysis.json`
+- `live-ledger.md` — entries #2–#5 appended (rig)
+- `research-sweep-2026-12-21.md` — 26-paper sweep
+- `UPGRADE-REPORT-2026-12-21.md` — this report
+
+---
+
+## Fix pass — 21 Dec 2026 (Andy's order: fix before push)
+
+**Order:** Andy, 21 Dec 2026 — fix the open items below *before*
+anything is pushed to GitHub; Aether testing follows the push.
+This section is appended; the sections above stand as written,
+including their "not done" list — this section is what happened
+to it. The push itself is not done here (Samus's step, from this
+verified local state).
+
+### 1. P-01 LANDED — backtick-tolerant quote matching
+
+Implemented as proposed in the buffer: `score_v4.quote_in_shown`
+tries the exact containment test first (unchanged), then the same
+test with backticks and asterisks stripped from **both** the quote
+and the shown material. Underscores are deliberately **not**
+stripped — they are identifier characters (`validate_order0`), and
+stripping them would blur distinct names into false anchors. The
+change is additive: every quote that anchored before still
+anchors. Rig and release copies byte-identical (md5
+`162b99033e2303aec556bd5bfc1d2215`).
+
+**Full gate re-run (actual output):**
+
+```
+v3 gate verdict: PASS (101 checks, 0 failures)
+gate verdict: PASS (0 failures)            [rescore-v4, parts A–F]
+EXAMPLE: PASS — task 1 scores 1.000 in gate mode, evidence gate
+         and phantom check exercised
+```
+
+**Historical scores: none moved — stated explicitly, per the
+landing standard.** Both gates pin every recorded figure exactly,
+and the cert board's legacy-mode comparison is byte-identical
+before/after the fix (A 0.542, B 0.473, paired diff +0.068,
+p = 0.234 on the original 22-task pairing). Legacy mode excludes
+nothing either way, so its comparability is preserved by
+construction and verified by the gates.
+
+**Board effect (rep-1 passes re-scored under the fixed gate,
+original 22-task pairing):** variant A exclusion rate **0.447 →
+0.355 (34 → 27 of 76 filings)**; 7 filings recovered, all
+cert-missing pure-backtick cases (cert-missing-01 now anchors
+6/6). Gate-mode subset mean A 0.318 → 0.371; gate paired diff
++0.182 (p = 0.028) → **+0.235, 95% CI [0.091, 0.402],
+p = 0.012**. Pre-fix outputs preserved at `runs/prefix-p01/`.
+
+**What P-01 did not fix — found by its own re-score, logged as
+buffer P-03 (proposed, NOT landed; needs Andy's tap + gate
+re-run):** 25 phantom exclusions remain on other shapes —
+reviewer quotes wrapped in literal double quotes with newlines
+escaped as literal `\n` sequences (cert-creep/cert-hard),
+multi-line quotes joined by the same escapes (cert-missing-03),
+and quotes keeping the spec line's `- ` bullet where diff
+de-prefixing strips a leading `-` from the material side
+(cert-missing-04/05 — quotes byte-identical to the material
+lines, failing on the check's own normalisation). Their cost
+stays on the face of every score via the exclusion rate.
+
+### 2. Parse failures RECOVERED — pairing restored
+
+All 3 failed passes re-ran successfully on the first attempt
+(`recover_parse_failures.py`; the only deviation: max-tokens
+2,500 → 5,000 for the recovery calls, since both variant-A
+failures were reasoning-budget exhaustion — empty replies at
+0 bytes). Cost: **9,847 Groq tokens across 3 calls**. The failed
+raws are backed up at `runs/recovery-backup/`; the recoveries are
+appended to `runs/run-log.json` with `"recovery": true`.
+
+- Pairing: **22 → 24 tasks; dropped-from-pairing list is now
+  empty.** Coverage: **102 → 114 of 344 findings (29.7% →
+  33.1%)**.
+- Rep-1 on the restored pairing (legacy mode): A 0.517, B 0.444;
+  paired diff **+0.073, 95% CI [−0.064, +0.210], p = 0.215** —
+  still not significant. A exclusion rate on the 24-task set:
+  0.281 (27 of 96 filings — the recovered passes added 20 anchored
+  filings, 0 exclusions).
+
+### 3. Reps before items (P-02) — rep 2 done, rep 3 cap-blocked
+
+**Rep 2: complete.** 48 calls, **72,632 Groq tokens**; 45 ok,
+3 parse-failed — variant A on cert-smells-02/03/05, all at the
+unchanged 2,500-token budget (the smells slice under the evidence
+brief keeps exhausting the reasoning budget; rep 1's recovery
+proved the passes complete at 5,000). Recorded as failed reps,
+**not re-bought**: reps must stay samples of one instrument, and
+the analysis names the imbalance (A carries 1 rep on those 3
+tasks, B carries 2).
+
+**Rep 3: blocked by Groq's daily cap.** Its first call returned
+**HTTP 429 (Too Many Requests)**; the runner stopped there, as
+designed — all 48 rep-3 passes are blocked, none attempted
+(`runs/rep3/run-log.json` is the evidence). Day totals at the
+stop (21 Dec 2026, Groq): **103 requests attempted against the
+documented 100/day cap** (the board run-logs alone total exactly
+100; the rest is the morning's 2 calibration calls and 1 model
+check) and **162,659 tokens against the documented 200K/day
+cap** — requests bound first. **Coverage extension is blocked by
+the same cap** and is deferred to the next budget day, per
+P-02's order (reps before items) — deferred, not dropped.
+
+**Updated paired statistics (rep-averaged over 2 reps, 24 paired
+tasks, `runs/analysis.json` — rep-1 keys preserved, `multi_rep`
+section added):**
+
+- Legacy mode (the quality comparison): A **0.512**, B **0.425**;
+  paired diff **+0.087, 95% CI [−0.035, +0.206]**, Wilcoxon
+  p = 0.142 — direction unchanged, **still not significant**;
+  CI half-width narrowed 0.148 → 0.120.
+- Per-slice mean credit per finding (legacy, rep-averaged):
+  missing A 0.733 / B 0.458; wrong A 0.733 / B 0.492; smells
+  A 0.267 / B 0.142; creep A 0.167 / B 0.083; **hard A 0.167 /
+  B 0.500 (B wins)**; clean: no planted findings, 0 FPs. A ≥ B
+  on 4 of 5 scored slices.
+- Within-task rep-to-rep SD (legacy, 2-rep estimates): **A
+  0.188, B 0.032** — the anchored arm's per-rep scores swing far
+  more; Wang's prediction noise is the live term in this board.
+- Gate mode (secondary, as before — B's exclusion is 1.000 by
+  construction, so this is not the quality comparison):
+  rep-averaged A 0.385, B 0.125; diff +0.260, 95% CI
+  [0.129, 0.413], p = 0.002. Exclusion rates by rep: A 0.281
+  (rep 1, 27 of 96) → 0.267 (rep 2, 20 of 75); B 1.000 both reps
+  (113 of 113; 97 of 97).
+
+### 4. Record updates in this pass
+
+- `runs/analysis.json` — updated (rep-1 figures recomputed
+  post-P-01/post-recovery; `multi_rep` section added);
+  pre-fix analysis preserved at `runs/prefix-p01/`.
+- `rejected-edit-buffer.md` — P-01 marked landed with this
+  evidence; P-03 added (rig + release, identical).
+- `test-protocol.md` — phantom-check description amended;
+  changelog entry added (rig + release, identical).
+- `README.md` — gate bullet (P-01), scoreboard bullet (board
+  built and partially scored), ledger bullet (six entries)
+  amended.
+- `live-ledger.md` — entry #6 appended (rig).
+- **Token savings remain unproven** — unchanged. Nothing in this
+  pass manufactures a tokenizer or a savings claim.
+- **Nothing pushed.** All work is local; the GitHub push is
+  Samus's next step from this verified state, and Aether's
+  testing round follows it (Andy's feedback-repair loop).
+
+### Files changed / created in the fix pass
+
+- `score_v4.py` — P-01 (rig + release, identical)
+- `rejected-edit-buffer.md`, `test-protocol.md` — (rig + release,
+  identical)
+- `README.md` — three Honest-limits bullets amended
+- `live-ledger.md` — entry #6 (rig)
+- `cert-board/recover_parse_failures.py`, `run_board_reps.py`,
+  `analyze_reps.py` — new
+- `cert-board/runs/` — recovery entries + restored raws,
+  `recovery-backup/`, `prefix-p01/` snapshot, `rep2/` (48
+  passes), `rep3/run-log.json` (cap-block evidence),
+  `analysis.json` updated
+- `UPGRADE-REPORT-2026-12-21.md` — this section
+
+*Skill Optimizer is by Andy and Samus. This upgrade was executed
+21 Dec 2026 at Andy's order; adoption of every staged change
+remains his decision (framework Principle 8).*

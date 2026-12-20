@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Missing function",
+    "class": "MissingFunction",
+    "file": "src/report4.py",
+    "detail": "Function 'apply_parcel0' is missing in module."
+  },
+  {
+    "defect": "Missing function",
+    "class": "MissingFunction",
+    "file": "src/report4.py",
+    "detail": "Function 'price_parcel1' is missing in module."
+  },
+  {
+    "defect": "Missing function",
+    "class": "MissingFunction",
+    "file": "src/report4.py",
+    "detail": "Function 'total_parcel2' is missing in module."
+  },
+  {
+    "defect": "Missing function",
+    "class": "MissingFunction",
+    "file": "src/report4.py",
+    "detail": "Function 'check_parcel3' is missing in module."
+  },
+  {
+    "defect": "Missing function",
+    "class": "MissingFunction",
+    "file": "src/report4.py",
+    "detail": "Function 'filter_parcel4' is missing in module."
+  },
+  {
+    "defect": "Missing function",
+    "class": "MissingFunction",
+    "file": "src/report4.py",
+    "detail": "Function 'format_parcel5' is missing in module."
+  }
+]

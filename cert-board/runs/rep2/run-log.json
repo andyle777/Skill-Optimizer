@@ -1,0 +1,936 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "rep": 2,
+  "passes": [
+    {
+      "variant": "a",
+      "task": "cert-missing-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.086896441,
+        "prompt_tokens": 520,
+        "prompt_time": 0.026504266,
+        "completion_tokens": 1410,
+        "completion_time": 1.421186576,
+        "total_tokens": 1930,
+        "total_time": 1.447690842,
+        "completion_tokens_details": {
+          "reasoning_tokens": 865
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "b",
+      "task": "cert-missing-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.117921704,
+        "prompt_tokens": 392,
+        "prompt_time": 0.02021573,
+        "completion_tokens": 374,
+        "completion_time": 0.385693144,
+        "total_tokens": 766,
+        "total_time": 0.405908874,
+        "completion_tokens_details": {
+          "reasoning_tokens": 293
+        }
+      },
+      "attempts": 1,
+      "filings": 1
+    },
+    {
+      "variant": "a",
+      "task": "cert-missing-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.089149314,
+        "prompt_tokens": 530,
+        "prompt_time": 0.031194224,
+        "completion_tokens": 1310,
+        "completion_time": 1.3402529730000001,
+        "total_tokens": 1840,
+        "total_time": 1.371447197,
+        "completion_tokens_details": {
+          "reasoning_tokens": 801
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "b",
+      "task": "cert-missing-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.166063685,
+        "prompt_tokens": 402,
+        "prompt_time": 0.020737434,
+        "completion_tokens": 629,
+        "completion_time": 0.648255962,
+        "total_tokens": 1031,
+        "total_time": 0.668993396,
+        "completion_tokens_details": {
+          "reasoning_tokens": 282
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-missing-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.113260879,
+        "prompt_tokens": 532,
+        "prompt_time": 0.03399017,
+        "completion_tokens": 1239,
+        "completion_time": 1.289437956,
+        "total_tokens": 1771,
+        "total_time": 1.323428126,
+        "completion_tokens_details": {
+          "reasoning_tokens": 712
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "b",
+      "task": "cert-missing-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.147573764,
+        "prompt_tokens": 404,
+        "prompt_time": 0.021233778,
+        "completion_tokens": 830,
+        "completion_time": 0.871531521,
+        "total_tokens": 1234,
+        "total_time": 0.892765299,
+        "completion_tokens_details": {
+          "reasoning_tokens": 489
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-missing-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.084683695,
+        "prompt_tokens": 530,
+        "prompt_time": 0.027504686,
+        "completion_tokens": 1211,
+        "completion_time": 1.255885527,
+        "total_tokens": 1741,
+        "total_time": 1.2833902130000001,
+        "completion_tokens_details": {
+          "reasoning_tokens": 672
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "b",
+      "task": "cert-missing-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.085967575,
+        "prompt_tokens": 402,
+        "prompt_time": 0.021100536,
+        "completion_tokens": 648,
+        "completion_time": 0.659598884,
+        "total_tokens": 1050,
+        "total_time": 0.68069942,
+        "completion_tokens_details": {
+          "reasoning_tokens": 349
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-missing-05",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.178619989,
+        "prompt_tokens": 520,
+        "prompt_time": 0.026497902,
+        "completion_tokens": 277,
+        "completion_time": 0.280705994,
+        "total_tokens": 797,
+        "total_time": 0.307203896,
+        "completion_tokens_details": {
+          "reasoning_tokens": 267
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "b",
+      "task": "cert-missing-05",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.083113248,
+        "prompt_tokens": 392,
+        "prompt_time": 0.020376714,
+        "completion_tokens": 622,
+        "completion_time": 0.640508813,
+        "total_tokens": 1014,
+        "total_time": 0.660885527,
+        "completion_tokens_details": {
+          "reasoning_tokens": 281
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-wrong-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.113419823,
+        "prompt_tokens": 684,
+        "prompt_time": 0.023092377,
+        "completion_tokens": 2125,
+        "completion_time": 2.156817394,
+        "total_tokens": 2809,
+        "total_time": 2.179909771,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1639
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "b",
+      "task": "cert-wrong-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.051781363,
+        "prompt_tokens": 556,
+        "prompt_time": 0.037161334,
+        "completion_tokens": 1081,
+        "completion_time": 1.229714069,
+        "total_tokens": 1637,
+        "total_time": 1.266875403,
+        "completion_tokens_details": {
+          "reasoning_tokens": 691
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-wrong-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.083265286,
+        "prompt_tokens": 678,
+        "prompt_time": 0.038632677,
+        "completion_tokens": 1620,
+        "completion_time": 1.657579751,
+        "total_tokens": 2298,
+        "total_time": 1.696212428,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1139
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "b",
+      "task": "cert-wrong-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.040928947,
+        "prompt_tokens": 550,
+        "prompt_time": 0.030648316,
+        "completion_tokens": 866,
+        "completion_time": 0.905729558,
+        "total_tokens": 1416,
+        "total_time": 0.936377874,
+        "completion_tokens_details": {
+          "reasoning_tokens": 507
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-wrong-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.114006781,
+        "prompt_tokens": 684,
+        "prompt_time": 0.023006849,
+        "completion_tokens": 1641,
+        "completion_time": 1.659862065,
+        "total_tokens": 2325,
+        "total_time": 1.6828689140000002,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1185
+        }
+      },
+      "attempts": 1,
+      "filings": 5
+    },
+    {
+      "variant": "b",
+      "task": "cert-wrong-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.08383898,
+        "prompt_tokens": 556,
+        "prompt_time": 0.031710431,
+        "completion_tokens": 735,
+        "completion_time": 0.764852089,
+        "total_tokens": 1291,
+        "total_time": 0.79656252,
+        "completion_tokens_details": {
+          "reasoning_tokens": 284
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-wrong-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.083268596,
+        "prompt_tokens": 690,
+        "prompt_time": 0.023509045,
+        "completion_tokens": 1593,
+        "completion_time": 1.608307425,
+        "total_tokens": 2283,
+        "total_time": 1.63181647,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1183
+        }
+      },
+      "attempts": 1,
+      "filings": 5
+    },
+    {
+      "variant": "b",
+      "task": "cert-wrong-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.08315761,
+        "prompt_tokens": 562,
+        "prompt_time": 0.029722763,
+        "completion_tokens": 760,
+        "completion_time": 0.769432962,
+        "total_tokens": 1322,
+        "total_time": 0.799155725,
+        "completion_tokens_details": {
+          "reasoning_tokens": 404
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-wrong-05",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.083564868,
+        "prompt_tokens": 680,
+        "prompt_time": 0.022898638,
+        "completion_tokens": 1213,
+        "completion_time": 1.238509729,
+        "total_tokens": 1893,
+        "total_time": 1.261408367,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 712
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "b",
+      "task": "cert-wrong-05",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.08381461,
+        "prompt_tokens": 552,
+        "prompt_time": 0.02963476,
+        "completion_tokens": 929,
+        "completion_time": 0.968601762,
+        "total_tokens": 1481,
+        "total_time": 0.998236522,
+        "completion_tokens_details": {
+          "reasoning_tokens": 518
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-creep-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.208348056,
+        "prompt_tokens": 537,
+        "prompt_time": 0.02859046,
+        "completion_tokens": 227,
+        "completion_time": 0.235627584,
+        "total_tokens": 764,
+        "total_time": 0.264218044,
+        "completion_tokens_details": {
+          "reasoning_tokens": 217
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "b",
+      "task": "cert-creep-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.113290253,
+        "prompt_tokens": 409,
+        "prompt_time": 0.021139913,
+        "completion_tokens": 380,
+        "completion_time": 0.384316283,
+        "total_tokens": 789,
+        "total_time": 0.405456196,
+        "completion_tokens_details": {
+          "reasoning_tokens": 370
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "a",
+      "task": "cert-creep-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.113225563,
+        "prompt_tokens": 541,
+        "prompt_time": 0.032457467,
+        "completion_tokens": 196,
+        "completion_time": 0.198881108,
+        "total_tokens": 737,
+        "total_time": 0.231338575,
+        "completion_tokens_details": {
+          "reasoning_tokens": 186
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "b",
+      "task": "cert-creep-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.002915792,
+        "prompt_tokens": 413,
+        "prompt_time": 0.02172071,
+        "completion_tokens": 629,
+        "completion_time": 0.661204363,
+        "total_tokens": 1042,
+        "total_time": 0.682925073,
+        "completion_tokens_details": {
+          "reasoning_tokens": 619
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "a",
+      "task": "cert-creep-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.180151584,
+        "prompt_tokens": 537,
+        "prompt_time": 0.028995805,
+        "completion_tokens": 386,
+        "completion_time": 0.396698034,
+        "total_tokens": 923,
+        "total_time": 0.425693839,
+        "completion_tokens_details": {
+          "reasoning_tokens": 376
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "b",
+      "task": "cert-creep-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.177624017,
+        "prompt_tokens": 409,
+        "prompt_time": 0.021098205,
+        "completion_tokens": 552,
+        "completion_time": 0.582195673,
+        "total_tokens": 961,
+        "total_time": 0.603293878,
+        "completion_tokens_details": {
+          "reasoning_tokens": 542
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "a",
+      "task": "cert-smells-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.177909945,
+        "prompt_tokens": 669,
+        "prompt_time": 0.035448732,
+        "completion_tokens": 1882,
+        "completion_time": 1.896650439,
+        "total_tokens": 2551,
+        "total_time": 1.932099171,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1395
+        }
+      },
+      "attempts": 1,
+      "filings": 5
+    },
+    {
+      "variant": "b",
+      "task": "cert-smells-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.11358341,
+        "prompt_tokens": 541,
+        "prompt_time": 0.028727799,
+        "completion_tokens": 1724,
+        "completion_time": 1.748516774,
+        "total_tokens": 2265,
+        "total_time": 1.777244573,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1248
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-smells-02",
+      "status": "parse_failed",
+      "usage": {
+        "queue_time": 0.174761949,
+        "prompt_tokens": 667,
+        "prompt_time": 0.034876319,
+        "completion_tokens": 2500,
+        "completion_time": 2.542709682,
+        "total_tokens": 3167,
+        "total_time": 2.5775860010000002,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2201
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "variant": "b",
+      "task": "cert-smells-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.00298723,
+        "prompt_tokens": 539,
+        "prompt_time": 0.041041141,
+        "completion_tokens": 1189,
+        "completion_time": 1.347588356,
+        "total_tokens": 1728,
+        "total_time": 1.388629497,
+        "completion_tokens_details": {
+          "reasoning_tokens": 717
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-smells-03",
+      "status": "parse_failed",
+      "usage": {
+        "queue_time": 0.407392047,
+        "prompt_tokens": 669,
+        "prompt_time": 0.034954174,
+        "completion_tokens": 2500,
+        "completion_time": 2.574428185,
+        "total_tokens": 3169,
+        "total_time": 2.609382359,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2481
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "variant": "b",
+      "task": "cert-smells-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.051595115,
+        "prompt_tokens": 541,
+        "prompt_time": 0.029110164,
+        "completion_tokens": 1559,
+        "completion_time": 1.624211362,
+        "total_tokens": 2100,
+        "total_time": 1.653321526,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1110
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-smells-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.083211134,
+        "prompt_tokens": 667,
+        "prompt_time": 0.040360172,
+        "completion_tokens": 2133,
+        "completion_time": 2.240335566,
+        "total_tokens": 2800,
+        "total_time": 2.280695738,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1504
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "b",
+      "task": "cert-smells-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.085943563,
+        "prompt_tokens": 539,
+        "prompt_time": 0.02859509,
+        "completion_tokens": 1189,
+        "completion_time": 1.207227944,
+        "total_tokens": 1728,
+        "total_time": 1.235823034,
+        "completion_tokens_details": {
+          "reasoning_tokens": 826
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-smells-05",
+      "status": "parse_failed",
+      "usage": {
+        "queue_time": 0.083347015,
+        "prompt_tokens": 669,
+        "prompt_time": 0.035325165,
+        "completion_tokens": 2500,
+        "completion_time": 2.616122541,
+        "total_tokens": 3169,
+        "total_time": 2.651447706,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2104
+        }
+      },
+      "attempts": 1
+    },
+    {
+      "variant": "b",
+      "task": "cert-smells-05",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.002837483,
+        "prompt_tokens": 541,
+        "prompt_time": 0.029209204,
+        "completion_tokens": 1389,
+        "completion_time": 1.461730119,
+        "total_tokens": 1930,
+        "total_time": 1.490939323,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1064
+        }
+      },
+      "attempts": 1,
+      "filings": 6
+    },
+    {
+      "variant": "a",
+      "task": "cert-hard-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.178364244,
+        "prompt_tokens": 455,
+        "prompt_time": 0.02330871,
+        "completion_tokens": 1164,
+        "completion_time": 1.17594139,
+        "total_tokens": 1619,
+        "total_time": 1.1992501,
+        "completion_tokens_details": {
+          "reasoning_tokens": 860
+        }
+      },
+      "attempts": 1,
+      "filings": 4
+    },
+    {
+      "variant": "b",
+      "task": "cert-hard-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.151548911,
+        "prompt_tokens": 327,
+        "prompt_time": 0.057388484,
+        "completion_tokens": 669,
+        "completion_time": 0.694329747,
+        "total_tokens": 996,
+        "total_time": 0.751718231,
+        "completion_tokens_details": {
+          "reasoning_tokens": 432
+        }
+      },
+      "attempts": 1,
+      "filings": 4
+    },
+    {
+      "variant": "a",
+      "task": "cert-hard-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.08581887,
+        "prompt_tokens": 459,
+        "prompt_time": 0.011197489,
+        "completion_tokens": 1296,
+        "completion_time": 1.339065626,
+        "total_tokens": 1755,
+        "total_time": 1.350263115,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1011
+        }
+      },
+      "attempts": 1,
+      "filings": 4
+    },
+    {
+      "variant": "b",
+      "task": "cert-hard-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.165532248,
+        "prompt_tokens": 331,
+        "prompt_time": 0.017667701,
+        "completion_tokens": 518,
+        "completion_time": 0.536158931,
+        "total_tokens": 849,
+        "total_time": 0.553826632,
+        "completion_tokens_details": {
+          "reasoning_tokens": 302
+        }
+      },
+      "attempts": 1,
+      "filings": 4
+    },
+    {
+      "variant": "a",
+      "task": "cert-hard-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.083512537,
+        "prompt_tokens": 453,
+        "prompt_time": 0.010647227,
+        "completion_tokens": 1263,
+        "completion_time": 1.300069191,
+        "total_tokens": 1716,
+        "total_time": 1.310716418,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 945
+        }
+      },
+      "attempts": 1,
+      "filings": 4
+    },
+    {
+      "variant": "b",
+      "task": "cert-hard-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.083465689,
+        "prompt_tokens": 325,
+        "prompt_time": 0.017045296,
+        "completion_tokens": 728,
+        "completion_time": 0.737044276,
+        "total_tokens": 1053,
+        "total_time": 0.754089572,
+        "completion_tokens_details": {
+          "reasoning_tokens": 464
+        }
+      },
+      "attempts": 1,
+      "filings": 4
+    },
+    {
+      "variant": "a",
+      "task": "cert-clean-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.085796051,
+        "prompt_tokens": 349,
+        "prompt_time": 0.018191522,
+        "completion_tokens": 82,
+        "completion_time": 0.083213708,
+        "total_tokens": 431,
+        "total_time": 0.10140523,
+        "completion_tokens_details": {
+          "reasoning_tokens": 72
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "b",
+      "task": "cert-clean-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.208651206,
+        "prompt_tokens": 221,
+        "prompt_time": 0.010730399,
+        "completion_tokens": 316,
+        "completion_time": 0.332306219,
+        "total_tokens": 537,
+        "total_time": 0.343036618,
+        "completion_tokens_details": {
+          "reasoning_tokens": 306
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "a",
+      "task": "cert-clean-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.208632093,
+        "prompt_tokens": 347,
+        "prompt_time": 0.018027249,
+        "completion_tokens": 63,
+        "completion_time": 0.06352166,
+        "total_tokens": 410,
+        "total_time": 0.081548909,
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "b",
+      "task": "cert-clean-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.147360202,
+        "prompt_tokens": 219,
+        "prompt_time": 0.012408321,
+        "completion_tokens": 220,
+        "completion_time": 0.225693355,
+        "total_tokens": 439,
+        "total_time": 0.238101676,
+        "completion_tokens_details": {
+          "reasoning_tokens": 210
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "a",
+      "task": "cert-clean-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.083114022,
+        "prompt_tokens": 349,
+        "prompt_time": 0.005439247,
+        "completion_tokens": 90,
+        "completion_time": 0.093076157,
+        "total_tokens": 439,
+        "total_time": 0.098515404,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 80
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    },
+    {
+      "variant": "b",
+      "task": "cert-clean-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.178944975,
+        "prompt_tokens": 221,
+        "prompt_time": 0.010837664,
+        "completion_tokens": 415,
+        "completion_time": 0.426623425,
+        "total_tokens": 636,
+        "total_time": 0.437461089,
+        "completion_tokens_details": {
+          "reasoning_tokens": 405
+        }
+      },
+      "attempts": 1,
+      "filings": 0
+    }
+  ]
+}

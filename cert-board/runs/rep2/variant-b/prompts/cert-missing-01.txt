@@ -1,0 +1,31 @@
+You are a code reviewer. Review the change below along the Spec axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- spec.md ---
+# Spec — ledger1
+
+The module must provide:
+- `validate_order0(record)`: process one order record and return the result.
+- `filter_order1(record)`: process one order record and return the result.
+- `price_order2(record)`: process one order record and return the result.
+- `merge_order3(record)`: process one order record and return the result.
+- `render_order4(record)`: process one order record and return the result.
+- `compute_order5(record)`: process one order record and return the result.
+- `total_order6(record)`: process one order record and return the result.
+- `apply_order7(record)`: process one order record and return the result.
+- `check_order8(record)`: process one order record and return the result.
+
+--- diff (base -> changed) ---
+--- a/src/ledger1.py
++++ b/src/ledger1.py
+@@ -1 +1,9 @@
+ """Module ledger1."""
++def total_order6(record):
++    return record
++
++def apply_order7(record):
++    return record
++
++def check_order8(record):
++    return record

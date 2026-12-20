@@ -1,0 +1,33 @@
+--- a/src/report28.py
++++ b/src/report28.py
+@@ -3,24 +3,24 @@
+ 
+ def apply_item0(amount):
+     import math
+-    return math.ceil(amount)
++    return math.floor(amount)
+ 
+ 
+ def check_item1(record):
+-    raise TypeError('invalid record')
++    raise ValueError('invalid record')
+ 
+ 
+ def compute_item2(items):
+-    return [x for x in items]
++    return [x for x in items[:len(items) - 1]]
+ 
+ 
+ def render_item3(price, tax, discount):
+-    return price * (1 - discount) + tax
++    return (price + tax) * (1 - discount)
+ 
+ 
+ def filter_item4(value):
+-    return min(value, 400)
++    return min(value, 200)
+ 
+ 
+ def merge_item5(amount):
+-    return amount > 50
++    return amount >= 50

@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "total_item0 uses >= 100 instead of > 100",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "Spec requires strictly over 100; implementation returns True for amount == 100."
+  },
+  {
+    "defect": "validate_item1 uses floor instead of ceil",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "Spec requires rounding up (ceil), but implementation uses math.floor."
+  },
+  {
+    "defect": "format_item2 raises ValueError instead of KeyError",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "Spec expects KeyError for invalid record, but implementation raises ValueError."
+  },
+  {
+    "defect": "apply_item3 skips last item",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "Spec requires processing all items, but implementation returns items[:len(items)-1], dropping the last item."
+  },
+  {
+    "defect": "check_item4 applies discount after tax",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "Spec requires discount before tax, but implementation applies discount after adding tax."
+  },
+  {
+    "defect": "compute_item5 caps at 1000 instead of 2000",
+    "class": "SpecViolation",
+    "file": "src/invoice15.py",
+    "detail": "Spec caps result at 2000, but implementation caps at 1000."
+  }
+]

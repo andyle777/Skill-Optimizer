@@ -1,0 +1,12 @@
+--- a/src/archive11.py
++++ b/src/archive11.py
+@@ -1 +1,9 @@
+ """Module archive11."""
++def apply_invoice6(record):
++    return record
++
++def render_invoice7(record):
++    return record
++
++def price_invoice8(record):
++    return record

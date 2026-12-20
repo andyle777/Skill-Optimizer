@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Missing function 'check_parcel0'",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Spec requires a function named check_parcel0(record), but it is not defined in the changed module."
+  },
+  {
+    "defect": "Missing function 'format_parcel1'",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Spec requires a function named format_parcel1(record), but it is not defined in the changed module."
+  },
+  {
+    "defect": "Missing function 'validate_parcel2'",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Spec requires a function named validate_parcel2(record), but it is not defined in the changed module."
+  },
+  {
+    "defect": "Missing function 'filter_parcel3'",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Spec requires a function named filter_parcel3(record), but it is not defined in the changed module."
+  },
+  {
+    "defect": "Missing function 'apply_parcel4'",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Spec requires a function named apply_parcel4(record), but it is not defined in the changed module."
+  },
+  {
+    "defect": "Missing function 'render_parcel5'",
+    "class": "MissingFunction",
+    "file": "src/invoice3.py",
+    "detail": "Spec requires a function named render_parcel5(record), but it is not defined in the changed module."
+  }
+]

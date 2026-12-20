@@ -1,0 +1,38 @@
+[
+  {
+    "defect": "Duplicated code: total_user0_a and total_user0_b have identical implementations.",
+    "class": "DuplicateCode",
+    "file": "src/invoice39.py",
+    "detail": "def total_user0_a(record):\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record\n\ndef total_user0_b(record):\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record"
+  },
+  {
+    "defect": "Duplicated code: apply_user3_a and apply_user3_b have identical implementations.",
+    "class": "DuplicateCode",
+    "file": "src/invoice39.py",
+    "detail": "def apply_user3_a(record):\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record\n\ndef apply_user3_b(record):\n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record"
+  },
+  {
+    "defect": "Duplicated code: validate_user1_ and check_user4_ compute the same value using record['price'], record['qty'], and record['discount'].",
+    "class": "DuplicateCode",
+    "file": "src/invoice39.py",
+    "detail": "def validate_user1_(record):\n    d = record['price'] * record['qty']\n    x2 = d - record['discount']\n    return x2\n\ndef check_user4_(record):\n    d = record['price'] * record['qty']\n    x2 = d - record['discount']\n    return x2"
+  },
+  {
+    "defect": "Duplicated code: format_user2_ and compute_user5_ call the same chained method record.order.customer.address.city_name().",
+    "class": "DuplicateCode",
+    "file": "src/invoice39.py",
+    "detail": "def format_user2_(record):\n    return record.order.customer.address.city_name()\n\ndef compute_user5_(record):\n    return record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Mysterious function names that do not convey intent (e.g., total_user0_a, apply_user3_b, validate_user1_).",
+    "class": "MysteriousName",
+    "file": "src/invoice39.py",
+    "detail": "def total_user0_a(record):\n...  def total_user0_b(record):\n...  def validate_user1_(record):\n...  def apply_user3_a(record):\n...  def apply_user3_b(record):\n...  def check_user4_(record):\n...  def format_user2_(record):\n...  def compute_user5_(record):"
+  },
+  {
+    "defect": "Message chain: long attribute access record.order.customer.address.city_name() which may increase coupling.",
+    "class": "MessageChain",
+    "file": "src/invoice39.py",
+    "detail": "return record.order.customer.address.city_name()"
+  }
+]

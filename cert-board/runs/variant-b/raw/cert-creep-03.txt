@@ -1,0 +1,32 @@
+[
+  {
+    "defect": "Introduction of global mutable state",
+    "class": "spec_violation",
+    "file": "src/planner31.py",
+    "detail": "A global variable `_CACHE` is defined, creating mutable state that can persist across calls."
+  },
+  {
+    "defect": "Side-effecting function `extra_ticket0`",
+    "class": "spec_violation",
+    "file": "src/planner31.py",
+    "detail": "`extra_ticket0` stores records in the global `_CACHE` and returns cached instances, violating the spec's restriction on side effects."
+  },
+  {
+    "defect": "Side-effecting function `extra_ticket1`",
+    "class": "spec_violation",
+    "file": "src/planner31.py",
+    "detail": "`extra_ticket1` performs network I/O by opening a URL, which introduces side effects and I/O not requested by the spec."
+  },
+  {
+    "defect": "Side-effecting function `extra_ticket2`",
+    "class": "spec_violation",
+    "file": "src/planner31.py",
+    "detail": "`extra_ticket2` sends an email via SMTP, creating notifications and side effects not covered by the spec."
+  },
+  {
+    "defect": "Side-effecting function `extra_ticket3`",
+    "class": "spec_violation",
+    "file": "src/planner31.py",
+    "detail": "`extra_ticket3` writes to a CSV file, performing I/O which contradicts the spec's requirement of no I/O."
+  }
+]

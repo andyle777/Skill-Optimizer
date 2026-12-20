@@ -1,0 +1,8 @@
+--- a/src/notifyx70.py
++++ b/src/notifyx70.py
+@@ -1 +1,5 @@
+ """Module notifyx70."""
++
++
++def process_session(record):
++    return record

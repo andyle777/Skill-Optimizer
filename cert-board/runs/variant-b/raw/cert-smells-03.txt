@@ -1,0 +1,74 @@
+[
+  {
+    "defect": "Duplicate code between apply_account1_a and apply_account1_b",
+    "class": "Duplicated Code",
+    "file": "src/queue41.py",
+    "detail": "Both functions contain identical body: \n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record"
+  },
+  {
+    "defect": "Duplicate code between render_account4_a and render_account4_b",
+    "class": "Duplicated Code",
+    "file": "src/queue41.py",
+    "detail": "Both functions contain identical body: \n    if record is None:\n        raise ValueError('missing')\n    if len(str(record)) == 0:\n        raise ValueError('empty')\n    return record"
+  },
+  {
+    "defect": "Duplicate code between check_account2_ and filter_account5_",
+    "class": "Duplicated Code",
+    "file": "src/queue41.py",
+    "detail": "Both functions contain identical body: \n    d = record['price'] * record['qty']\n    x2 = d - record['discount']\n    return x2"
+  },
+  {
+    "defect": "Duplicate code between format_account0_ and compute_account3_",
+    "class": "Duplicated Code",
+    "file": "src/queue41.py",
+    "detail": "Both functions contain identical body: \n    return record.order.customer.address.city_name()"
+  },
+  {
+    "defect": "Mysterious function name: format_account0_",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Function name does not convey its purpose."
+  },
+  {
+    "defect": "Mysterious function name: apply_account1_a",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Function name does not convey its purpose."
+  },
+  {
+    "defect": "Mysterious function name: apply_account1_b",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Function name does not convey its purpose."
+  },
+  {
+    "defect": "Mysterious function name: check_account2_",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Function name does not convey its purpose."
+  },
+  {
+    "defect": "Mysterious function name: compute_account3_",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Function name does not convey its purpose."
+  },
+  {
+    "defect": "Mysterious function name: render_account4_a",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Function name does not convey its purpose."
+  },
+  {
+    "defect": "Mysterious function name: render_account4_b",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Function name does not convey its purpose."
+  },
+  {
+    "defect": "Mysterious function name: filter_account5_",
+    "class": "Mysterious Name",
+    "file": "src/queue41.py",
+    "detail": "Function name does not convey its purpose."
+  }
+]

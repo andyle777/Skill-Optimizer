@@ -1,0 +1,39 @@
+You are a code reviewer. Review the change below along the Standards axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- standards.md ---
+# Coding standards
+
+Hard rules: no print() in library code; no bare except; no mutable default arguments; no mutation of module-level globals.
+
+--- diff (base -> changed) ---
+--- a/src/billing56.py
++++ b/src/billing56.py
+@@ -1 +1,26 @@
+ """Module billing56."""
++
++
++def validate_parcel0(record):
++    try:
++        return int(record)
++    except:
++        return 0
++
++
++def format_parcel1(record, seen=[]):
++    seen.append(record)
++    return seen
++
++
++COUNT = 0
++
++def apply_parcel2(record):
++    global COUNT
++    COUNT += 1
++    return record
++
++
++def check_parcel3(record):
++    print('debug:', record)
++    return record

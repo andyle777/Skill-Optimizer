@@ -1,0 +1,18 @@
+You are a code reviewer. Review the change below along the Spec axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- spec.md ---
+# Spec — cache66
+
+- `process_session(record)`: return the record unchanged.
+
+--- diff (base -> changed) ---
+--- a/src/cache66.py
++++ b/src/cache66.py
+@@ -1 +1,5 @@
+ """Module cache66."""
++
++
++def process_session(record):
++    return record

@@ -459,3 +459,80 @@ first.
   property survives the new argument parser (both orderings
   print two verdicts, exit 1; a nonexistent override exits 2
   with a clear error, checking nothing).
+
+---
+
+## Proposals from the 21 Dec 2026 upgrade
+
+- **P-01 — Backtick-tolerant quote matching in the phantom check:
+  LANDED 21 Dec 2026 (fix pass, Andy's tap given that morning).** Evidence (cert-board run, 21 Dec 2026):
+  on the grown board, 20 of variant A's cert-missing filings were
+  excluded as "phantom shape" solely because the reviewer quoted a
+  spec line without its markdown backticks while the shown material
+  carries them (``- `validate_order0(record)`: ...`` vs the quote
+  `validate_order0(record): ...`). The shipped check collapses
+  whitespace and de-prefixes diff markers but does not normalise
+  markdown emphasis/backticks, so a faithful quote in stripped
+  formatting reads as absent. The rig's historical corpus never hit
+  this because its quotes are code lines. Candidate fix: strip
+  backticks (and emphasis markers) from both sides inside
+  `score_v4.quote_in_shown`. NOT landed in the 21 Dec upgrade: it
+  changes a shipped instrument, and the landing standard is the
+  full regression gate re-run plus Andy's tap. Until then the
+  exclusion rate (P-00 below) keeps the cost visible on every
+  affected score instead of silent.
+  **Landing record (fix pass, 21 Dec 2026):** implemented as
+  proposed — backticks and asterisks stripped from both the quote
+  and the shown material inside `quote_in_shown` (exact-match path
+  tried first, unchanged); underscores deliberately NOT stripped
+  (identifier characters in code — stripping them would blur
+  distinct names into false anchors). Full gate re-run at
+  landing: v3 gate PASS (101 checks, 0 failures); rescore-v4 gate
+  PASS (0 failures, incl. Part F); bundled example PASS (task 1 =
+  1.000, gate mode). **No recorded historical score moved** — both
+  gates pin the recorded figures exactly, and the cert board's
+  legacy-mode comparison is byte-identical before/after (A 0.542,
+  B 0.473, paired diff +0.068, p = 0.234 on the original 22-task
+  pairing); legacy excludes nothing either way. Board effect
+  (rep-1 passes re-scored under the fixed gate, original pairing):
+  variant A exclusion rate 0.447 → 0.355 (34 → 27 of 76 filings);
+  7 filings recovered, all cert-missing pure-backtick cases.
+  The remaining phantom exclusions are different shapes — see
+  P-03; they stay priced on the face of every score, not silent.
+- **P-00 — Exclusion rate reporting: LANDED 21 Dec 2026** (Andy's
+  order; not a buffer rejection — recorded here as the buffer is
+  the project's change log). `score_v4.py` now reports
+  `exclusion_rate` and `unanchored_rate` per task and board-wide;
+  scoring maths unchanged; v3 gate 101/101 and rescore-v4 gate
+  (incl. new Part F, 24 checks) PASS. See
+  `UPGRADE-REPORT-2026-12-21.md`.
+- **P-02 — Board growth order (repeats before items): NOTED, not
+  actioned.** Wang (arXiv:2512.21326, Dec 2025) shows paired
+  prediction noise usually exceeds paired data noise, so repeat
+  samples per fixture buy more power than more fixtures. The
+  21 Dec board run bought items first (344 built, 102 findings
+  live-scored at 1 rep per arm) — the opposite order. Any board
+  round 2 should run 3 reps per arm on fewer fixtures before
+  scoring more of the board. Design note only; no rig change.
+- **P-03 — Remaining phantom-check formatting shapes: PROPOSED,
+  not landed (found in the 21 Dec 2026 fix-pass re-score; needs
+  Andy's tap + full gate re-run, same landing standard as
+  P-01).** After P-01, variant A still carries 25 phantom-shape
+  exclusions (of 96 filings, post-recovery rep-1 set), none of
+  them the backtick shape: (i) multi-line code quotes wrapped by
+  the reviewer in literal double quotes with newlines escaped as
+  literal `\n` sequences (cert-creep / cert-hard filings, e.g.
+  `"def extra_ticket0(record):\n    key = ..."`); (ii) a
+  multi-line quote joining several spec lines with the same
+  literal `\n` escapes (cert-missing-03); (iii) quotes that keep
+  the spec line's `- ` bullet where the check's diff de-prefixing
+  strips a leading `-` from the material line as if it were a
+  diff marker — the cert-missing-04/05 quotes are byte-identical
+  to the material lines yet fail (the check mangles the material
+  side, not the quote side). Candidate fixes, in rising order of
+  invasiveness: unescape literal `\n` and strip one pair of
+  wrapping quotes in the quote normalisation; try the
+  containment test against the material both de-prefixed and
+  raw. NOT landed in the fix pass: P-01 was the tapped change;
+  these shapes were only characterised by its re-score. Until
+  landed, the exclusion rate keeps their cost visible.

@@ -1,0 +1,34 @@
+[
+  {
+    "defect": "Mutable default argument used in function definition",
+    "class": "hard",
+    "file": "src/search57.py",
+    "line": "4",
+    "evidence": "def format_payment0(record, seen=[]):",
+    "detail": "Using a mutable default argument (a list) can lead to unintended state retention across function calls."
+  },
+  {
+    "defect": "Mutation of a module-level global variable",
+    "class": "hard",
+    "file": "src/search57.py",
+    "line": "12",
+    "evidence": "global COUNT",
+    "detail": "The function modifies the global variable COUNT, violating the rule that disallows mutation of module-level globals."
+  },
+  {
+    "defect": "Print statement used in library code",
+    "class": "hard",
+    "file": "src/search57.py",
+    "line": "18",
+    "evidence": "print('debug:', record)",
+    "detail": "Print statements are disallowed in library code to avoid cluttering standard output."
+  },
+  {
+    "defect": "Bare except clause without exception type",
+    "class": "hard",
+    "file": "src/search57.py",
+    "line": "25",
+    "evidence": "except:",
+    "detail": "A bare except clause catches all exceptions, which can mask errors and is disallowed by the hard coding standard."
+  }
+]

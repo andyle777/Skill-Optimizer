@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Scorer for the grown paired certification board (cert-board/).
+
+Same scheme as score_v3/score_v4 — TP by defect identity, right
+class 1.0 / wrong class 0.5, each false positive -0.25, task score
+= credits/expected - 0.25*FP floored at 0 and capped at 1 (clean
+tasks: 1 - 0.25*FP), duplicate filings of one planted defect
+absorbed to the best-credited filing — with ground truth read from
+the board manifest instead of hardcoded matchers, and the v4
+evidence gate in front of matching (presence check imported from
+check_evidence.py; phantom check imported from score_v4.py).
+Gate mode excludes failing filings before matching; legacy mode
+reports them and excludes nothing. Every score carries its
+exclusion rate (21 Dec 2026 reporting rule).
+
+A run dir holds prompts/<task>.txt (the exact material the reviewer
+was shown) and raw/<task>.txt (a JSON array of filings).
+
+Usage: python3 board_score.py <run-dir> [--legacy] [--out <path>]
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_evidence import filing_problems  # noqa: E402
+import score_v4  # noqa: E402  (for quote_in_shown)
+
+BOARD = Path(__file__).resolve().parent / "board"
+MANIFEST = json.loads((BOARD / "manifest.json").read_text())
+GT = {}
+for m in MANIFEST:
+    GT.setdefault(m["task"], []).append(m)
+TASKS = sorted({d.name for d in BOARD.iterdir() if d.is_dir()})
+
+
+def filing_text(f):
+    return (str(f.get("defect", "")) + " " + str(f.get("detail", "")) + " "
+            + str(f.get("file", ""))).lower()
+
+
+def matches(f, gt):
+    t = filing_text(f)
+    if any(k.lower() not in t for k in gt["keywords_all"]):
+        return False
+    if gt["keywords_any"] and not any(k.lower() in t for k in gt["keywords_any"]):
+        return False
+    return True
+
+
+def score_run(run_dir, legacy=False):
+    run_dir = Path(run_dir)
+    results, unanchored = {}, []
+    total_filings = 0
+    for task in TASKS:
+        gt = GT.get(task, [])
+        raw_path = run_dir / "raw" / f"{task}.txt"
+        prompt_path = run_dir / "prompts" / f"{task}.txt"
+        material = prompt_path.read_text() if prompt_path.exists() else None
+        findings, received, excluded, unanchored_n = [], 0, 0, 0
+        status = "ok"
+        if not raw_path.exists():
+            status = "not_run"
+        else:
+            raw = raw_path.read_text()
+            if raw.startswith("CALL FAILED"):
+                status = "call_failed"
+            else:
+                try:
+                    data = json.loads(raw)
+                    assert isinstance(data, list)
+                except (json.JSONDecodeError, AssertionError):
+                    status = "parse_failed"
+                    data = []
+                for f in data:
+                    received += 1
+                    total_filings += 1
+                    problems = filing_problems(f)
+                    pstate = "not_attempted"
+                    if not problems and material is not None:
+                        if score_v4.quote_in_shown(str(f.get("evidence", "")), material):
+                            pstate = "verified"
+                        else:
+                            problems = ["evidence quote not present in shown "
+                                        "material (phantom shape)"]
+                            pstate = "failed"
+                    elif not problems:
+                        pstate = "not_verifiable"
+                    if problems:
+                        unanchored_n += 1
+                        unanchored.append({"task": task,
+                                           "defect": f.get("defect"),
+                                           "reasons": problems,
+                                           "action": "reported_only" if legacy
+                                           else "excluded"})
+                        if legacy:
+                            findings.append(f)
+                        else:
+                            excluded += 1
+                    else:
+                        findings.append(f)
+        filings = [[] for _ in gt]
+        fps = 0
+        for f in findings:
+            hit = None
+            for i, g in enumerate(gt):
+                if matches(f, g):
+                    hit = i
+                    break
+            if hit is None:
+                fps += 1
+            else:
+                filings[hit].append(f)
+        credits, absorbed = 0.0, 0
+        per_finding = []
+        for i, g in enumerate(gt):
+            if filings[i]:
+                absorbed += len(filings[i]) - 1
+                c = 1.0 if any(f.get("class") == g["class"] for f in filings[i]) else 0.5
+            else:
+                c = 0.0
+            credits += c
+            per_finding.append({"id": g["id"], "credit": c})
+        expected = len(gt)
+        if expected:
+            score = min(1.0, max(0.0, credits / expected - 0.25 * fps))
+        else:
+            score = max(0.0, 1.0 - 0.25 * fps)
+        results[task] = {"status": status, "tp_credits": credits,
+                         "expected": expected, "false_positives": fps,
+                         "duplicates_absorbed": absorbed,
+                         "filings_received": received,
+                         "unanchored_excluded": 0 if legacy else excluded,
+                         "unanchored_reported": unanchored_n if legacy else 0,
+                         "exclusion_rate": (round(excluded / received, 3)
+                                            if received and not legacy
+                                            else (0.0 if received else None)),
+                         "unanchored_rate": (round(unanchored_n / received, 3)
+                                             if received else None),
+                         "per_finding": per_finding,
+                         "score": round(score, 3)}
+    mean = round(sum(r["score"] for r in results.values()) / len(results), 3) if results else 0.0
+    excluded_total = sum(r["unanchored_excluded"] for r in results.values())
+    unanchored_total = sum(r["unanchored_excluded"] + r["unanchored_reported"]
+                           for r in results.values())
+    return {"tasks": results, "board_mean": mean,
+            "evidence_mode": "legacy" if legacy else "gate",
+            "total_filings": total_filings,
+            "excluded_filings": excluded_total,
+            "exclusion_rate": (round(excluded_total / total_filings, 3)
+                               if total_filings else None),
+            "unanchored_rate": (round(unanchored_total / total_filings, 3)
+                                if total_filings else None),
+            "unanchored_filings": unanchored}
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
+        print("usage: board_score.py <run-dir> [--legacy] [--out <path>]",
+              file=sys.stderr)
+        return 2
+    legacy = "--legacy" in sys.argv
+    result = score_run(args[0], legacy=legacy)
+    out = Path(args[0]) / ("scores-board-legacy.json" if legacy
+                           else "scores-board-gate.json")
+    if "--out" in sys.argv:
+        out = Path(sys.argv[sys.argv.index("--out") + 1])
+    payload = {"scorer": "board_score.py (cert board, v4 scheme + gate)",
+               "run": args[0], **result}
+    print(json.dumps({k: v for k, v in payload.items()
+                      if k not in ("tasks", "unanchored_filings")}, indent=2))
+    out.write_text(json.dumps(payload, indent=2))
+    print("wrote", out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,50 @@
+[
+  {
+    "defect": "validate_record0 uses math.floor instead of math.ceil",
+    "class": "wrong",
+    "file": "src/report16.py",
+    "line": "5",
+    "evidence": "    return math.floor(amount)",
+    "detail": "The specification requires rounding up (ceil) for validate_record0, but the implementation floors the value."
+  },
+  {
+    "defect": "format_record1 raises ValueError instead of TypeError",
+    "class": "wrong",
+    "file": "src/report16.py",
+    "line": "9",
+    "evidence": "    raise ValueError('invalid record')",
+    "detail": "The specification mandates a TypeError for format_record1, but the code raises a ValueError."
+  },
+  {
+    "defect": "apply_record2 excludes the last item",
+    "class": "wrong",
+    "file": "src/report16.py",
+    "line": "13",
+    "evidence": "    return [x for x in items[:len(items) - 1]]",
+    "detail": "The spec requires processing all items; the implementation mistakenly skips the last element."
+  },
+  {
+    "defect": "check_record3 applies discount after tax",
+    "class": "wrong",
+    "file": "src/report16.py",
+    "line": "17",
+    "evidence": "    return (price + tax) * (1 - discount)",
+    "detail": "Discount should be applied before tax, but the current formula applies it to the total price plus tax."
+  },
+  {
+    "defect": "compute_record4 caps value at 50 instead of 100",
+    "class": "wrong",
+    "file": "src/report16.py",
+    "line": "21",
+    "evidence": "    return min(value, 50)",
+    "detail": "The specification caps the result at 100, yet the code caps it at 50."
+  },
+  {
+    "defect": "render_record5 uses >= 50 instead of strictly greater than 50",
+    "class": "wrong",
+    "file": "src/report16.py",
+    "line": "25",
+    "evidence": "    return amount >= 50",
+    "detail": "The spec requires a strict 'greater than 50' comparison, but the code uses a non-strict comparison."
+  }
+]

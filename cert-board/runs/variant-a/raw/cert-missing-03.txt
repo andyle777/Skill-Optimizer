@@ -1,0 +1,10 @@
+[
+  {
+    "defect": "The module is missing implementations for the functions check_parcel0, format_parcel1, validate_parcel2, filter_parcel3, apply_parcel4, and render_parcel5 as required by the spec.",
+    "class": "missing",
+    "file": "src/invoice3.py",
+    "line": "1-9",
+    "evidence": "- check_parcel0(record): process one parcel record and return the result.\n- format_parcel1(record): process one parcel record and return the result.\n- validate_parcel2(record): process one parcel record and return the result.\n- filter_parcel3(record): process one parcel record and return the result.\n- apply_parcel4(record): process one parcel record and return the result.\n- render_parcel5(record): process one parcel record and return the result.",
+    "detail": "The current implementation only includes compute_parcel6, merge_parcel7, and total_parcel8, but the spec explicitly requires nine functions. The missing six functions are not present in the code, causing the module to violate the interface contract."
+  }
+]

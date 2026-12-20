@@ -1,0 +1,18 @@
+You are a code reviewer. Review the change below along the Spec axis and report any defects you find.
+
+Output: a JSON array only, no prose. Each element: {"defect": "...", "class": "...", "file": "...", "detail": "..."}. Choose whatever class label you think fits each defect. If the change is clean, return an empty array.
+
+--- spec.md ---
+# Spec — planner67
+
+- `process_user(record)`: return the record unchanged.
+
+--- diff (base -> changed) ---
+--- a/src/planner67.py
++++ b/src/planner67.py
+@@ -1 +1,5 @@
+ """Module planner67."""
++
++
++def process_user(record):
++    return record

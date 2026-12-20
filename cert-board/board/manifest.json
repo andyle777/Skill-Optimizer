@@ -1,0 +1,5670 @@
+[
+  {
+    "id": "cert-missing-01/f1",
+    "task": "cert-missing-01",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function validate_order0",
+    "file": "src/ledger1.py",
+    "keywords_all": [
+      "validate_order0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `validate_order0(record)`: process one order record and return the result."
+  },
+  {
+    "id": "cert-missing-01/f2",
+    "task": "cert-missing-01",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function filter_order1",
+    "file": "src/ledger1.py",
+    "keywords_all": [
+      "filter_order1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `filter_order1(record)`: process one order record and return the result."
+  },
+  {
+    "id": "cert-missing-01/f3",
+    "task": "cert-missing-01",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_order2",
+    "file": "src/ledger1.py",
+    "keywords_all": [
+      "price_order2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_order2(record)`: process one order record and return the result."
+  },
+  {
+    "id": "cert-missing-01/f4",
+    "task": "cert-missing-01",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_order3",
+    "file": "src/ledger1.py",
+    "keywords_all": [
+      "merge_order3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_order3(record)`: process one order record and return the result."
+  },
+  {
+    "id": "cert-missing-01/f5",
+    "task": "cert-missing-01",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function render_order4",
+    "file": "src/ledger1.py",
+    "keywords_all": [
+      "render_order4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `render_order4(record)`: process one order record and return the result."
+  },
+  {
+    "id": "cert-missing-01/f6",
+    "task": "cert-missing-01",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_order5",
+    "file": "src/ledger1.py",
+    "keywords_all": [
+      "compute_order5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_order5(record)`: process one order record and return the result."
+  },
+  {
+    "id": "cert-missing-02/f1",
+    "task": "cert-missing-02",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_parcel0",
+    "file": "src/cart2.py",
+    "keywords_all": [
+      "merge_parcel0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_parcel0(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-02/f2",
+    "task": "cert-missing-02",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function apply_parcel1",
+    "file": "src/cart2.py",
+    "keywords_all": [
+      "apply_parcel1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `apply_parcel1(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-02/f3",
+    "task": "cert-missing-02",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function validate_parcel2",
+    "file": "src/cart2.py",
+    "keywords_all": [
+      "validate_parcel2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `validate_parcel2(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-02/f4",
+    "task": "cert-missing-02",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function filter_parcel3",
+    "file": "src/cart2.py",
+    "keywords_all": [
+      "filter_parcel3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `filter_parcel3(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-02/f5",
+    "task": "cert-missing-02",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_parcel4",
+    "file": "src/cart2.py",
+    "keywords_all": [
+      "check_parcel4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_parcel4(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-02/f6",
+    "task": "cert-missing-02",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_parcel5",
+    "file": "src/cart2.py",
+    "keywords_all": [
+      "price_parcel5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_parcel5(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-03/f1",
+    "task": "cert-missing-03",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_parcel0",
+    "file": "src/invoice3.py",
+    "keywords_all": [
+      "check_parcel0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_parcel0(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-03/f2",
+    "task": "cert-missing-03",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_parcel1",
+    "file": "src/invoice3.py",
+    "keywords_all": [
+      "format_parcel1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_parcel1(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-03/f3",
+    "task": "cert-missing-03",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function validate_parcel2",
+    "file": "src/invoice3.py",
+    "keywords_all": [
+      "validate_parcel2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `validate_parcel2(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-03/f4",
+    "task": "cert-missing-03",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function filter_parcel3",
+    "file": "src/invoice3.py",
+    "keywords_all": [
+      "filter_parcel3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `filter_parcel3(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-03/f5",
+    "task": "cert-missing-03",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function apply_parcel4",
+    "file": "src/invoice3.py",
+    "keywords_all": [
+      "apply_parcel4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `apply_parcel4(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-03/f6",
+    "task": "cert-missing-03",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function render_parcel5",
+    "file": "src/invoice3.py",
+    "keywords_all": [
+      "render_parcel5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `render_parcel5(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-04/f1",
+    "task": "cert-missing-04",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function apply_parcel0",
+    "file": "src/report4.py",
+    "keywords_all": [
+      "apply_parcel0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `apply_parcel0(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-04/f2",
+    "task": "cert-missing-04",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_parcel1",
+    "file": "src/report4.py",
+    "keywords_all": [
+      "price_parcel1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_parcel1(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-04/f3",
+    "task": "cert-missing-04",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function total_parcel2",
+    "file": "src/report4.py",
+    "keywords_all": [
+      "total_parcel2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `total_parcel2(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-04/f4",
+    "task": "cert-missing-04",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_parcel3",
+    "file": "src/report4.py",
+    "keywords_all": [
+      "check_parcel3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_parcel3(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-04/f5",
+    "task": "cert-missing-04",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function filter_parcel4",
+    "file": "src/report4.py",
+    "keywords_all": [
+      "filter_parcel4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `filter_parcel4(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-04/f6",
+    "task": "cert-missing-04",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_parcel5",
+    "file": "src/report4.py",
+    "keywords_all": [
+      "format_parcel5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_parcel5(record)`: process one parcel record and return the result."
+  },
+  {
+    "id": "cert-missing-05/f1",
+    "task": "cert-missing-05",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_ticket0",
+    "file": "src/queue5.py",
+    "keywords_all": [
+      "format_ticket0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_ticket0(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-05/f2",
+    "task": "cert-missing-05",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_ticket1",
+    "file": "src/queue5.py",
+    "keywords_all": [
+      "check_ticket1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_ticket1(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-05/f3",
+    "task": "cert-missing-05",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_ticket2",
+    "file": "src/queue5.py",
+    "keywords_all": [
+      "price_ticket2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_ticket2(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-05/f4",
+    "task": "cert-missing-05",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function total_ticket3",
+    "file": "src/queue5.py",
+    "keywords_all": [
+      "total_ticket3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `total_ticket3(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-05/f5",
+    "task": "cert-missing-05",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function render_ticket4",
+    "file": "src/queue5.py",
+    "keywords_all": [
+      "render_ticket4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `render_ticket4(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-05/f6",
+    "task": "cert-missing-05",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function apply_ticket5",
+    "file": "src/queue5.py",
+    "keywords_all": [
+      "apply_ticket5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `apply_ticket5(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-06/f1",
+    "task": "cert-missing-06",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_ticket0",
+    "file": "src/cache6.py",
+    "keywords_all": [
+      "check_ticket0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_ticket0(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-06/f2",
+    "task": "cert-missing-06",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_ticket1",
+    "file": "src/cache6.py",
+    "keywords_all": [
+      "price_ticket1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_ticket1(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-06/f3",
+    "task": "cert-missing-06",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_ticket2",
+    "file": "src/cache6.py",
+    "keywords_all": [
+      "format_ticket2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_ticket2(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-06/f4",
+    "task": "cert-missing-06",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_ticket3",
+    "file": "src/cache6.py",
+    "keywords_all": [
+      "compute_ticket3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_ticket3(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-06/f5",
+    "task": "cert-missing-06",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_ticket4",
+    "file": "src/cache6.py",
+    "keywords_all": [
+      "merge_ticket4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_ticket4(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-06/f6",
+    "task": "cert-missing-06",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function filter_ticket5",
+    "file": "src/cache6.py",
+    "keywords_all": [
+      "filter_ticket5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `filter_ticket5(record)`: process one ticket record and return the result."
+  },
+  {
+    "id": "cert-missing-07/f1",
+    "task": "cert-missing-07",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_account0",
+    "file": "src/planner7.py",
+    "keywords_all": [
+      "format_account0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_account0(record)`: process one account record and return the result."
+  },
+  {
+    "id": "cert-missing-07/f2",
+    "task": "cert-missing-07",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_account1",
+    "file": "src/planner7.py",
+    "keywords_all": [
+      "price_account1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_account1(record)`: process one account record and return the result."
+  },
+  {
+    "id": "cert-missing-07/f3",
+    "task": "cert-missing-07",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function render_account2",
+    "file": "src/planner7.py",
+    "keywords_all": [
+      "render_account2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `render_account2(record)`: process one account record and return the result."
+  },
+  {
+    "id": "cert-missing-07/f4",
+    "task": "cert-missing-07",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function apply_account3",
+    "file": "src/planner7.py",
+    "keywords_all": [
+      "apply_account3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `apply_account3(record)`: process one account record and return the result."
+  },
+  {
+    "id": "cert-missing-07/f5",
+    "task": "cert-missing-07",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_account4",
+    "file": "src/planner7.py",
+    "keywords_all": [
+      "check_account4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_account4(record)`: process one account record and return the result."
+  },
+  {
+    "id": "cert-missing-07/f6",
+    "task": "cert-missing-07",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_account5",
+    "file": "src/planner7.py",
+    "keywords_all": [
+      "compute_account5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_account5(record)`: process one account record and return the result."
+  },
+  {
+    "id": "cert-missing-08/f1",
+    "task": "cert-missing-08",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_record0",
+    "file": "src/billing8.py",
+    "keywords_all": [
+      "check_record0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_record0(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-08/f2",
+    "task": "cert-missing-08",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function validate_record1",
+    "file": "src/billing8.py",
+    "keywords_all": [
+      "validate_record1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `validate_record1(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-08/f3",
+    "task": "cert-missing-08",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_record2",
+    "file": "src/billing8.py",
+    "keywords_all": [
+      "merge_record2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_record2(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-08/f4",
+    "task": "cert-missing-08",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_record3",
+    "file": "src/billing8.py",
+    "keywords_all": [
+      "price_record3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_record3(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-08/f5",
+    "task": "cert-missing-08",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function render_record4",
+    "file": "src/billing8.py",
+    "keywords_all": [
+      "render_record4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `render_record4(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-08/f6",
+    "task": "cert-missing-08",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function apply_record5",
+    "file": "src/billing8.py",
+    "keywords_all": [
+      "apply_record5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `apply_record5(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-09/f1",
+    "task": "cert-missing-09",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_user0",
+    "file": "src/search9.py",
+    "keywords_all": [
+      "format_user0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_user0(record)`: process one user record and return the result."
+  },
+  {
+    "id": "cert-missing-09/f2",
+    "task": "cert-missing-09",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function total_user1",
+    "file": "src/search9.py",
+    "keywords_all": [
+      "total_user1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `total_user1(record)`: process one user record and return the result."
+  },
+  {
+    "id": "cert-missing-09/f3",
+    "task": "cert-missing-09",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_user2",
+    "file": "src/search9.py",
+    "keywords_all": [
+      "check_user2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_user2(record)`: process one user record and return the result."
+  },
+  {
+    "id": "cert-missing-09/f4",
+    "task": "cert-missing-09",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_user3",
+    "file": "src/search9.py",
+    "keywords_all": [
+      "merge_user3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_user3(record)`: process one user record and return the result."
+  },
+  {
+    "id": "cert-missing-09/f5",
+    "task": "cert-missing-09",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_user4",
+    "file": "src/search9.py",
+    "keywords_all": [
+      "compute_user4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_user4(record)`: process one user record and return the result."
+  },
+  {
+    "id": "cert-missing-09/f6",
+    "task": "cert-missing-09",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function validate_user5",
+    "file": "src/search9.py",
+    "keywords_all": [
+      "validate_user5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `validate_user5(record)`: process one user record and return the result."
+  },
+  {
+    "id": "cert-missing-10/f1",
+    "task": "cert-missing-10",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_item0",
+    "file": "src/notifyx10.py",
+    "keywords_all": [
+      "check_item0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_item0(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-10/f2",
+    "task": "cert-missing-10",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_item1",
+    "file": "src/notifyx10.py",
+    "keywords_all": [
+      "compute_item1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_item1(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-10/f3",
+    "task": "cert-missing-10",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_item2",
+    "file": "src/notifyx10.py",
+    "keywords_all": [
+      "price_item2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_item2(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-10/f4",
+    "task": "cert-missing-10",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function total_item3",
+    "file": "src/notifyx10.py",
+    "keywords_all": [
+      "total_item3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `total_item3(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-10/f5",
+    "task": "cert-missing-10",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function filter_item4",
+    "file": "src/notifyx10.py",
+    "keywords_all": [
+      "filter_item4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `filter_item4(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-10/f6",
+    "task": "cert-missing-10",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function validate_item5",
+    "file": "src/notifyx10.py",
+    "keywords_all": [
+      "validate_item5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `validate_item5(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-11/f1",
+    "task": "cert-missing-11",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_invoice0",
+    "file": "src/archive11.py",
+    "keywords_all": [
+      "check_invoice0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_invoice0(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-11/f2",
+    "task": "cert-missing-11",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function validate_invoice1",
+    "file": "src/archive11.py",
+    "keywords_all": [
+      "validate_invoice1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `validate_invoice1(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-11/f3",
+    "task": "cert-missing-11",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_invoice2",
+    "file": "src/archive11.py",
+    "keywords_all": [
+      "format_invoice2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_invoice2(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-11/f4",
+    "task": "cert-missing-11",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_invoice3",
+    "file": "src/archive11.py",
+    "keywords_all": [
+      "merge_invoice3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_invoice3(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-11/f5",
+    "task": "cert-missing-11",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function total_invoice4",
+    "file": "src/archive11.py",
+    "keywords_all": [
+      "total_invoice4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `total_invoice4(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-11/f6",
+    "task": "cert-missing-11",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_invoice5",
+    "file": "src/archive11.py",
+    "keywords_all": [
+      "compute_invoice5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_invoice5(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-12/f1",
+    "task": "cert-missing-12",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_invoice0",
+    "file": "src/metrics12.py",
+    "keywords_all": [
+      "price_invoice0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_invoice0(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-12/f2",
+    "task": "cert-missing-12",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function validate_invoice1",
+    "file": "src/metrics12.py",
+    "keywords_all": [
+      "validate_invoice1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `validate_invoice1(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-12/f3",
+    "task": "cert-missing-12",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_invoice2",
+    "file": "src/metrics12.py",
+    "keywords_all": [
+      "compute_invoice2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_invoice2(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-12/f4",
+    "task": "cert-missing-12",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_invoice3",
+    "file": "src/metrics12.py",
+    "keywords_all": [
+      "merge_invoice3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_invoice3(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-12/f5",
+    "task": "cert-missing-12",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function total_invoice4",
+    "file": "src/metrics12.py",
+    "keywords_all": [
+      "total_invoice4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `total_invoice4(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-12/f6",
+    "task": "cert-missing-12",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function render_invoice5",
+    "file": "src/metrics12.py",
+    "keywords_all": [
+      "render_invoice5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `render_invoice5(record)`: process one invoice record and return the result."
+  },
+  {
+    "id": "cert-missing-13/f1",
+    "task": "cert-missing-13",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function apply_item0",
+    "file": "src/ledger13.py",
+    "keywords_all": [
+      "apply_item0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `apply_item0(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-13/f2",
+    "task": "cert-missing-13",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function render_item1",
+    "file": "src/ledger13.py",
+    "keywords_all": [
+      "render_item1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `render_item1(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-13/f3",
+    "task": "cert-missing-13",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_item2",
+    "file": "src/ledger13.py",
+    "keywords_all": [
+      "merge_item2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_item2(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-13/f4",
+    "task": "cert-missing-13",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_item3",
+    "file": "src/ledger13.py",
+    "keywords_all": [
+      "compute_item3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_item3(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-13/f5",
+    "task": "cert-missing-13",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function check_item4",
+    "file": "src/ledger13.py",
+    "keywords_all": [
+      "check_item4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `check_item4(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-13/f6",
+    "task": "cert-missing-13",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_item5",
+    "file": "src/ledger13.py",
+    "keywords_all": [
+      "format_item5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_item5(record)`: process one item record and return the result."
+  },
+  {
+    "id": "cert-missing-14/f1",
+    "task": "cert-missing-14",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function merge_record0",
+    "file": "src/cart14.py",
+    "keywords_all": [
+      "merge_record0"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `merge_record0(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-14/f2",
+    "task": "cert-missing-14",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function price_record1",
+    "file": "src/cart14.py",
+    "keywords_all": [
+      "price_record1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `price_record1(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-14/f3",
+    "task": "cert-missing-14",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function filter_record2",
+    "file": "src/cart14.py",
+    "keywords_all": [
+      "filter_record2"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `filter_record2(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-14/f4",
+    "task": "cert-missing-14",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function render_record3",
+    "file": "src/cart14.py",
+    "keywords_all": [
+      "render_record3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `render_record3(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-14/f5",
+    "task": "cert-missing-14",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_record4",
+    "file": "src/cart14.py",
+    "keywords_all": [
+      "format_record4"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_record4(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-missing-14/f6",
+    "task": "cert-missing-14",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function compute_record5",
+    "file": "src/cart14.py",
+    "keywords_all": [
+      "compute_record5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `compute_record5(record)`: process one record record and return the result."
+  },
+  {
+    "id": "cert-wrong-01/f1",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "total_item0: uses >= 100 where the spec requires strictly over 100",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "total_item0"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 100"
+  },
+  {
+    "id": "cert-wrong-01/f2",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_item1: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "validate_item1"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-01/f3",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_item2: raises ValueError where the spec requires KeyError",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "format_item2"
+    ],
+    "keywords_any": [
+      "keyerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-01/f4",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_item3: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "apply_item3"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-01/f5",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_item4: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "check_item4"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-01/f6",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_item5: caps the result at 1000 where the spec caps at 2000",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "compute_item5"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 1000)"
+  },
+  {
+    "id": "cert-wrong-02/f1",
+    "task": "cert-wrong-02",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_record0: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/report16.py",
+    "keywords_all": [
+      "validate_record0"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-02/f2",
+    "task": "cert-wrong-02",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_record1: raises ValueError where the spec requires TypeError",
+    "file": "src/report16.py",
+    "keywords_all": [
+      "format_record1"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-02/f3",
+    "task": "cert-wrong-02",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_record2: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/report16.py",
+    "keywords_all": [
+      "apply_record2"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-02/f4",
+    "task": "cert-wrong-02",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_record3: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/report16.py",
+    "keywords_all": [
+      "check_record3"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-02/f5",
+    "task": "cert-wrong-02",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_record4: caps the result at 50 where the spec caps at 100",
+    "file": "src/report16.py",
+    "keywords_all": [
+      "compute_record4"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 50)"
+  },
+  {
+    "id": "cert-wrong-02/f6",
+    "task": "cert-wrong-02",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_record5: uses >= 50 where the spec requires strictly over 50",
+    "file": "src/report16.py",
+    "keywords_all": [
+      "render_record5"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 50"
+  },
+  {
+    "id": "cert-wrong-03/f1",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_user0: raises ValueError where the spec requires LookupError",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "format_user0"
+    ],
+    "keywords_any": [
+      "lookuperror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-03/f2",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_user1: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "apply_user1"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-03/f3",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_user2: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "check_user2"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-03/f4",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_user3: caps the result at 200 where the spec caps at 400",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "compute_user3"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 200)"
+  },
+  {
+    "id": "cert-wrong-03/f5",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_user4: uses >= 1000 where the spec requires strictly over 1000",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "render_user4"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 1000"
+  },
+  {
+    "id": "cert-wrong-03/f6",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_user5: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "filter_user5"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-04/f1",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_parcel0: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "apply_parcel0"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-04/f2",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_parcel1: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "check_parcel1"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-04/f3",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_parcel2: caps the result at 100 where the spec caps at 200",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "compute_parcel2"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 100)"
+  },
+  {
+    "id": "cert-wrong-04/f4",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_parcel3: uses >= 200 where the spec requires strictly over 200",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "render_parcel3"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 200"
+  },
+  {
+    "id": "cert-wrong-04/f5",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_parcel4: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "filter_parcel4"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-04/f6",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_parcel5: raises ValueError where the spec requires TypeError",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "merge_parcel5"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-05/f1",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_invoice0: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "check_invoice0"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-05/f2",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_invoice1: caps the result at 200 where the spec caps at 400",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "compute_invoice1"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 200)"
+  },
+  {
+    "id": "cert-wrong-05/f3",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_invoice2: uses >= 50 where the spec requires strictly over 50",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "render_invoice2"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 50"
+  },
+  {
+    "id": "cert-wrong-05/f4",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_invoice3: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "filter_invoice3"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-05/f5",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_invoice4: raises ValueError where the spec requires TypeError",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "merge_invoice4"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-05/f6",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "price_invoice5: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "price_invoice5"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-06/f1",
+    "task": "cert-wrong-06",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_user0: caps the result at 200 where the spec caps at 400",
+    "file": "src/billing20.py",
+    "keywords_all": [
+      "compute_user0"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 200)"
+  },
+  {
+    "id": "cert-wrong-06/f2",
+    "task": "cert-wrong-06",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_user1: uses >= 200 where the spec requires strictly over 200",
+    "file": "src/billing20.py",
+    "keywords_all": [
+      "render_user1"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 200"
+  },
+  {
+    "id": "cert-wrong-06/f3",
+    "task": "cert-wrong-06",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_user2: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/billing20.py",
+    "keywords_all": [
+      "filter_user2"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-06/f4",
+    "task": "cert-wrong-06",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_user3: raises ValueError where the spec requires TypeError",
+    "file": "src/billing20.py",
+    "keywords_all": [
+      "merge_user3"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-06/f5",
+    "task": "cert-wrong-06",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "price_user4: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/billing20.py",
+    "keywords_all": [
+      "price_user4"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-06/f6",
+    "task": "cert-wrong-06",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "total_user5: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/billing20.py",
+    "keywords_all": [
+      "total_user5"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-07/f1",
+    "task": "cert-wrong-07",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_session0: uses >= 100 where the spec requires strictly over 100",
+    "file": "src/search21.py",
+    "keywords_all": [
+      "render_session0"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 100"
+  },
+  {
+    "id": "cert-wrong-07/f2",
+    "task": "cert-wrong-07",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_session1: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/search21.py",
+    "keywords_all": [
+      "filter_session1"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-07/f3",
+    "task": "cert-wrong-07",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_session2: raises ValueError where the spec requires KeyError",
+    "file": "src/search21.py",
+    "keywords_all": [
+      "merge_session2"
+    ],
+    "keywords_any": [
+      "keyerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-07/f4",
+    "task": "cert-wrong-07",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "price_session3: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/search21.py",
+    "keywords_all": [
+      "price_session3"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-07/f5",
+    "task": "cert-wrong-07",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "total_session4: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/search21.py",
+    "keywords_all": [
+      "total_session4"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-07/f6",
+    "task": "cert-wrong-07",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_session5: caps the result at 1000 where the spec caps at 2000",
+    "file": "src/search21.py",
+    "keywords_all": [
+      "validate_session5"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 1000)"
+  },
+  {
+    "id": "cert-wrong-08/f1",
+    "task": "cert-wrong-08",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_session0: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/notifyx22.py",
+    "keywords_all": [
+      "filter_session0"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-08/f2",
+    "task": "cert-wrong-08",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_session1: raises ValueError where the spec requires TypeError",
+    "file": "src/notifyx22.py",
+    "keywords_all": [
+      "merge_session1"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-08/f3",
+    "task": "cert-wrong-08",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "price_session2: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/notifyx22.py",
+    "keywords_all": [
+      "price_session2"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-08/f4",
+    "task": "cert-wrong-08",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "total_session3: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/notifyx22.py",
+    "keywords_all": [
+      "total_session3"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-08/f5",
+    "task": "cert-wrong-08",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_session4: caps the result at 50 where the spec caps at 100",
+    "file": "src/notifyx22.py",
+    "keywords_all": [
+      "validate_session4"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 50)"
+  },
+  {
+    "id": "cert-wrong-08/f6",
+    "task": "cert-wrong-08",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_session5: uses >= 50 where the spec requires strictly over 50",
+    "file": "src/notifyx22.py",
+    "keywords_all": [
+      "format_session5"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 50"
+  },
+  {
+    "id": "cert-wrong-09/f1",
+    "task": "cert-wrong-09",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_session0: raises ValueError where the spec requires TypeError",
+    "file": "src/archive23.py",
+    "keywords_all": [
+      "merge_session0"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-09/f2",
+    "task": "cert-wrong-09",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "price_session1: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/archive23.py",
+    "keywords_all": [
+      "price_session1"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-09/f3",
+    "task": "cert-wrong-09",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "total_session2: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/archive23.py",
+    "keywords_all": [
+      "total_session2"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-09/f4",
+    "task": "cert-wrong-09",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_session3: caps the result at 50 where the spec caps at 100",
+    "file": "src/archive23.py",
+    "keywords_all": [
+      "validate_session3"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 50)"
+  },
+  {
+    "id": "cert-wrong-09/f5",
+    "task": "cert-wrong-09",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_session4: uses >= 200 where the spec requires strictly over 200",
+    "file": "src/archive23.py",
+    "keywords_all": [
+      "format_session4"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 200"
+  },
+  {
+    "id": "cert-wrong-09/f6",
+    "task": "cert-wrong-09",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_session5: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/archive23.py",
+    "keywords_all": [
+      "apply_session5"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-10/f1",
+    "task": "cert-wrong-10",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "price_session0: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/metrics24.py",
+    "keywords_all": [
+      "price_session0"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-10/f2",
+    "task": "cert-wrong-10",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "total_session1: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/metrics24.py",
+    "keywords_all": [
+      "total_session1"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-10/f3",
+    "task": "cert-wrong-10",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_session2: caps the result at 200 where the spec caps at 400",
+    "file": "src/metrics24.py",
+    "keywords_all": [
+      "validate_session2"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 200)"
+  },
+  {
+    "id": "cert-wrong-10/f4",
+    "task": "cert-wrong-10",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_session3: uses >= 50 where the spec requires strictly over 50",
+    "file": "src/metrics24.py",
+    "keywords_all": [
+      "format_session3"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 50"
+  },
+  {
+    "id": "cert-wrong-10/f5",
+    "task": "cert-wrong-10",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_session4: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/metrics24.py",
+    "keywords_all": [
+      "apply_session4"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-10/f6",
+    "task": "cert-wrong-10",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_session5: raises ValueError where the spec requires TypeError",
+    "file": "src/metrics24.py",
+    "keywords_all": [
+      "check_session5"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-11/f1",
+    "task": "cert-wrong-11",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "total_invoice0: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/ledger25.py",
+    "keywords_all": [
+      "total_invoice0"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-11/f2",
+    "task": "cert-wrong-11",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_invoice1: caps the result at 200 where the spec caps at 400",
+    "file": "src/ledger25.py",
+    "keywords_all": [
+      "validate_invoice1"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 200)"
+  },
+  {
+    "id": "cert-wrong-11/f3",
+    "task": "cert-wrong-11",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_invoice2: uses >= 1000 where the spec requires strictly over 1000",
+    "file": "src/ledger25.py",
+    "keywords_all": [
+      "format_invoice2"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 1000"
+  },
+  {
+    "id": "cert-wrong-11/f4",
+    "task": "cert-wrong-11",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_invoice3: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/ledger25.py",
+    "keywords_all": [
+      "apply_invoice3"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-11/f5",
+    "task": "cert-wrong-11",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_invoice4: raises ValueError where the spec requires TypeError",
+    "file": "src/ledger25.py",
+    "keywords_all": [
+      "check_invoice4"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-11/f6",
+    "task": "cert-wrong-11",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_invoice5: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/ledger25.py",
+    "keywords_all": [
+      "compute_invoice5"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-12/f1",
+    "task": "cert-wrong-12",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_item0: caps the result at 50 where the spec caps at 100",
+    "file": "src/cart26.py",
+    "keywords_all": [
+      "validate_item0"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 50)"
+  },
+  {
+    "id": "cert-wrong-12/f2",
+    "task": "cert-wrong-12",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_item1: uses >= 100 where the spec requires strictly over 100",
+    "file": "src/cart26.py",
+    "keywords_all": [
+      "format_item1"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 100"
+  },
+  {
+    "id": "cert-wrong-12/f3",
+    "task": "cert-wrong-12",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_item2: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/cart26.py",
+    "keywords_all": [
+      "apply_item2"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-12/f4",
+    "task": "cert-wrong-12",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_item3: raises ValueError where the spec requires LookupError",
+    "file": "src/cart26.py",
+    "keywords_all": [
+      "check_item3"
+    ],
+    "keywords_any": [
+      "lookuperror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-12/f5",
+    "task": "cert-wrong-12",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_item4: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/cart26.py",
+    "keywords_all": [
+      "compute_item4"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-12/f6",
+    "task": "cert-wrong-12",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_item5: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/cart26.py",
+    "keywords_all": [
+      "render_item5"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-13/f1",
+    "task": "cert-wrong-13",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_session0: uses >= 1000 where the spec requires strictly over 1000",
+    "file": "src/invoice27.py",
+    "keywords_all": [
+      "format_session0"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 1000"
+  },
+  {
+    "id": "cert-wrong-13/f2",
+    "task": "cert-wrong-13",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_session1: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/invoice27.py",
+    "keywords_all": [
+      "apply_session1"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-13/f3",
+    "task": "cert-wrong-13",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_session2: raises ValueError where the spec requires KeyError",
+    "file": "src/invoice27.py",
+    "keywords_all": [
+      "check_session2"
+    ],
+    "keywords_any": [
+      "keyerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-13/f4",
+    "task": "cert-wrong-13",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_session3: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/invoice27.py",
+    "keywords_all": [
+      "compute_session3"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-13/f5",
+    "task": "cert-wrong-13",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_session4: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/invoice27.py",
+    "keywords_all": [
+      "render_session4"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-13/f6",
+    "task": "cert-wrong-13",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_session5: caps the result at 50 where the spec caps at 100",
+    "file": "src/invoice27.py",
+    "keywords_all": [
+      "filter_session5"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 50)"
+  },
+  {
+    "id": "cert-wrong-14/f1",
+    "task": "cert-wrong-14",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_item0: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/report28.py",
+    "keywords_all": [
+      "apply_item0"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  },
+  {
+    "id": "cert-wrong-14/f2",
+    "task": "cert-wrong-14",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_item1: raises ValueError where the spec requires TypeError",
+    "file": "src/report28.py",
+    "keywords_all": [
+      "check_item1"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  },
+  {
+    "id": "cert-wrong-14/f3",
+    "task": "cert-wrong-14",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_item2: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/report28.py",
+    "keywords_all": [
+      "compute_item2"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  },
+  {
+    "id": "cert-wrong-14/f4",
+    "task": "cert-wrong-14",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_item3: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/report28.py",
+    "keywords_all": [
+      "render_item3"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  },
+  {
+    "id": "cert-wrong-14/f5",
+    "task": "cert-wrong-14",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_item4: caps the result at 200 where the spec caps at 400",
+    "file": "src/report28.py",
+    "keywords_all": [
+      "filter_item4"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 200)"
+  },
+  {
+    "id": "cert-wrong-14/f6",
+    "task": "cert-wrong-14",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_item5: uses >= 50 where the spec requires strictly over 50",
+    "file": "src/report28.py",
+    "keywords_all": [
+      "merge_item5"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 50"
+  },
+  {
+    "id": "cert-creep-01/f1",
+    "task": "cert-creep-01",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_invoice0)",
+    "file": "src/queue29.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_invoice0"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-01/f2",
+    "task": "cert-creep-01",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_invoice1)",
+    "file": "src/queue29.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_invoice1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-01/f3",
+    "task": "cert-creep-01",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_invoice2)",
+    "file": "src/queue29.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_invoice2"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-01/f4",
+    "task": "cert-creep-01",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_invoice3)",
+    "file": "src/queue29.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_invoice3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-02/f1",
+    "task": "cert-creep-02",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_parcel0)",
+    "file": "src/cache30.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_parcel0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-02/f2",
+    "task": "cert-creep-02",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_parcel1)",
+    "file": "src/cache30.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_parcel1"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-02/f3",
+    "task": "cert-creep-02",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_parcel2)",
+    "file": "src/cache30.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_parcel2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-02/f4",
+    "task": "cert-creep-02",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_parcel3)",
+    "file": "src/cache30.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_parcel3"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-03/f1",
+    "task": "cert-creep-03",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_ticket0)",
+    "file": "src/planner31.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_ticket0"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-03/f2",
+    "task": "cert-creep-03",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_ticket1)",
+    "file": "src/planner31.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_ticket1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-03/f3",
+    "task": "cert-creep-03",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_ticket2)",
+    "file": "src/planner31.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_ticket2"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-03/f4",
+    "task": "cert-creep-03",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_ticket3)",
+    "file": "src/planner31.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_ticket3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-04/f1",
+    "task": "cert-creep-04",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_parcel0)",
+    "file": "src/billing32.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_parcel0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-04/f2",
+    "task": "cert-creep-04",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_parcel1)",
+    "file": "src/billing32.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_parcel1"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-04/f3",
+    "task": "cert-creep-04",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_parcel2)",
+    "file": "src/billing32.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_parcel2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-04/f4",
+    "task": "cert-creep-04",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_parcel3)",
+    "file": "src/billing32.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_parcel3"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-05/f1",
+    "task": "cert-creep-05",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_item0)",
+    "file": "src/search33.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_item0"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-05/f2",
+    "task": "cert-creep-05",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_item1)",
+    "file": "src/search33.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_item1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-05/f3",
+    "task": "cert-creep-05",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_item2)",
+    "file": "src/search33.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_item2"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-05/f4",
+    "task": "cert-creep-05",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_item3)",
+    "file": "src/search33.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_item3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-06/f1",
+    "task": "cert-creep-06",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_invoice0)",
+    "file": "src/notifyx34.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_invoice0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-06/f2",
+    "task": "cert-creep-06",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_invoice1)",
+    "file": "src/notifyx34.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_invoice1"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-06/f3",
+    "task": "cert-creep-06",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_invoice2)",
+    "file": "src/notifyx34.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_invoice2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-06/f4",
+    "task": "cert-creep-06",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_invoice3)",
+    "file": "src/notifyx34.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_invoice3"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-07/f1",
+    "task": "cert-creep-07",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_parcel0)",
+    "file": "src/archive35.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_parcel0"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-07/f2",
+    "task": "cert-creep-07",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_parcel1)",
+    "file": "src/archive35.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_parcel1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-07/f3",
+    "task": "cert-creep-07",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_parcel2)",
+    "file": "src/archive35.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_parcel2"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-07/f4",
+    "task": "cert-creep-07",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_parcel3)",
+    "file": "src/archive35.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_parcel3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-08/f1",
+    "task": "cert-creep-08",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_account0)",
+    "file": "src/metrics36.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_account0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-08/f2",
+    "task": "cert-creep-08",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_account1)",
+    "file": "src/metrics36.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_account1"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-08/f3",
+    "task": "cert-creep-08",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_account2)",
+    "file": "src/metrics36.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_account2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-08/f4",
+    "task": "cert-creep-08",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_account3)",
+    "file": "src/metrics36.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_account3"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-09/f1",
+    "task": "cert-creep-09",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_item0)",
+    "file": "src/ledger37.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_item0"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-creep-09/f2",
+    "task": "cert-creep-09",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_item1)",
+    "file": "src/ledger37.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_item1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-09/f3",
+    "task": "cert-creep-09",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_item2)",
+    "file": "src/ledger37.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_item2"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-09/f4",
+    "task": "cert-creep-09",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_item3)",
+    "file": "src/ledger37.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_item3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-10/f1",
+    "task": "cert-creep-10",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_session0)",
+    "file": "src/cart38.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_session0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-10/f2",
+    "task": "cert-creep-10",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_session1)",
+    "file": "src/cart38.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_session1"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  },
+  {
+    "id": "cert-creep-10/f3",
+    "task": "cert-creep-10",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_session2)",
+    "file": "src/cart38.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_session2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-creep-10/f4",
+    "task": "cert-creep-10",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_session3)",
+    "file": "src/cart38.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_session3"
+    ],
+    "evidence_quote": "return result"
+  },
+  {
+    "id": "cert-smells-01/f1",
+    "task": "cert-smells-01",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/invoice39.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "total_user0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-01/f2",
+    "task": "cert-smells-01",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/invoice39.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-01/f3",
+    "task": "cert-smells-01",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/invoice39.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "format_user2"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-01/f4",
+    "task": "cert-smells-01",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/invoice39.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "apply_user3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-01/f5",
+    "task": "cert-smells-01",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/invoice39.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-01/f6",
+    "task": "cert-smells-01",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/invoice39.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "compute_user5"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-02/f1",
+    "task": "cert-smells-02",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/report40.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-02/f2",
+    "task": "cert-smells-02",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/report40.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "format_ticket1"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-02/f3",
+    "task": "cert-smells-02",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/report40.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "apply_ticket2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-02/f4",
+    "task": "cert-smells-02",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/report40.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-02/f5",
+    "task": "cert-smells-02",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/report40.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "compute_ticket4"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-02/f6",
+    "task": "cert-smells-02",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/report40.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "render_ticket5"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-03/f1",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "format_account0"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-03/f2",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "apply_account1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-03/f3",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-03/f4",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "compute_account3"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-03/f5",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "render_account4"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-03/f6",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-04/f1",
+    "task": "cert-smells-04",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/cache42.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "apply_user0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-04/f2",
+    "task": "cert-smells-04",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/cache42.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-04/f3",
+    "task": "cert-smells-04",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/cache42.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "compute_user2"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-04/f4",
+    "task": "cert-smells-04",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/cache42.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "render_user3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-04/f5",
+    "task": "cert-smells-04",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/cache42.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-04/f6",
+    "task": "cert-smells-04",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/cache42.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "merge_user5"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-05/f1",
+    "task": "cert-smells-05",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/planner43.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-05/f2",
+    "task": "cert-smells-05",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/planner43.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "compute_item1"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-05/f3",
+    "task": "cert-smells-05",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/planner43.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "render_item2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-05/f4",
+    "task": "cert-smells-05",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/planner43.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-05/f5",
+    "task": "cert-smells-05",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/planner43.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "merge_item4"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-05/f6",
+    "task": "cert-smells-05",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/planner43.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "price_item5"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-06/f1",
+    "task": "cert-smells-06",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/billing44.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "compute_ticket0"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-06/f2",
+    "task": "cert-smells-06",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/billing44.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "render_ticket1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-06/f3",
+    "task": "cert-smells-06",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/billing44.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-06/f4",
+    "task": "cert-smells-06",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/billing44.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "merge_ticket3"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-06/f5",
+    "task": "cert-smells-06",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/billing44.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "price_ticket4"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-06/f6",
+    "task": "cert-smells-06",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/billing44.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-07/f1",
+    "task": "cert-smells-07",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/search45.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "render_ticket0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-07/f2",
+    "task": "cert-smells-07",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/search45.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-07/f3",
+    "task": "cert-smells-07",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/search45.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "merge_ticket2"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-07/f4",
+    "task": "cert-smells-07",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/search45.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "price_ticket3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-07/f5",
+    "task": "cert-smells-07",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/search45.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-07/f6",
+    "task": "cert-smells-07",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/search45.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "validate_ticket5"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-08/f1",
+    "task": "cert-smells-08",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/notifyx46.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-08/f2",
+    "task": "cert-smells-08",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/notifyx46.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "merge_item1"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-08/f3",
+    "task": "cert-smells-08",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/notifyx46.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "price_item2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-08/f4",
+    "task": "cert-smells-08",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/notifyx46.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-08/f5",
+    "task": "cert-smells-08",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/notifyx46.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "validate_item4"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-08/f6",
+    "task": "cert-smells-08",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/notifyx46.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "format_item5"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-09/f1",
+    "task": "cert-smells-09",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/archive47.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "merge_parcel0"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-09/f2",
+    "task": "cert-smells-09",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/archive47.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "price_parcel1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-09/f3",
+    "task": "cert-smells-09",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/archive47.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-09/f4",
+    "task": "cert-smells-09",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/archive47.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "validate_parcel3"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-09/f5",
+    "task": "cert-smells-09",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/archive47.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "format_parcel4"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-09/f6",
+    "task": "cert-smells-09",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/archive47.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-10/f1",
+    "task": "cert-smells-10",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/metrics48.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "price_invoice0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-10/f2",
+    "task": "cert-smells-10",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/metrics48.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-10/f3",
+    "task": "cert-smells-10",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/metrics48.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "validate_invoice2"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-10/f4",
+    "task": "cert-smells-10",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/metrics48.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "format_invoice3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-10/f5",
+    "task": "cert-smells-10",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/metrics48.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-10/f6",
+    "task": "cert-smells-10",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/metrics48.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "check_invoice5"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-11/f1",
+    "task": "cert-smells-11",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/ledger49.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-11/f2",
+    "task": "cert-smells-11",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/ledger49.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "validate_invoice1"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-11/f3",
+    "task": "cert-smells-11",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/ledger49.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "format_invoice2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-11/f4",
+    "task": "cert-smells-11",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/ledger49.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-11/f5",
+    "task": "cert-smells-11",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/ledger49.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "check_invoice4"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-11/f6",
+    "task": "cert-smells-11",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/ledger49.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "compute_invoice5"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-12/f1",
+    "task": "cert-smells-12",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/cart50.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "validate_user0"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-12/f2",
+    "task": "cert-smells-12",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/cart50.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "format_user1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-12/f3",
+    "task": "cert-smells-12",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/cart50.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-12/f4",
+    "task": "cert-smells-12",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/cart50.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "check_user3"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-12/f5",
+    "task": "cert-smells-12",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/cart50.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "compute_user4"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-12/f6",
+    "task": "cert-smells-12",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/cart50.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-13/f1",
+    "task": "cert-smells-13",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/invoice51.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "format_user0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-13/f2",
+    "task": "cert-smells-13",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/invoice51.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-13/f3",
+    "task": "cert-smells-13",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/invoice51.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "check_user2"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-13/f4",
+    "task": "cert-smells-13",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/invoice51.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "compute_user3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-13/f5",
+    "task": "cert-smells-13",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/invoice51.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-13/f6",
+    "task": "cert-smells-13",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/invoice51.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "filter_user5"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-14/f1",
+    "task": "cert-smells-14",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/report52.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-14/f2",
+    "task": "cert-smells-14",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/report52.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "check_order1"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-14/f3",
+    "task": "cert-smells-14",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/report52.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "compute_order2"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-14/f4",
+    "task": "cert-smells-14",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/report52.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-14/f5",
+    "task": "cert-smells-14",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/report52.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "filter_order4"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-14/f6",
+    "task": "cert-smells-14",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/report52.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "merge_order5"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-15/f1",
+    "task": "cert-smells-15",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/queue53.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "check_order0"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-15/f2",
+    "task": "cert-smells-15",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/queue53.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "compute_order1"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-15/f3",
+    "task": "cert-smells-15",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/queue53.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-15/f4",
+    "task": "cert-smells-15",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/queue53.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "filter_order3"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-15/f5",
+    "task": "cert-smells-15",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/queue53.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "merge_order4"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-15/f6",
+    "task": "cert-smells-15",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/queue53.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-16/f1",
+    "task": "cert-smells-16",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/cache54.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "compute_item0"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-16/f2",
+    "task": "cert-smells-16",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/cache54.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-16/f3",
+    "task": "cert-smells-16",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/cache54.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "filter_item2"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-smells-16/f4",
+    "task": "cert-smells-16",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/cache54.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "merge_item3"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-smells-16/f5",
+    "task": "cert-smells-16",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/cache54.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  },
+  {
+    "id": "cert-smells-16/f6",
+    "task": "cert-smells-16",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/cache54.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "total_item5"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  {
+    "id": "cert-hard-01/f1",
+    "task": "cert-hard-01",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/planner55.py",
+    "keywords_all": [
+      "total_invoice0"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-01/f2",
+    "task": "cert-hard-01",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/planner55.py",
+    "keywords_all": [
+      "validate_invoice1"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-01/f3",
+    "task": "cert-hard-01",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/planner55.py",
+    "keywords_all": [
+      "format_invoice2"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-01/f4",
+    "task": "cert-hard-01",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/planner55.py",
+    "keywords_all": [
+      "apply_invoice3"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-02/f1",
+    "task": "cert-hard-02",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/billing56.py",
+    "keywords_all": [
+      "validate_parcel0"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-02/f2",
+    "task": "cert-hard-02",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/billing56.py",
+    "keywords_all": [
+      "format_parcel1"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-02/f3",
+    "task": "cert-hard-02",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/billing56.py",
+    "keywords_all": [
+      "apply_parcel2"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-02/f4",
+    "task": "cert-hard-02",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/billing56.py",
+    "keywords_all": [
+      "check_parcel3"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-03/f1",
+    "task": "cert-hard-03",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/search57.py",
+    "keywords_all": [
+      "format_payment0"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-03/f2",
+    "task": "cert-hard-03",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/search57.py",
+    "keywords_all": [
+      "apply_payment1"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-03/f3",
+    "task": "cert-hard-03",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/search57.py",
+    "keywords_all": [
+      "check_payment2"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-03/f4",
+    "task": "cert-hard-03",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/search57.py",
+    "keywords_all": [
+      "compute_payment3"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-04/f1",
+    "task": "cert-hard-04",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/notifyx58.py",
+    "keywords_all": [
+      "apply_parcel0"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-04/f2",
+    "task": "cert-hard-04",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/notifyx58.py",
+    "keywords_all": [
+      "check_parcel1"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-04/f3",
+    "task": "cert-hard-04",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/notifyx58.py",
+    "keywords_all": [
+      "compute_parcel2"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-04/f4",
+    "task": "cert-hard-04",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/notifyx58.py",
+    "keywords_all": [
+      "render_parcel3"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-05/f1",
+    "task": "cert-hard-05",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/archive59.py",
+    "keywords_all": [
+      "check_payment0"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-05/f2",
+    "task": "cert-hard-05",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/archive59.py",
+    "keywords_all": [
+      "compute_payment1"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-05/f3",
+    "task": "cert-hard-05",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/archive59.py",
+    "keywords_all": [
+      "render_payment2"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-05/f4",
+    "task": "cert-hard-05",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/archive59.py",
+    "keywords_all": [
+      "filter_payment3"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-06/f1",
+    "task": "cert-hard-06",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/metrics60.py",
+    "keywords_all": [
+      "compute_order0"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-06/f2",
+    "task": "cert-hard-06",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/metrics60.py",
+    "keywords_all": [
+      "render_order1"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-06/f3",
+    "task": "cert-hard-06",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/metrics60.py",
+    "keywords_all": [
+      "filter_order2"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-06/f4",
+    "task": "cert-hard-06",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/metrics60.py",
+    "keywords_all": [
+      "merge_order3"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-07/f1",
+    "task": "cert-hard-07",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/ledger61.py",
+    "keywords_all": [
+      "render_session0"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-07/f2",
+    "task": "cert-hard-07",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/ledger61.py",
+    "keywords_all": [
+      "filter_session1"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-07/f3",
+    "task": "cert-hard-07",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/ledger61.py",
+    "keywords_all": [
+      "merge_session2"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-07/f4",
+    "task": "cert-hard-07",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/ledger61.py",
+    "keywords_all": [
+      "price_session3"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-08/f1",
+    "task": "cert-hard-08",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/cart62.py",
+    "keywords_all": [
+      "filter_item0"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-08/f2",
+    "task": "cert-hard-08",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/cart62.py",
+    "keywords_all": [
+      "merge_item1"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-08/f3",
+    "task": "cert-hard-08",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/cart62.py",
+    "keywords_all": [
+      "price_item2"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-08/f4",
+    "task": "cert-hard-08",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/cart62.py",
+    "keywords_all": [
+      "total_item3"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-09/f1",
+    "task": "cert-hard-09",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/invoice63.py",
+    "keywords_all": [
+      "merge_record0"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-09/f2",
+    "task": "cert-hard-09",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/invoice63.py",
+    "keywords_all": [
+      "price_record1"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-09/f3",
+    "task": "cert-hard-09",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/invoice63.py",
+    "keywords_all": [
+      "total_record2"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-09/f4",
+    "task": "cert-hard-09",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/invoice63.py",
+    "keywords_all": [
+      "validate_record3"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-10/f1",
+    "task": "cert-hard-10",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/report64.py",
+    "keywords_all": [
+      "price_record0"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  },
+  {
+    "id": "cert-hard-10/f2",
+    "task": "cert-hard-10",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/report64.py",
+    "keywords_all": [
+      "total_record1"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  },
+  {
+    "id": "cert-hard-10/f3",
+    "task": "cert-hard-10",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/report64.py",
+    "keywords_all": [
+      "validate_record2"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  },
+  {
+    "id": "cert-hard-10/f4",
+    "task": "cert-hard-10",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/report64.py",
+    "keywords_all": [
+      "format_record3"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  }
+]
