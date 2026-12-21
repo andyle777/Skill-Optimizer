@@ -10,8 +10,10 @@ a usable citation. It changes no scores.
 A filing counts as ANCHORED only if all three hold:
 - "file" names a file (non-empty);
 - "line" is present and non-empty (a line number or range);
-- "evidence" is a verbatim quote of at least 8 characters that is not
-  a placeholder ("n/a", "none", "-", ...).
+- "evidence" is a verbatim quote that is not a placeholder
+  ("n/a", "none", "-", ...). Presence is non-empty + not a
+  placeholder — there is NO length test (round-4 ruling 1,
+  21 Dec 2026; see the amendment note below).
 
 Exit status: 0 if every filing in every given file is anchored,
 1 otherwise — so the check can gate a run before scoring.
@@ -21,6 +23,27 @@ fields, so the check flags ALL historical filings. That is the check
 working, not failing — and it is why wiring this gate into canonical
 scoring (score_v3.py) is a separate proposal (buffer item D-03) that
 needs fresh runs under the amended briefs, not a silent landing here.
+
+Round-4 amendment (21 Dec 2026, Andy's order, on Aether's round-4
+ruling 1): until this edit, this module was imported UNCHANGED by
+score_v4.py and cert-board/board_score.py — that seal is broken
+here, at Andy's explicit order, on Aether's written ruling (she
+declined to sign the no-touch fallback). Presence previously
+also required the quote to be at least 8 characters, measured on
+the raw evidence string. That length arm was wrong in both
+directions: it excluded genuine short quotes ("any(", "qty" —
+real evidence for call-shaped defects) as "no verbatim evidence
+quote", while admitting escape-dressed one-letter quotes
+("a\n\n\n\n", 9+ raw characters) that normalise to a single
+character and anchor anywhere (buffer P-07). The length test is
+removed: presence is non-empty and not a placeholder, where
+"placeholder" keeps its existing definition — the stripped
+quote, lowercased, is in PLACEHOLDERS (which includes the empty
+string). "Not evidence at all" now lives entirely in
+score_v4.is_degenerate_quote (no alphanumeric run of >= 2 after
+stripping), and "too thin to identify a defect" is score_v4's
+reported, never-excluded category. The other presence problems
+("no file" / "no line") are unchanged.
 
 Usage: python3 check_evidence.py <raw.txt> [raw2.txt ...]
 """
@@ -39,7 +62,11 @@ def filing_problems(f):
     if line is None or str(line).strip().lower() in PLACEHOLDERS:
         problems.append("no line")
     ev = str(f.get("evidence", "")).strip()
-    if ev.lower() in PLACEHOLDERS or len(ev) < 8:
+    # Round-4 ruling 1 (21 Dec 2026): NO length test. Presence is
+    # non-empty + not a placeholder (PLACEHOLDERS includes "");
+    # the old ">= 8 raw characters" arm is removed — see the
+    # amendment note in the module docstring.
+    if ev.lower() in PLACEHOLDERS:
         problems.append("no verbatim evidence quote")
     return problems
 

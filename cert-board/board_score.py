@@ -23,6 +23,25 @@ AttributeError that kills the whole board run (the score_v4 half
 of P-09 is in score_v4.py). Full record:
 UPGRADE-REPORT-2026-12-21.md, hole-sweep-2 section.
 
+Round 4 (21 Dec 2026, Aether's rulings; Andy's tap) landed four
+more: ruling 3 COMPLETES P-09 — the sweep-2 parse_failed status
+was score-bearing (Aether measured a clean task scoring 1.0 for
+a failed parse, and CALL FAILED scoring 1.0), so a raw list now
+keeps its dict filings and drops ONLY the malformed items
+(counted as "malformed_items"; the task is "parse_partial"), and
+a file that yields nothing scoreable — CALL FAILED, unparseable,
+not a list, or all-malformed — is "not_scored" and contributes
+NO score (score null, excluded from the board mean). A valid
+empty list is a reviewer's genuine zero-filing answer and stays
+"ok", scored. Denominators are items RECEIVED, malformed
+included. Ruling 2a (P-10): the shown material resolves through
+the shared shown_material.py resolver, and the winning path is
+recorded per task ("material_source"). Ruling 1 (in
+check_evidence.py / score_v4.py) removed presence's length arm
+and re-based the degenerate rule. Ruling 2b (P-11) is the
+contract this file's layout defines; score_v4 accepts it too.
+Full record: UPGRADE-REPORT-2026-12-21.md, round-4 section.
+
 A run dir holds prompts/<task>.txt (the exact material the reviewer
 was shown) and raw/<task>.txt (a JSON array of filings).
 
@@ -34,6 +53,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from check_evidence import filing_problems  # noqa: E402
+from shown_material import resolve_shown_material  # noqa: E402  (P-10)
 import score_v4  # noqa: E402  (for quote_in_shown)
 
 BOARD = Path(__file__).resolve().parent / "board"
@@ -66,33 +86,52 @@ def score_run(run_dir, legacy=False):
     for task in TASKS:
         gt = GT.get(task, [])
         raw_path = run_dir / "raw" / f"{task}.txt"
-        prompt_path = run_dir / "prompts" / f"{task}.txt"
-        material = prompt_path.read_text() if prompt_path.exists() else None
+        # P-10 (round-4 ruling 2a): ONE shared resolver with
+        # score_v4 — fixed search order, winning path recorded.
+        material, material_source = resolve_shown_material(run_dir, task)
         findings, received, excluded, unanchored_n = [], 0, 0, 0
         thin_n, degenerate_n = 0, 0
+        malformed_n = 0
         status = "ok"
         if not raw_path.exists():
             status = "not_run"
         else:
             raw = raw_path.read_text()
             if raw.startswith("CALL FAILED"):
-                status = "call_failed"
+                # Ruling 3 (round 4, 21 Dec 2026): a failed call
+                # yields nothing scoreable — "not_scored", no
+                # score. (Previously "call_failed", and a clean
+                # task scored 1.0 for it — Aether measured this
+                # and blocked it.)
+                status = "not_scored"
             else:
                 try:
                     data = json.loads(raw)
                     assert isinstance(data, list)
-                    # P-09 (hole sweep 2, 21 Dec 2026): a list of
-                    # non-filings (a stray string from a messy model
-                    # raw) is a parse failure of the file, not a
-                    # crash of the whole board run — filing_problems
-                    # died with AttributeError on the first .get.
-                    assert all(isinstance(x, dict) for x in data)
                 except (json.JSONDecodeError, AssertionError):
-                    status = "parse_failed"
+                    # Unparseable / not a list: yields nothing
+                    # scoreable — "not_scored", no score (the
+                    # sweep-2 "parse_failed" status, which was
+                    # score-bearing, is retired here).
+                    status = "not_scored"
                     data = []
+                if status == "ok":
+                    # Denominators are items RECEIVED, malformed
+                    # included (ruling 3).
+                    received = len(data)
+                    total_filings += len(data)
+                    # P-09 completed (ruling 3): drop ONLY the
+                    # malformed (non-dict) items and count them;
+                    # the dict filings still score. (Hole sweep 2
+                    # made the whole file parse_failed; Aether's
+                    # round-4 measurement showed that status
+                    # scoring 1.0 on a clean task.)
+                    dicts = [x for x in data if isinstance(x, dict)]
+                    malformed_n = len(data) - len(dicts)
+                    if malformed_n:
+                        status = "parse_partial" if dicts else "not_scored"
+                    data = dicts
                 for f in data:
-                    received += 1
-                    total_filings += 1
                     problems = filing_problems(f)
                     presence_problems = problems
                     pstate = "not_attempted"
@@ -171,7 +210,10 @@ def score_run(run_dir, legacy=False):
             score = min(1.0, max(0.0, credits / expected - 0.25 * fps))
         else:
             score = max(0.0, 1.0 - 0.25 * fps)
-        results[task] = {"status": status, "tp_credits": credits,
+        results[task] = {"status": status,
+                         "material_source": material_source,
+                         "malformed_items": malformed_n,
+                         "tp_credits": credits,
                          "expected": expected, "false_positives": fps,
                          "duplicates_absorbed": absorbed,
                          "filings_received": received,
@@ -185,12 +227,22 @@ def score_run(run_dir, legacy=False):
                          "thin_filings": thin_n,
                          "degenerate_filings": degenerate_n,
                          "per_finding": per_finding,
-                         "score": round(score, 3)}
-    mean = round(sum(r["score"] for r in results.values()) / len(results), 3) if results else 0.0
+                         # Ruling 3: a not_scored task contributes
+                         # NO score — null here, and excluded from
+                         # the board mean below.
+                         "score": (None if status == "not_scored"
+                                   else round(score, 3))}
+    scored = [r["score"] for r in results.values() if r["score"] is not None]
+    mean = round(sum(scored) / len(scored), 3) if scored else 0.0
     excluded_total = sum(r["unanchored_excluded"] for r in results.values())
     unanchored_total = sum(r["unanchored_excluded"] + r["unanchored_reported"]
                            for r in results.values())
     return {"tasks": results, "board_mean": mean,
+            "scored_tasks": len(scored),
+            "not_scored_tasks": sorted(t for t, r in results.items()
+                                       if r["status"] == "not_scored"),
+            "malformed_items": sum(r["malformed_items"]
+                                   for r in results.values()),
             "evidence_mode": "legacy" if legacy else "gate",
             "total_filings": total_filings,
             "excluded_filings": excluded_total,

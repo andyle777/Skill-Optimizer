@@ -14,13 +14,20 @@ the base scheme are v3's, imported unchanged from score_v3.py (so the
 two scorers' identities cannot drift apart).
 
 The gate, per filing, before matching:
-1. Presence (check_evidence.filing_problems, imported unchanged):
-   a filing needs a file, a line, and a verbatim evidence quote
-   (>= 8 chars, non-placeholder) — the citation the D-01 EVIDENCE
-   RULE requires of every filing under the amended briefs.
+1. Presence (check_evidence.filing_problems): a filing needs a
+   file, a line, and a verbatim evidence quote that is non-empty
+   and not a placeholder — the citation the D-01 EVIDENCE RULE
+   requires of every filing under the amended briefs. NO length
+   test (round-4 ruling 1, 21 Dec 2026): the original >= 8
+   raw-character arm excluded genuine short quotes ("any(",
+   "qty") while admitting escape-dressed one-letter quotes;
+   "not evidence at all" is now the degenerate rule's job alone
+   (is_degenerate_quote).
 2. Phantom shape: when the material the reviewer was shown is
-   locatable (prompts/<task>-<axis>.txt in the run dir or its parent
-   — the round-4 layouts), the filing's evidence quote must actually
+   locatable (one shared resolver, shown_material.py — the
+   round-4 layouts: prompts/<task>-<axis>.txt or
+   prompts/<task>.txt, in the run dir or its parent), the
+   filing's evidence quote must actually
    appear in it. The shown material is a unified diff, so lines are
    de-prefixed (+/-/space markers stripped) and whitespace collapsed
    before the substring test, with a per-line containment fallback
@@ -166,6 +173,50 @@ non-dict filing (every recorded run completed), and the gate
 re-run + board comparison at landing show no figure moving.
 Full record: UPGRADE-REPORT-2026-12-21.md, hole-sweep-2 section.
 
+Round 4 — Aether's rulings 1, 2a, 2b, 3, 4 (landed 21 Dec 2026,
+Andy's tap; full record in UPGRADE-REPORT-2026-12-21.md,
+round-4 section; buffer P-07 resolution, P-09 completion,
+P-10 / P-11 / P-12):
+- Ruling 1 (P-07 resolved, her spec): presence in
+  check_evidence.filing_problems loses its length arm — that
+  edit breaks the "imported unchanged" seal on check_evidence,
+  at Andy's explicit order on Aether's written ruling (she
+  declined to sign the no-touch fallback). The degenerate rule
+  now carries "not evidence at all" alone: fewer than 2
+  alphanumeric characters after stripping (see
+  is_degenerate_quote for the run-vs-projection reading her
+  probe set forces).
+- Ruling 2a (P-10): shown material resolves through ONE shared
+  resolver (shown_material.py) imported by both scorers, with
+  a fixed search order; the winning path is recorded in the
+  output ("material_sources" here, "material_source" in
+  board_score).
+- Ruling 2b (P-11): one run-dir contract. A cert-board-layout
+  run dir (raw/<task>.txt + prompts/<task>.txt) is accepted by
+  score_run and processed through this same evidence gate
+  (score_board_run below), so both scorers process the same
+  filing set from the same run dir. Ground truth stays where
+  it lives — v3's matchers here, the board manifest's keywords
+  in board_score — so a board mean and a v4 score are NOT
+  comparable numbers (test-protocol.md); the filing-grain gate
+  verdicts are the shared quantity.
+- Ruling 3 (P-09 completed): malformed (non-dict) items in a
+  raw list are dropped and counted ("malformed_items"), the
+  dict filings still score, and an axis left holding some
+  dicts is "parse_partial" (an axis left with none is
+  "not_scored"). In board_score a file that yields nothing
+  scoreable is "not_scored" and contributes NO score — the
+  sweep-2 parse_failed status was score-bearing (a clean task
+  scored 1.0 for a failed parse), which Aether measured and
+  blocked.
+- Ruling 4 (P-12): the per-line fallback never sees a
+  zero-content line: lines that strip to nothing are filtered
+  from both the quote's and the material's line lists, so a
+  marker-only line can no longer match a different marker-only
+  line (it previously could, behind the degenerate gate — a
+  rule that held only because another rule held, the P-04 /
+  P-08 seam shape).
+
 Regression gate (rescore-v4/gate-results.json): legacy sets and the
 30 probe repeats re-score identical to v3; round 4's rep dirs score
 in gate mode identical to their recorded v3 figures (38/38 filings
@@ -174,7 +225,9 @@ excluding a citation-stripped filing and a phantom-quote filing that
 v3 scores.
 
 Usage: python3 score_v4.py <run-dir> [--legacy] [--out <path>]
-Reads <run-dir>/raw/<task>-<axis>.txt; default output
+Reads <run-dir>/raw/<task>-<axis>.txt (rig layout) or, when the
+run dir is in the cert-board layout, <run-dir>/raw/<task>.txt
+(P-11, score_board_run); default output
 <run-dir>/scores-rescore-v4.json (recorded scores.json and
 scores-rescore-v3.json files are never overwritten).
 
@@ -199,6 +252,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import score_v3 as v3  # noqa: E402  (canonical v3; imported, not edited here)
 from check_evidence import filing_problems  # noqa: E402
+from shown_material import resolve_shown_material  # noqa: E402  (P-10)
 
 ROOT = v3.ROOT
 
@@ -222,19 +276,28 @@ def _deprefix(text):
 _shown_cache = {}
 
 
-def shown_material(run_dir, task, axis):
-    """The text the reviewer of (task, axis) was shown, or None."""
+def _resolve_cached(run_dir, task, axis):
     key = (str(run_dir), task, axis)
-    if key in _shown_cache:
-        return _shown_cache[key]
-    name = f"{task}-{axis}.txt"
-    material = None
-    for cand in (run_dir / "prompts" / name, run_dir.parent / "prompts" / name):
-        if cand.exists():
-            material = cand.read_text()
-            break
-    _shown_cache[key] = material
-    return material
+    if key not in _shown_cache:
+        _shown_cache[key] = resolve_shown_material(run_dir, task, axis)
+    return _shown_cache[key]
+
+
+def shown_material(run_dir, task, axis):
+    """The text the reviewer of (task, axis) was shown, or None.
+    Resolution is shared with cert-board/board_score.py through
+    shown_material.py (P-10, round-4 ruling 2a): one fixed
+    search order covering both layouts — the previous private
+    rule here (<task>-<axis>.txt in the run dir or its parent)
+    is candidates 1 and 3 of the shared order."""
+    return _resolve_cached(run_dir, task, axis)[0]
+
+
+def shown_material_source(run_dir, task, axis):
+    """The path the shown material was read from, or None when
+    no candidate exists. Recorded in score_run's output so a
+    verdict names the material it was judged against."""
+    return _resolve_cached(run_dir, task, axis)[1]
 
 
 def _strip_md(s):
@@ -293,6 +356,10 @@ def _stripped_quote(quote):
     return _collapse(_strip_md(_normalise_quote(quote)))
 
 
+def _alnum_count(stripped):
+    return sum(1 for ch in stripped if ch.isalnum())
+
+
 def is_degenerate_quote(quote):
     # P-04 (landed with P-03, 21 Dec 2026; Aether's catch;
     # formulation replaced at her round-2 ruling, same day):
@@ -315,7 +382,28 @@ def is_degenerate_quote(quote):
     # else: a quote with no letters or digits at all cannot
     # identify anything, and every genuine quote — however
     # short — carries at least one.
-    return not any(ch.isalnum() for ch in _stripped_quote(quote))
+    #
+    # Round-4 formulation (Aether ruling 1, 21 Dec 2026; P-07
+    # resolved): with presence's length arm removed (see
+    # check_evidence), the degenerate rule carries "not evidence
+    # at all" alone, and her spec for it is: after stripping,
+    # the quote contains no alphanumeric run of length >= 2.
+    # Read literally over space-separated tokens that spec
+    # still excludes "d = r[0]" — its alphanumerics (d, r, 0)
+    # are all isolated singles — yet her own 10-shape probe set
+    # requires "d = r[0]" to anchor (it is genuine evidence for
+    # a defect that is by definition a 1-2 character name; the
+    # run->=3 form died on exactly this quote). The reading
+    # consistent with all ten shapes is the alphanumeric
+    # PROJECTION: remove every non-alphanumeric character and
+    # ask whether what remains has length >= 2 ("d = r[0]" ->
+    # "dr0", length 3, anchors; "a" -> "a", length 1,
+    # degenerate; "any(" -> "any", anchors). That is what is
+    # implemented: degenerate iff the stripped quote carries
+    # fewer than 2 alphanumeric characters in total. The
+    # divergence from the literal wording is named here and in
+    # the round-4 report section for Aether's next round.
+    return _alnum_count(_stripped_quote(quote)) < 2
 
 
 def is_thin_quote(quote):
@@ -327,8 +415,13 @@ def is_thin_quote(quote):
     # an exclusion: the filing is scored exactly as before, and
     # thin filings are reported as their own category, apart
     # from the exclusion counts, so a count keeps one meaning.
+    # Round-4 basis (ruling 1): "passes the floor" now means
+    # the round-4 degenerate floor — an alphanumeric projection
+    # of length >= 2 (see is_degenerate_quote) — so thin and
+    # degenerate stay mutually exclusive by construction: thin
+    # iff projection >= 2 AND stripped length < 8.
     stripped = _stripped_quote(quote)
-    return any(ch.isalnum() for ch in stripped) and len(stripped) < 8
+    return _alnum_count(stripped) >= 2 and len(stripped) < 8
 
 
 def _lines_in_order(qlines, mat_lines):
@@ -356,10 +449,15 @@ def _quote_matches(q, dep, dep_md, lines, md_lines):
         return True
     if _collapse(_strip_md(q)) in _collapse(dep_md):
         return True
-    qlines = [_collapse(l) for l in q.splitlines() if l.strip()]
+    # P-12 (round-4 ruling 4): zero-content lines are filtered
+    # from BOTH line lists (see quote_in_shown), so a line that
+    # strips to nothing can never be the line that matches.
+    qlines = [_collapse(l) for l in q.splitlines()
+              if _collapse(_strip_md(l))]
     if qlines and _lines_in_order(qlines, lines):
         return True
-    qmd = [_collapse(_strip_md(l)) for l in q.splitlines() if l.strip()]
+    qmd = [_collapse(_strip_md(l)) for l in q.splitlines()
+           if _collapse(_strip_md(l))]
     return bool(qmd) and _lines_in_order(qmd, md_lines)
 
 
@@ -368,8 +466,21 @@ def quote_in_shown(quote, material):
         return False
     dep = _deprefix(material)
     dep_md = _strip_md(dep)
-    lines = [_collapse(l) for l in dep.splitlines() if l.strip()]
-    md_lines = [_collapse(_strip_md(l)) for l in dep.splitlines() if l.strip()]
+    # P-12 (round-4 ruling 4, 21 Dec 2026): a line whose content
+    # is zero after markdown stripping (a marker-only line —
+    # "**", a bare fence) is filtered out of the material's line
+    # lists, plain and stripped alike. Before this, such a line
+    # entered md_lines as "" and a marker-only quote line could
+    # match a DIFFERENT marker-only material line through the
+    # per-line fallback; the whole-quote degenerate gate made
+    # that unreachable for a quote of only markers, but a rule
+    # that holds only because another rule holds is the P-04 /
+    # P-08 seam shape. The quote side is filtered identically
+    # in _quote_matches.
+    lines = [_collapse(l) for l in dep.splitlines()
+             if _collapse(_strip_md(l))]
+    md_lines = [_collapse(_strip_md(l)) for l in dep.splitlines()
+                if _collapse(_strip_md(l))]
     # The raw quote first (every pre-P-03 anchor path unchanged),
     # then the P-03-normalised form. The change is additive.
     for q in (str(quote), _normalise_quote(quote)):
@@ -435,8 +546,49 @@ def _score_task(task, findings):
     return credits, fps, absorbed, round(score, 3)
 
 
+def _board_layout(run_dir):
+    """P-11 (round-4 ruling 2b): the cert-board run-dir layout —
+    raw/<task>.txt files whose stems carry no axis suffix —
+    as opposed to the rig layout's raw/<task>-<axis>.txt."""
+    raw = Path(run_dir) / "raw"
+    if not raw.is_dir():
+        return False
+    return any(not (p.stem.endswith("-standards")
+                    or p.stem.endswith("-spec"))
+               for p in raw.glob("*.txt"))
+
+
+def _board_tasks(run_dir):
+    """The cert-board task universe, in the board's own terms —
+    board_score's definition first: the board/ task dirs (72:
+    the manifest's 64 defect tasks plus the 8 cert-clean tasks,
+    which carry no planted findings and so no manifest entries);
+    else the shipped manifest beside this scorer; else the run
+    dir's raw stems."""
+    board = Path(__file__).parent / "cert-board" / "board"
+    if board.is_dir():
+        tasks = sorted(d.name for d in board.iterdir() if d.is_dir())
+        if tasks:
+            return tasks
+    manifest = board / "manifest.json"
+    if manifest.exists():
+        try:
+            return sorted({m["task"] for m in
+                           json.loads(manifest.read_text())})
+        except Exception:
+            pass
+    raw = Path(run_dir) / "raw"
+    return sorted(p.stem for p in raw.glob("*.txt")) if raw.is_dir() else []
+
+
 def score_run(run_dir, legacy=False):
     run_dir = Path(run_dir)
+    if _board_layout(run_dir):
+        # P-11 (round-4 ruling 2b): one run-dir contract — a
+        # cert-board-layout run dir is processed through this
+        # same evidence gate (score_board_run), so both scorers
+        # process the same filing set from the same run dir.
+        return score_board_run(run_dir, legacy=legacy)
     raw_dir = run_dir / "raw"
     results = {}
     unanchored = []
@@ -448,26 +600,38 @@ def score_run(run_dir, legacy=False):
     for task in v3.ALL_TASKS:
         findings = []
         statuses = {}
+        material_sources = {}
         received = 0
         excluded = 0
         unanchored_n = 0
         thin_n = 0
         degenerate_n = 0
+        malformed_n = 0
         for axis in ("standards", "spec"):
             status, found = v3.load_findings(raw_dir, task, axis)
-            if status == "ok" and not all(
-                    isinstance(x, dict) for x in found):
-                # P-09 (hole sweep 2, 21 Dec 2026): a raw file
-                # whose JSON list contains a non-dict item (a stray
-                # string in a messy model output) is a parse failure
-                # of that axis, not a TypeError crash of the whole
-                # run at the _axis_pass assignment below.
-                # load_findings itself is v3's, imported unchanged;
-                # the guard sits on this side of it. The cert-board
-                # half is in cert-board/board_score.py.
-                status = "parse_failed"
-                found = []
+            if status == "ok":
+                # P-09 completed (round-4 ruling 3, 21 Dec 2026):
+                # a raw list holding malformed (non-dict) items
+                # keeps its dict filings — drop ONLY the malformed
+                # items and count them (malformed_items); the axis
+                # is "parse_partial" when dicts remain and
+                # "not_scored" when none do. The hole-sweep-2 form
+                # (whole axis parse_failed, nothing scored) is
+                # superseded: Aether measured that status
+                # score-bearing in board_score (a clean task
+                # scored 1.0 for a failed parse) and blocked it.
+                # load_findings itself is v3's, imported
+                # unchanged; the handling sits on this side of it,
+                # as the sweep-2 guard did.
+                dicts = [x for x in found if isinstance(x, dict)]
+                malformed_axis = len(found) - len(dicts)
+                if malformed_axis:
+                    malformed_n += malformed_axis
+                    found = dicts
+                    status = "parse_partial" if dicts else "not_scored"
             statuses[axis] = status
+            material_sources[axis] = shown_material_source(
+                run_dir, task, axis)
             if status == "parse_failed":
                 parse_failures += 1
             for f in found:
@@ -508,7 +672,10 @@ def score_run(run_dir, legacy=False):
                          "evidence": f.get("evidence"),
                          "reason": thin_reason})
         credits, fps, absorbed, score = _score_task(task, findings)
-        results[task] = {"statuses": statuses, "tp_credits": credits,
+        results[task] = {"statuses": statuses,
+                         "material_sources": material_sources,
+                         "malformed_items": malformed_n,
+                         "tp_credits": credits,
                          "expected": v3.EXPECTED_COUNT.get(task, 0),
                          "false_positives": fps,
                          "duplicates_absorbed": absorbed,
@@ -553,6 +720,8 @@ def score_run(run_dir, legacy=False):
             r["gate_score"] = r["score"]
             r["legacy_score"] = paired["tasks"][t]["score"]
     return {"tasks": results, "parse_failures": parse_failures,
+            "malformed_items": sum(r["malformed_items"]
+                                   for r in results.values()),
             "board_mean": mean,
             "gate_board_mean": gate_mean,
             "legacy_board_mean": legacy_mean,
@@ -575,6 +744,141 @@ def score_run(run_dir, legacy=False):
             "_fieldless_filings": fieldless, "_total_filings": total_filings}
 
 
+def score_board_run(run_dir, legacy=False):
+    """P-11 (round-4 ruling 2b, 21 Dec 2026): the cert-board
+    run-dir contract, processed by THIS scorer. A run dir in the
+    shipped board layout (prompts/<task>.txt + raw/<task>.txt)
+    is evaluated filing-by-filing through the same evidence gate
+    as the rig layout (evaluate_filing, axis=None), over the
+    board's task universe (_board_tasks) — the same filing set
+    cert-board/board_score.py processes from the same dir.
+
+    What this pass deliberately does NOT do: match filings
+    against ground truth. The board's ground truth is the
+    manifest's keyword scheme and lives in board_score; the rig's
+    is v3's matchers. A board mean and a v4 score are therefore
+    not comparable numbers (test-protocol.md) — the shared,
+    comparable quantity is the filing-grain gate verdict, which
+    is why every filing's verdict is returned in
+    "filing_verdicts". Task "score" is null here; the gate
+    counts (received / excluded / thin / degenerate / malformed)
+    are the output.
+
+    Parse handling is ruling 3's, mirroring board_score: a raw
+    that is a CALL FAILED, unparseable, not a list, or all
+    malformed yields nothing scoreable -> status "not_scored";
+    a list with some malformed (non-dict) items keeps its dict
+    filings, counts the dropped items ("malformed_items"), and
+    is "parse_partial". Denominators are items RECEIVED,
+    malformed included."""
+    run_dir = Path(run_dir)
+    results = {}
+    unanchored = []
+    thin_flagged = []
+    verdicts = []
+    total_received = 0
+    total_malformed = 0
+    for task in _board_tasks(run_dir):
+        raw_path = run_dir / "raw" / f"{task}.txt"
+        _material, source = _resolve_cached(run_dir, task, None)
+        received = malformed_n = 0
+        excluded = unanchored_n = thin_n = degenerate_n = 0
+        status = "ok"
+        data = []
+        if not raw_path.exists():
+            status = "not_run"
+        else:
+            raw = raw_path.read_text()
+            if raw.startswith("CALL FAILED"):
+                status = "not_scored"
+            else:
+                try:
+                    data = json.loads(raw)
+                    assert isinstance(data, list)
+                except (json.JSONDecodeError, AssertionError):
+                    status = "not_scored"
+                    data = []
+                if status == "ok":
+                    received = len(data)
+                    dicts = [x for x in data if isinstance(x, dict)]
+                    malformed_n = len(data) - len(dicts)
+                    if malformed_n:
+                        status = "parse_partial" if dicts else "not_scored"
+                    data = dicts
+        total_malformed += malformed_n
+        total_received += received
+        for f in data:
+            anchored, reasons, pstate, thin_reason = evaluate_filing(
+                f, run_dir, task, None)
+            if "degenerate evidence" in reasons:
+                degenerate_n += 1
+            verdicts.append({"task": task, "defect": f.get("defect"),
+                             "anchored": anchored, "reasons": reasons,
+                             "phantom_state": pstate,
+                             "thin": thin_reason})
+            if anchored:
+                pass
+            else:
+                unanchored_n += 1
+                unanchored.append(
+                    {"task": task, "axis": None,
+                     "defect": f.get("defect"), "class": f.get("class"),
+                     "file": f.get("file"), "reasons": reasons,
+                     "action": "reported_only" if legacy else "excluded"})
+                if not legacy:
+                    excluded += 1
+            if thin_reason and (anchored or legacy):
+                thin_n += 1
+                thin_flagged.append(
+                    {"task": task, "axis": None,
+                     "defect": f.get("defect"), "class": f.get("class"),
+                     "file": f.get("file"),
+                     "evidence": f.get("evidence"),
+                     "reason": thin_reason})
+        results[task] = {"status": status,
+                         "material_source": source,
+                         "malformed_items": malformed_n,
+                         "filings_received": received,
+                         "unanchored_excluded": 0 if legacy else excluded,
+                         "unanchored_reported": unanchored_n if legacy else 0,
+                         "exclusion_rate": (round(excluded / received, 3)
+                                            if received and not legacy
+                                            else (0.0 if received else None)),
+                         "unanchored_rate": (round(unanchored_n / received, 3)
+                                             if received else None),
+                         "thin_filings": thin_n,
+                         "degenerate_filings": degenerate_n,
+                         "score": None}
+    excluded_total = sum(r["unanchored_excluded"] for r in results.values())
+    unanchored_total = sum(r["unanchored_excluded"] + r["unanchored_reported"]
+                           for r in results.values())
+    return {"layout": "cert-board", "tasks": results,
+            "board_mean": None, "gate_board_mean": None,
+            "legacy_board_mean": None,
+            "evidence_mode": "legacy" if legacy else "gate",
+            "total_filings": total_received,
+            "malformed_items": total_malformed,
+            "excluded_filings": excluded_total,
+            "exclusion_rate": (round(excluded_total / total_received, 3)
+                               if total_received else None),
+            "unanchored_rate": (round(unanchored_total / total_received, 3)
+                                if total_received else None),
+            "thin_filings": len(thin_flagged),
+            "thin_rate": (round(len(thin_flagged) / total_received, 3)
+                          if total_received else None),
+            "thin_flagged_filings": thin_flagged,
+            "degenerate_filings": sum(r["degenerate_filings"]
+                                      for r in results.values()),
+            "unanchored_filings": unanchored,
+            "filing_verdicts": verdicts,
+            "note": "Evidence-gate pass over the cert-board layout "
+                    "(P-11). No ground-truth score: the board's GT "
+                    "is the manifest scheme in board_score.py, the "
+                    "rig's is v3's matchers — a board mean and a "
+                    "v4 score are not comparable numbers. The "
+                    "filing-grain verdicts are the shared quantity."}
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
@@ -594,18 +898,42 @@ def main():
     # discovered at all (fresh checkout — the task fixtures are not
     # under the scorer's ROOT), or tasks exist but not one axis of
     # any task has reviewer output behind it (empty run dir).
+    if result.get("layout") == "cert-board":
+        # P-11 board contract: the same hard error, in board
+        # terms — no board tasks discovered, or no task with a
+        # scoreable pass (ok / parse_partial) behind it.
+        if not result["tasks"]:
+            print("ERROR: zero tasks scored — no board tasks were "
+                  "discovered (no cert-board manifest, board dirs "
+                  "or raw files found). This is a setup failure, "
+                  "not a score; nothing was written.", file=sys.stderr)
+            return 3
+        if not any(t["status"] in ("ok", "parse_partial")
+                   for t in result["tasks"].values()):
+            print("ERROR: zero tasks scored — no scoreable reviewer "
+                  f"outputs under {run_dir}/raw (every task is "
+                  "not_run / not_scored). This is a setup failure, "
+                  "not a score; nothing was written.", file=sys.stderr)
+            return 3
+        payload = {"scorer": "score_v4.py v4 (15 Dec 2026)",
+                   "run": args[0], **result}
+        print(json.dumps(payload, indent=2))
+        out.write_text(json.dumps(payload, indent=2))
+        return 0
     if not result["tasks"]:
         print("ERROR: zero tasks scored — no task fixtures were "
               "discovered (the tasks/ tree is absent under the "
               "scorer's ROOT). This is a setup failure, not a score; "
               "nothing was written.", file=sys.stderr)
         return 3
-    if not any(s == "ok" for r in result["tasks"].values()
+    if not any(s in ("ok", "parse_partial")
+               for r in result["tasks"].values()
                for s in r["statuses"].values()):
         print("ERROR: zero tasks scored — no reviewer outputs found "
               f"under {run_dir}/raw (every axis is not_run / "
-              "call_failed / parse_failed). This is a setup failure, "
-              "not a score; nothing was written.", file=sys.stderr)
+              "call_failed / parse_failed / not_scored). This is a "
+              "setup failure, not a score; nothing was written.",
+              file=sys.stderr)
         return 3
     total = result.pop("_total_filings")
     fieldless = result.pop("_fieldless_filings")

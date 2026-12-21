@@ -1327,3 +1327,333 @@ pushed at his follow-up order the same day (the push that
 carries this section is the follow-up; its commit is recorded
 in the sync record, not in this text, which was written before
 it).*
+
+## Round 4 — Aether's rulings 1, 2a, 2b, 3, 4 landed (21 Dec 2026, Andy's tap: land all of it, re-run everything, then push)
+
+Aether's round-4 review (verified by her in-tree at `ba6cf522`)
+returned five answers: a re-spec of presence and the degenerate
+rule (Q1, resolving P-07 her way), two structural divergence
+classes underneath P-08 (Q2), a completion of P-09 (Q3), a
+close-the-seam-anyway ruling on marker-only lines (Q4), and
+acceptance of the P-05 / P-06 residuals (Q5 — no work). Andy
+tapped "land all of it". Samus independently verified ruling 1's
+two arms and ruling 3's mechanism before the tap; the landing
+below was then verified end-to-end (38-probe suite, all gates,
+full recorded-board comparison, filing-grain agreement table).
+
+### Ruling 1 — presence loses its length arm; the degenerate rule carries "not evidence at all" (P-07 resolved, her spec)
+
+`check_evidence.filing_problems` required a verbatim quote of
+>= 8 characters measured on the raw evidence string. Aether
+showed the arm wrong in both directions, and both arms reproduce
+at `ba6cf522`: `any(` and `qty` fail presence ("no verbatim
+evidence quote") though they are genuine evidence for
+call-shaped defects, while the escape-dressed `"a\n\n\n\n"`
+(9 raw characters) passes presence, normalises to `a`, anchors
+against any material containing that letter, and is scored
+(thin-flagged). Landed, her spec:
+
+- **Presence = non-empty and not a placeholder. No length
+  test.** The length arm is deleted from `filing_problems`; the
+  other presence problems ("no file" / "no line") are
+  unchanged, and "placeholder" keeps its existing definition
+  (the stripped quote, lowercased, in `PLACEHOLDERS`, which
+  includes the empty string). **This breaks the "imported
+  unchanged" seal on check_evidence** — the module every
+  scorer imports untouched by design — at Andy's explicit
+  order, on Aether's written ruling (she declined to sign the
+  no-touch fallback: "a padded single character would then buy
+  a full defect credit with no evidence at all"). The break is
+  recorded here, in the buffer (P-07), in check_evidence.py's
+  own docstring, and in score_v4.py's header. v3's
+  `load_findings` was NOT touched; it stays imported unchanged.
+- **Degenerate redefined:** after all stripping and
+  normalisation, a quote is degenerate iff it contains **no
+  alphanumeric run of length >= 2** (replacing "zero
+  alphanumeric characters"). One interpretation is named
+  loudly: read literally over space-separated tokens, her spec
+  still excludes `d = r[0]` (its alphanumerics d, r, 0 are all
+  isolated singles), yet her own 10-shape probe set requires
+  `d = r[0]` to anchor — it is genuine evidence for a defect
+  that is by definition a 1–2 character name, and the run->=3
+  form died on exactly this quote in round 2. The reading
+  consistent with all ten shapes is the alphanumeric
+  **projection** (remove every non-alphanumeric character;
+  ask whether what remains has length >= 2): `d = r[0]` ->
+  "dr0" (3, anchors), `a` -> "a" (1, degenerate), `any(` ->
+  "any" (anchors). Implemented as: degenerate iff the stripped
+  quote carries fewer than 2 alphanumeric characters in total.
+  Flagged here and in the code for her next round.
+- **Thin re-based on the same floor:** thin iff the projection
+  is >= 2 AND stripped length < 8 — reported with the named
+  reason, scored, never excluded. Thin and degenerate are
+  mutually exclusive by construction (verified over a 22-shape
+  battery plus the acceptance probes).
+
+Acceptance probes (Aether's 10 shapes, all PASS post-landing;
+pre-landing the same suite shows the two failure arms above):
+padded one letter -> degenerate; bare one letter -> degenerate;
+escape-dressed one letter -> degenerate; `any(`, padded `any(`,
+padded `qty`, `d = r[0]`, padded `d = r[0]` -> all anchor
+(thin-flagged where stripped < 8; `d = r[0]` is exactly 8, not
+thin); marker-only -> degenerate; empty -> presence failure;
+a 12-char quote (`validate_x()`) unaffected.
+
+### Ruling 3 — parse status is not score-bearing (P-09 completed)
+
+Aether measured the sweep-2 form: a clean task whose raw list
+holds one valid filing and one bare string reported
+`parse_failed`, 0 filings received, **score 1.0** — and
+`CALL FAILED` on a clean task also scored 1.0. The crash was
+gone; the failure had become silent and, on clean tasks,
+rewarded. Landed, her spec, in `cert-board/board_score.py`
+(and the same shape in score_v4's parse path):
+
+- A raw list keeps its dict filings; ONLY the malformed
+  (non-dict) items are dropped, counted as a reported category
+  (`malformed_items: n` per task and board-wide), status
+  **`parse_partial`**. Denominators are items RECEIVED,
+  malformed included.
+- A file that yields nothing scoreable — CALL FAILED,
+  unparseable, not a list, or all-malformed — is
+  **`not_scored`**: score null, excluded from the board mean.
+  The old `parse_failed` / `call_failed` task statuses are
+  retired in board_score (the run-log statuses in
+  run_board_groq.py are a different record and are untouched).
+- One interpretation, named: her "empty" is read as an empty
+  or contentless FILE. A valid empty list (`[]`) is a
+  reviewer's genuine zero-filing answer — the board's clean
+  tasks are scored on exactly that basis (1 − 0.25·FP), and
+  the rep-averaged analysis Aether herself reproduced rests on
+  those scores — so `[]` stays status `ok` and scored (0.0 on
+  a defect task, as before). Recorded for her next round.
+- score_v4's rig path mirrors the shape on its own side of
+  v3's `load_findings`: malformed items dropped and counted
+  (`malformed_items` per task and per run), axis status
+  `parse_partial` when dicts remain, `not_scored` when none
+  do. Task-score inclusion in score_v4 still follows v3
+  exactly — the v3 regression gate pins it — and no recorded
+  rig set contains a malformed item, so no rig figure can
+  move (verified: gates below).
+
+Probes (all PASS post-landing; pre-landing they show Aether's
+measurements exactly): clean task + one valid FP filing + one
+bare string -> parse_partial, score 0.75 (the valid filing's),
+malformed_items 1, filings_received 2; clean task + only a bare
+string -> not_scored, score null; CALL FAILED on a clean task
+-> not_scored (was call_failed, 1.0); truncated JSON on a clean
+task -> not_scored (was parse_failed, 1.0); valid `[]` on a
+defect task -> ok, 0.0; board mean computed over scored tasks
+only (71 of 72 in the synthetic mix). `malformed_items` is
+added to the protocol's required report line
+(test-protocol.md).
+
+### Ruling 4 — zero-content lines never match (P-12)
+
+In the per-line fallback, lines that strip to zero content are
+now filtered from BOTH the quote's and the material's line
+lists (`score_v4._quote_matches` / `quote_in_shown`), so a
+marker-only quote line can no longer match a different
+marker-only material line. Aether's reasoning is the landing
+standard: the seam moved no score today only because the
+degenerate gate stops a marker-only quote first — "a rule that
+only holds because another rule holds is the same seam as
+P-04 and P-08". Deliberate consequence, named: a genuine
+multi-line quote carrying an internal marker-only line now
+anchors on its content lines in order (the marker line is
+ignored on both sides), where before the marker line itself
+had to be found in the material. Recorded-board comparison:
+no recorded filing's verdict changed (below).
+
+### Ruling 2a — one shared material resolver (P-10)
+
+New module `shown_material.py`, imported by both scorers.
+Fixed search order for (run_dir, task, axis):
+
+1. `<run_dir>/prompts/<task>-<axis>.txt` (axis given; rig layout)
+2. `<run_dir>/prompts/<task>.txt` (cert-board layout)
+3. `<run_dir.parent>/prompts/<task>-<axis>.txt`
+4. `<run_dir.parent>/prompts/<task>.txt`
+
+The winner is recorded in the output: score_v4 per task as
+`material_sources` (per axis), board_score per task as
+`material_source`. Aether's demonstrated case — only
+`<task>.txt` present — now resolves identically in both
+scorers (probe: score_v4 state `verified`, was
+`not_verifiable`; board_score unchanged, it already read that
+file). On every recorded run the locatability verdicts agree
+between the scorers (agreement table below).
+
+### Ruling 2b — one shared run-dir contract (P-11)
+
+The contract, defined once: a run dir is in the **cert-board
+layout** when `raw/` holds `<task>.txt` files (no axis suffix)
+with `prompts/<task>.txt` material; it is in the **rig layout**
+when `raw/` holds `<task>-<axis>.txt` files with
+`prompts/<task>-<axis>.txt` material. `score_v4.score_run`
+detects the board layout and processes it through the SAME
+evidence gate (`score_board_run`: `evaluate_filing` per filing
+over the board's task universe — the board/ task dirs, 72,
+which include the 8 cert-clean tasks the manifest does not
+carry), returning per-filing verdicts and the gate counts.
+Ground truth is NOT unified — v3's matchers here, the
+manifest's keywords in board_score — and the protocol now
+states where the claims live: **a board mean and a v4 score
+are not comparable numbers**; the filing-grain gate verdict is
+the shared quantity (test-protocol.md, scorer section).
+
+Acceptance (post-landing, release tree, read-only runs):
+
+| run | mode | filings (board = v4) | unanchored agree | thin agree | anchored (board = v4) |
+|---|---|---|---|---|---|
+| variant-a | gate | 96 = 96 | yes (0 = 0) | yes (3 = 3) | 96 = 96 |
+| variant-a | legacy | 96 = 96 | yes (0 = 0) | yes (3 = 3) | 96 = 96 |
+| variant-b | gate | 113 = 113 | yes (113 = 113) | yes | 0 = 0 |
+| variant-b | legacy | 113 = 113 | yes (113 = 113) | yes | 0 = 0 |
+| rep2/variant-a | gate | 75 = 75 | yes | yes | 75 = 75 |
+| rep2/variant-a | legacy | 75 = 75 | yes | yes | 75 = 75 |
+
+Pre-landing baseline, for the record: score_v4 on variant-a
+processed **0** filings (Aether's measurement, reproduced).
+rep3/variant-a's raw dir is empty (the rep was cap-blocked;
+run-log only) — both scorers process 0 filings there, and
+there is no filing set to agree on. Material-locatability
+disagreements between the scorers on the runs above: none.
+Her block on the claim "both scorers agree" is therefore
+lifted at filing grain, on the shared contract; the claim is
+not made at score grain, by design (above).
+
+### Gates — all PASS, no superseded-spec check updates
+
+- v3 gate: `v3 gate verdict: PASS (101 checks, 0 failures)` (rig-only, recorded)
+- rescore-v4 gate incl. Part F: `gate verdict: PASS (0 failures)` (rig-only, recorded)
+- Bundled example: `EXAMPLE: PASS — task 1 scores 1.000 in gate mode`
+
+**No gate check encoded the old presence behaviour in a way
+that needed updating** — the gates pin scores and the two
+Part E reasons ("no line" for the citation-stripped filing,
+"phantom" for the invented-quote filing), both of which the
+new presence rule still produces; legacy sets exclude nothing
+under either presence rule, and round 4's gate-mode filings
+carry full citations. The superseded-spec clause of the
+landing order was therefore not exercised; stated explicitly
+so the absence is a finding, not an oversight. Rig sets score
+under score_v4 exactly as recorded (gate Parts A–D pin this),
+so ruling 2b's no-rig-regression condition holds.
+
+### Recorded-board comparison — every movement named
+
+Method: board_score re-run on scratch copies of every recorded
+run dir (variant-a, variant-b, rep2/variant-a, rep2/variant-b,
+rep3/variant-a, prefix-p01 and its two variant subdirs), gate
+and legacy, pre-change code vs post-change code, field-level
+diff over status / score / credits / FP / received / excluded /
+reported / rates / thin / degenerate per task and board-wide;
+plus a full analyze_reps re-run on scratch trees both sides.
+(The recorded `runs/analysis.json` multi_rep GATE figures are
+stale — they predate the P-03 + P-04 landing; the baseline
+here is a fresh pre-change re-run, which reproduces the
+round-2/sweep figures: rep-1 A gate 0.238 / exclusion 0.021,
+legacy paired diff +0.0868.)
+
+**Zero-movement categories (explicit):** variant-b (both
+modes), rep2/variant-b, rep3/variant-a, and all three
+prefix-p01 dirs: no field moved anywhere. Everywhere: no
+degenerate count moved; no filing that was anchored became
+unanchored; no legacy per-task score, credit or FP count moved
+anywhere; no malformed items exist in any recorded raw
+(verified by scan), so ruling 3's drop-and-count changed no
+recorded filing set.
+
+**Movements — all in variant-a and rep2/variant-a, all from
+ruling 1 except the three status changes from ruling 3:**
+
+The bare `except:` filings (7 raw characters) are the whole
+story. In variant-a, cert-hard-01 and cert-hard-02 each carry a
+bare `except:` evidence quote; cert-hard-03's is quote-wrapped
+(`"except:"`, 9 raw characters), which is why hard-03's filing
+passed the old presence arm, scored, and was thin-flagged,
+while its two siblings were presence-EXCLUDED in gate mode. In
+rep2/variant-a all three cert-hard tasks carry the bare form.
+
+| run / mode | task | movement |
+|---|---|---|
+| variant-a gate | cert-hard-01 | excluded 1 -> 0; credits 1.0 -> 1.5; score 0.0 -> 0.125; thin 0 -> 1 |
+| variant-a gate | cert-hard-02 | excluded 1 -> 0; credits 1.0 -> 1.5; score 0.0 -> 0.125; thin 0 -> 1 |
+| variant-a legacy | cert-hard-01/02 | reported 1 -> 0 each; thin 0 -> 1 each; scores/credits unmoved (legacy never excluded them) |
+| variant-a (board) | gate totals | excluded 2 -> 0 of 96; exclusion rate 0.021 -> 0.0; thin 1 -> 3; board mean 0.238 -> 0.242 |
+| rep2/variant-a gate | cert-hard-01/02/03 | excluded 1 -> 0 each; thin 0 -> 1 each; FP 3 -> 4 each (the recovered filing matches no GT); task scores unmoved (floored at 0.0) |
+| rep2/variant-a legacy | cert-hard-01/02/03 | reported 1 -> 0 each; thin 0 -> 1 each; scores unmoved |
+| rep2/variant-a (board) | gate totals | excluded 3 -> 0 of 75; exclusion rate 0.040 -> 0.0; thin 0 -> 3 |
+| rep2/variant-a, both modes | cert-smells-02/03/05 | status parse_failed -> not_scored; score 0.0 -> null (ruling 3: their raws are truncated JSON — they yield nothing) |
+| rep2/variant-a (board) | board mean, both modes | 0.229 -> 0.239 — the three 0.0 scores leave the mean (72 -> 69 scored tasks); no per-task legacy score moved |
+
+**Multi-rep paired figures (analyze_reps re-run, scratch):**
+legacy paired diff **+0.0868, CI [-0.0347, +0.2056],
+p = 0.1422 — byte-identical to baseline, still not
+significant**; within-task rep SDs unchanged (A 0.188 /
+B 0.032); legacy subset means unchanged (A 0.512 / B 0.425).
+Gate paired diff +0.3819 -> **+0.3871** (CI [0.2448, 0.5347],
+p 0.0002), gate subset mean A 0.507 -> 0.512, B unmoved —
+entirely the two recovered cert-hard credits in rep 1.
+
+**Aether's prediction, tested:** she predicted ruling 1 would
+cause **zero exclusions** on variant-a, the only sub-8 stripped
+quotes being three `except:` filings that "keep scoring and
+keep the thin flag". Half right, and the wrong half matters:
+zero NEW exclusions — confirmed (nothing that scored is now
+excluded; degenerate counts unmoved). But two of the three
+`except:` filings were NOT scoring — the bare forms were
+presence-excluded in gate mode; only the quote-wrapped one
+scored. The change therefore RECOVERED 2 excluded filings on
+variant-a (exclusion 0.021 -> 0.0) and 3 on rep2/variant-a
+(0.040 -> 0.0), moving the two variant-a task scores above.
+Her stripped-length census was right; her presence status for
+the bare forms was not — she measured the stripped quote, not
+the raw-length arm her own ruling abolished. The movements are
+the ruling working as intended (genuine short evidence was
+being kept out by the ruler — her `any(` demonstration), and
+they are recorded here rather than smoothed over.
+
+### Files changed in the round-4 pass
+
+- `check_evidence.py` — ruling 1: length arm removed; seal
+  break recorded in the docstring (rig + release, byte-identical)
+- `shown_material.py` — NEW: the shared resolver, P-10
+  (rig + release, byte-identical)
+- `score_v4.py` — rulings 1 (degenerate/thin re-based), 2a
+  (resolver + material_sources), 2b (board contract,
+  score_board_run), 3 (malformed drop-and-count), 4 (line
+  filtering); header record (rig + release, byte-identical)
+- `cert-board/board_score.py` — rulings 2a (resolver +
+  material_source) and 3 (parse_partial / not_scored /
+  malformed_items; board mean over scored tasks); header record
+- `test-protocol.md` — report line gains malformed_items;
+  run-dir contract + comparability note; changelog entry
+  (rig + release, byte-identical)
+- `rejected-edit-buffer.md` — P-07 resolution, P-09 completion,
+  P-10 / P-11 / P-12 landing records
+- `UPGRADE-REPORT-2026-12-21.md` — this section
+
+*Round-4 pass executed 21 Dec 2026 at Andy's order ("land all
+of it — rulings 1, 2a, 2b, 3, 4 — re-run everything, then
+push"). The push carrying this section is recorded in the sync
+record, not in this text, which was written before it.*
+
+### Round-4 addendum — push status (21 Dec 2026)
+
+The round-4 landing above is complete and verified locally.
+The push was attempted on 21 Dec 2026 after confirming the
+remote head was still `ba6cf522` (list_commits, main), but it
+was **not performed**: the connector's egress approval timed
+out (`approval_expired`) and the action was aborted by the
+approval layer — no commit was created, no file was uploaded,
+and the remote remains at `ba6cf522`. The push (7 files:
+check_evidence.py, shown_material.py, score_v4.py,
+cert-board/board_score.py, test-protocol.md,
+UPGRADE-REPORT-2026-12-21.md, rejected-edit-buffer.md) still
+needs approval and a re-run; blob-SHA verification and the
+sync-record append happen with that push, not before. Where
+the buffer entries for P-07 / P-09 / P-10 / P-11 / P-12 say
+"landed and pushed", read "landed; push pending approval"
+until this addendum is superseded by the sync record.
