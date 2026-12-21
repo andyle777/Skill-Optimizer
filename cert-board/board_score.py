@@ -54,7 +54,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from check_evidence import filing_problems  # noqa: E402
 from shown_material import resolve_shown_material  # noqa: E402  (P-10)
-import score_v4  # noqa: E402  (for quote_in_shown)
+import score_v4  # noqa: E402  (for the text anchor relation)
+from verdict_core import (accumulate_credits,  # noqa: E402
+                          evaluate_citation)
 
 BOARD = Path(__file__).resolve().parent / "board"
 MANIFEST = json.loads((BOARD / "manifest.json").read_text())
@@ -82,6 +84,7 @@ def score_run(run_dir, legacy=False):
     run_dir = Path(run_dir)
     results, unanchored = {}, []
     thin_flagged = []
+    not_verifiable = []
     total_filings = 0
     for task in TASKS:
         gt = GT.get(task, [])
@@ -91,6 +94,7 @@ def score_run(run_dir, legacy=False):
         material, material_source = resolve_shown_material(run_dir, task)
         findings, received, excluded, unanchored_n = [], 0, 0, 0
         thin_n, degenerate_n = 0, 0
+        nv_n = 0
         malformed_n = 0
         status = "ok"
         if not raw_path.is_file():
@@ -141,24 +145,37 @@ def score_run(run_dir, legacy=False):
                         status = "parse_partial" if dicts else "not_scored"
                     data = dicts
                 for f in data:
-                    problems = filing_problems(f)
-                    presence_problems = problems
-                    pstate = "not_attempted"
-                    if not problems and score_v4.is_degenerate_quote(
-                            str(f.get("evidence", ""))):
-                        # P-04 (21 Dec 2026): name the reason here
-                        # too, not just in score_v4.evaluate_filing.
-                        problems = ["degenerate evidence"]
+                    # Gap item 1 (universality programme, 21 Dec
+                    # 2026): the verdict pipeline is verdict_core's
+                    # ONE implementation, called here with the text
+                    # adapter's stated anchor relation — this
+                    # driver previously re-implemented the pipeline
+                    # inline, and the drift between the copies was
+                    # the P-08 / P-17 defect class. The bookkeeping
+                    # below (exclude vs report, thin annotation) is
+                    # this driver's mode discipline, unchanged.
+                    verdict = evaluate_citation(
+                        f, material, score_v4.TEXT_ANCHOR_RELATION)
+                    problems = verdict["reasons"]
+                    presence_problems = verdict["presence_problems"]
+                    pstate = verdict["phantom_state"]
+                    if "degenerate evidence" in problems:
+                        # P-04 (21 Dec 2026): named here as in
+                        # score_v4 — the core carries the reason.
                         degenerate_n += 1
-                    if not problems and material is not None:
-                        if score_v4.quote_in_shown(str(f.get("evidence", "")), material):
-                            pstate = "verified"
-                        else:
-                            problems = ["evidence quote not present in shown "
-                                        "material (phantom shape)"]
-                            pstate = "failed"
-                    elif not problems:
-                        pstate = "not_verifiable"
+                    if pstate == "not_verifiable":
+                        # Gap item 3 (universality programme,
+                        # 21 Dec 2026; addendum I1): material not
+                        # locatable is a NAMED state, counted and
+                        # listed — never silently inside the
+                        # anchored total. The filing still scores
+                        # (it is in findings below); zero recorded
+                        # filings sit in this state.
+                        nv_n += 1
+                        not_verifiable.append(
+                            {"task": task, "defect": f.get("defect"),
+                             "class": f.get("class"),
+                             "file": f.get("file")})
                     if problems:
                         unanchored_n += 1
                         unanchored.append({"task": task,
@@ -172,26 +189,23 @@ def score_run(run_dir, legacy=False):
                             excluded += 1
                     else:
                         findings.append(f)
-                    if (not presence_problems
-                            and (not problems or legacy)) \
-                            and score_v4.is_thin_quote(
-                                str(f.get("evidence", ""))):
+                    if not presence_problems \
+                            and (verdict["anchored"] or legacy) \
+                            and verdict["thin_reason"]:
                         # Thin-quote annotation (Aether round-2,
                         # 21 Dec 2026): scored normally, reported
                         # as its own category — never an exclusion.
                         # P-08 (hole sweep 2, 21 Dec 2026): the
                         # annotation requires the filing to have
-                        # PASSED presence, as in score_v4's
-                        # evaluate_filing — a presence-failed filing
-                        # is reported for having no usable evidence,
-                        # and thin-flagging it in legacy mode (the
-                        # old condition here) double-described it
-                        # and diverged from score_v4's counts.
+                        # PASSED presence — the core's thin_reason
+                        # is None for presence-failed and degenerate
+                        # filings, and (anchored or legacy) carries
+                        # the old (not problems or legacy) arm.
                         thin_n += 1
                         thin_flagged.append(
                             {"task": task, "defect": f.get("defect"),
                              "evidence": f.get("evidence"),
-                             "reason": "too thin to identify a defect"})
+                             "reason": verdict["thin_reason"]})
         filings = [[] for _ in gt]
         fps = 0
         for f in findings:
@@ -204,21 +218,15 @@ def score_run(run_dir, legacy=False):
                 fps += 1
             else:
                 filings[hit].append(f)
-        credits, absorbed = 0.0, 0
-        per_finding = []
-        for i, g in enumerate(gt):
-            if filings[i]:
-                absorbed += len(filings[i]) - 1
-                c = 1.0 if any(f.get("class") == g["class"] for f in filings[i]) else 0.5
-            else:
-                c = 0.0
-            credits += c
-            per_finding.append({"id": g["id"], "credit": c})
+        # The accumulation form is verdict_core's, shared with
+        # score_v4._score_task (gap item 1); the identity oracle
+        # (manifest keywords, above) stays this driver's.
+        credits, absorbed, per_bucket, score = accumulate_credits(
+            filings, [g["class"] for g in gt], fps, len(gt),
+            lambda f: f.get("class"))
+        per_finding = [{"id": g["id"], "credit": c}
+                       for g, c in zip(gt, per_bucket)]
         expected = len(gt)
-        if expected:
-            score = min(1.0, max(0.0, credits / expected - 0.25 * fps))
-        else:
-            score = max(0.0, 1.0 - 0.25 * fps)
         results[task] = {"status": status,
                          "material_source": material_source,
                          "malformed_items": malformed_n,
@@ -235,6 +243,7 @@ def score_run(run_dir, legacy=False):
                                              if received else None),
                          "thin_filings": thin_n,
                          "degenerate_filings": degenerate_n,
+                         "not_verifiable_filings": nv_n,
                          "per_finding": per_finding,
                          # Ruling 3: a not_scored task contributes
                          # NO score — null here, and excluded from
@@ -265,6 +274,8 @@ def score_run(run_dir, legacy=False):
             "thin_flagged_filings": thin_flagged,
             "degenerate_filings": sum(r["degenerate_filings"]
                                       for r in results.values()),
+            "not_verifiable_filings": len(not_verifiable),
+            "not_verifiable_filings_list": not_verifiable,
             "unanchored_filings": unanchored}
 
 

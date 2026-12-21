@@ -2228,3 +2228,286 @@ behave as recorded above.
 **LOCAL ONLY: nothing in this section was pushed. The
 GitHub remote remains at `7f4507cc`; the sweep-4 state
 is held locally ahead of it, awaiting Andy's word.**
+
+---
+
+## MatMul-free adaptation (21 Dec 2026, Andy's order) — pointer
+
+At Andy's order, arXiv:2406.02528 ("Scalable MatMul-free
+Language Modeling", Zhu et al.) was adapted to Skill Optimizer,
+generalised beyond LLMs to AI agents and RLMs (read as Recursive
+Language Models), under the standing compass-not-map doctrine:
+every candidate was desk-tested against this rig's own recorded
+data before being called an improvement, and author-reported
+effect sizes are labelled as the paper's, never as ours.
+
+Full document: **`matmul-free-adaptation.md`** in this directory
+(the optimiser's "MatMul" named and measured — a 21.0×
+normalisation re-read over 161,086 bytes of distinct recorded
+material, and ≈ 1,026 reviewer tokens per scored filing over the
+three recorded Groq campaigns; the abstract artefact/material/
+filing/gate substrate with per-type instantiations and an
+applicability condition for future types; the ternary /
+MLGRU-scan / element-wise mappings against the existing
+anchored–degenerate–phantom scheme; and an honest transfer
+audit of the paper's efficiency claims).
+
+Desk-test outcomes (rig only,
+`~/workspace/samus/efficient-skill-test/matmul-free-exp/`):
+C1 fused prepared material — 0/412 verdict changes, evidence
+phase 4.2× cold / 18.7× warm; C2 single-pass dual accounting —
+outputs identical on all recorded rig runs, evidence checks
+exactly halved; C3 projection pre-filter — NULL result (sound
+but rejects 0/1 recorded phantom failures), recommended against;
+C4 sequential state-carrying review — not desk-testable with
+existing data, stated as a hypothesis with its settling
+experiment named. A patch plan ordered by measured value is in
+the adaptation doc §6.
+
+**LOCAL ONLY: nothing in this section was pushed, and no
+release code was changed. The adaptation and its patch plan
+await Andy's review; the GitHub remote is untouched by this
+work.**
+
+
+## Universality addendum (21 Dec 2026, Andy's ask) — pointer
+
+Andy's follow-up to the adaptation: "Can you see what you can
+adapt to make it universal?" The result is a sibling design
+document, **`universality-addendum.md`** in this directory —
+a component audit of the shipped code at `ceff5884` (30
+components across score_v4.py, check_evidence.py,
+shown_material.py, cert-board/board_score.py and the imported
+score_v3.py, classified UNIVERSAL / TEXT-ADAPTER /
+RIG-SPECIFIC: 10 / 10 / 10), the smallest type-independent
+core it leaves (five abstract inputs — ground truth named as
+the fifth; twelve invariants; eight extension points),
+per-type adapters (text as shipped; agent traces; RLM
+recursion trees; a five-question adapter contract for future
+types), an explicit non-universals list, a hand-walked agent
+trace sanity check (the core held; two leaks found, both at
+the anchor relation: canonicalisation must be stated, and
+search scope — whole material vs cited span — is a parameter
+the shipped code doesn't have), and an eight-item gap list
+tagged design / data / code.
+
+Headline audit finding: the universal core currently exists
+twice — `evaluate_filing` and board_score's inline copy —
+and P-08 / P-17 were drift between the copies; extracting
+one core is gap item 1.
+
+**LOCAL ONLY, DESIGN ONLY: no release code was changed, no
+experiment was run, nothing was pushed. The GitHub remote
+remains at `ceff5884`; the adaptation and this addendum await
+Andy's review together.**
+
+---
+
+## Universality implementation programme (21 Dec 2026, evening — Andy's authorisation by voice ~19:58 AEDT: "If we're in a stable state from the design flow to testing then fixing then implementation. Then do it.")
+
+**LOCAL ONLY — NO PUSH in this order.** Local and remote diverge
+deliberately; the remote stays at `ceff5884` and the snapshot
+sync record is untouched (12 entries). Working area and full
+snapshot battery: rig `universality-impl/` (baseline / stepA /
+stepC / stepD / stepE / final snapshot sets, `snapshot.py`,
+`scope-measurement.md`, `trace_probe.py`).
+
+### Step 0 — stability gate: PASSED
+
+- v3 gate: `v3 gate verdict: PASS (101 checks, 0 failures)`.
+  rescore-v4 gate incl. Part F: `gate verdict: PASS (0 failures)`.
+  Bundled example: `EXAMPLE: PASS — task 1 scores 1.000 in gate
+  mode, evidence gate and phantom check exercised`.
+- Recorded board figures reproduced from a scratch copy of the
+  recorded runs: legacy repavg paired diff **+0.0868, CI
+  [−0.0347, +0.2056], Wilcoxon p = 0.1422**; gate repavg paired
+  diff **+0.3871, p = 0.0002**; variant-a gate exclusion **0.0**,
+  gate board mean **0.242** — identical to the record.
+- The in-place `cert-board/runs/analysis.json` was found STALE
+  (pre-round-4: variant-a exclusion 0.281, gate mean 0.19) —
+  29 leaf differences vs a fresh recomputation, every one
+  gate-mode variant-a exclusion-related and downstream of it.
+  A stale artefact, not code instability; recorded runs are
+  read-only evidence and were analysed on scratch copies only.
+- Baseline battery captured: 110 snapshot files (94 rig:
+  47 run/mode combos × 2 modes; 16 board: 4 run dirs × 2 modes
+  × 2 drivers), no errors. Filing-grain agreement baseline:
+  **576 task-mode-variant cells, 0 disagreements** between the
+  two drivers. not_verifiable census: **ZERO instances** across
+  all recorded filings (rig phantom states: 126 not_attempted,
+  115 verified, 1 failed; board: 171 verified, 210
+  not_attempted).
+
+### Item 1 — extract the core (gap 1): LANDED
+
+New module **`verdict_core.py`**: `AnchorRelation` (frozen
+dataclass — name, stated equivalence tuple, scope, and the
+presence / degenerate / thin / span / contains callables;
+`describe()` for reports), `evaluate_citation` (the one filing
+pipeline: presence → degenerate floor → thin → material-None
+= not_verifiable → anchor test → verified/failed; the core
+never sees ground truth — the gate judges the citation, the
+oracle judges identity), and `accumulate_credits` (the one
+credit/FP/absorption/score formula). `score_v4.evaluate_filing`
+is now a thin wrapper resolving material then delegating;
+`board_score`'s inline copy of the pipeline is deleted and it
+consumes the same core with the same relation object. The
+text adapter's relation is stated in code as
+`TEXT_ANCHOR_RELATION`: scope **whole_material** (a filing's
+(file, line) addresses the artefact, not the material, which
+interleaves brief/spec/diff), equivalence named in application
+order (diff-deprefix; markdown-marker-strip; whitespace-
+collapse; quote-rendering-repair; ordered-line-subsequence).
+**Verification: snapshot diff vs the Step-0 baseline = 0 field
+diffs across all 110 snapshot files**; both gates green on the
+rewired code. One bug was caught in the rewire before testing
+(a dropped `expected =` line in `_score_task`'s call site) and
+fixed pre-gate; recorded in the working notes.
+
+### Item 2 — anchor relation as a stated object (gap 2): LANDED as stated object + measurement; file-section scope for text REJECTED on evidence
+
+Measurement first (rig, read-only; full deliverable
+`universality-impl/scope-measurement.md`): of 502 received
+filings, **261 reach the anchor test** (board 171/381, rig
+90/121; the rest are `not_attempted` — variant-b filings carry
+no citation fields, and the early rig runs predate the evidence
+rule). Shipped whole-material verdict on those 261: **261
+verified, 0 failed** — the corpus holds no recorded phantoms.
+Under FILE-SECTION scope: **64 flips (24.5%)**, every one
+hand-classified **(i) preamble** — board flips are
+`cert-missing-*` filings quoting spec lines; rig flips are
+spec-axis filings quoting spec sentences. That is the citation
+form the briefs' EVIDENCE RULE demands for missing-behaviour
+defects (evidence = the spec sentence, cited against the code
+file): file-section scope would manufacture 64 phantoms out of
+legitimate citations. Under SECTION+PREAMBLE scope: **0
+flips**. Fallback cases: 0 (every material in the denominator
+has exactly one diff section, so classes (ii)/(iii) are
+structurally untestable on this corpus — stated, not implied).
+Monotonicity holds (0 violations). **Landing:** the text
+relation's stated scope stays whole-material, now as a
+measured decision rather than an unexamined default; the
+honest caveat rides with it — this corpus cannot prove
+whole-material scope catches cross-file phantoms. For the
+trace adapter, span scope IS the design (addendum §7.3), and
+the core's span machinery was probe-verified (item 6 below).
+Buffer entry added for the rejected candidate.
+
+### Item 3 — not_verifiable accounting (gap 3): LANDED
+
+All three drivers (score_v4 rig path, score_board_run,
+board_score) now report the state on its own: per-task
+`not_verifiable_filings` count, top-level
+`not_verifiable_filings` count and
+`not_verifiable_filings_list` (mirroring the thin-flag fields).
+Gate treatment unchanged — the filing still scores (presence
+gates; a resolver miss must not produce the harshest verdict,
+P-13's principle); what changed is that the state is no longer
+folded silently into the anchored total (addendum invariant
+I1). **Verification: the Step-A→Step-C snapshot diff is
+exactly the new fields — stripping the three new keys makes
+all 110 snapshots identical to the pre-item state, and every
+new field is 0 / [] on recorded data** (the census's zero,
+now reported rather than assumed).
+
+### Item 4 — C1 fused prepared material: LANDED
+
+`quote_in_shown` restructured around `_PreparedMaterial`
+(dep / dep_md / collapsed forms / both line lists computed
+once) with a module-level cache keyed by the material string;
+verdict logic unchanged (P-12/P-18 comment blocks carried into
+their new homes). **Verification: 0 field diffs across all 110
+snapshots.** Timing re-measured post-landing, fresh processes,
+same 412-filing corpus, whole `evaluate_filing`: shipped
+0.303 ms/filing single-pass / 0.263 warm → landed **0.102
+single (3.0×) / 0.015 warm (17.9×)**. The desk test's figures
+(0.283 → 0.067 cold, 4.2×; 0.262 → 0.014 warm, 18.7×) were
+measured interleaved per filing; the warm figure reproduces
+theirs (0.015 vs 0.014), the cold figure differs by
+measurement shape (their cold pass excludes first-call and
+cache-build costs differently) — same direction, same order;
+the difference is recorded, not smoothed over. One process
+note: the first post-landing timing run measured the wrong
+module (a sys.modules collision with the experiment's copy)
+and showed ~1.0×; it was caught because it contradicted the
+desk test, and re-measured in clean processes. The wrong
+numbers were never reported as results.
+
+### Item 5 — C2 single-pass dual accounting: LANDED
+
+`score_run`'s rig path now carries both ledgers in one scan:
+each filing is evidence-checked once; `_score_task` runs per
+mode on the two finding sets; the requested mode's return is
+shaped exactly as the two-pass form shaped it (legacy returns
+keep `gate_score`/`gate_board_mean` null). **Verification:
+0 field diffs across all 110 snapshots (FULL outputs, both
+modes — stronger than the desk test's subset check), and
+instrumented evaluate_filing calls on gate-mode runs halved
+exactly: groq 16→8, hybrid 22→11, offloaded 24→12.**
+
+### Item 6 — trace capture contract (gap 4): DESIGN ONLY, as ordered
+
+Addendum §7 appended: scoreability requirements (ordered,
+addressed steps; per-step channel; verbatim pre-masking
+payloads; identity envelope outside payloads; approvals as
+steps; termination state), canonicalisation + masking rules
+(JSON canonical form; run-scoped identifiers masked on both
+sides; content identifiers never masked; capture-time secret
+masking is material, and must be capture-visible), span-scope
+semantics (span = address (step range, channel); tolerance an
+explicit parameter, default zero; unresolvable span =
+not_verifiable, never search-elsewhere), and the adapter's
+§3.4 answers (anchoring answered; identity oracle not — item
+7). Machinery probe: `universality-impl/trace_probe.py`
+mechanises the §5 hand-walk against the landed core —
+**7/7 PASS**, including F3v phantom under span scope vs
+verified under whole-material (leak 2 and its fix), and the
+walk's accumulation pair (gate 1.0 / legacy 0.75) reproduced
+through `accumulate_credits`. Synthetic probe with
+pre-registered expectations; labelled as such, rig only, not
+shipped.
+
+### Item 7 — behavioural identity oracle (gap 5): BLOCKED-ON-DATA, as ordered
+
+Not fabricated. Exact data requirement, restated: (a) a defect
+taxonomy for agent behaviour — named classes over steps and
+step-ranges, at the grain a reviewer could file against; (b)
+labelled traces — real or fault-injected runs whose planted/
+observed defects are recorded with (span, class) citations, in
+enough volume to measure the scorer against (the text side's
+standard: a planted-finding board with known denominators).
+Until both exist, the trace adapter yields phantom-checked
+verdicts, not scores, and any number quoted for it would be
+the 0.5-credit failure in a new costume.
+
+### Closing verification (landed code, release tree)
+
+- Gates: v3 `PASS (101 checks, 0 failures)`; rescore-v4 incl.
+  Part F `PASS (0 failures)`; bundled example `PASS — task 1
+  scores 1.000 in gate mode`.
+- Final snapshots taken from the RIG ROOT and the RELEASE
+  TREE are identical to the staged final state: **0 field
+  diffs across 110 files**. Fresh `analysis.json` from the
+  landed code is identical to the Step-0 fresh baseline
+  (legacy repavg +0.0868 [−0.0347, +0.2056] p = 0.1422; gate
+  repavg +0.3871 p = 0.0002). **Zero movements in every
+  pre-existing field, in every category; the only output
+  changes anywhere are item 3's added not_verifiable fields
+  (all zero on recorded data).**
+- Filing-grain agreement on the final state: **576 cells,
+  0 disagreements**. Acceptance battery against the landed
+  code (≥1-floor shapes, P-13/P-18/P-19/P-22 probes): **17/17
+  PASS**. (The sweeps 1–4 probe scripts were not retained as
+  files by their runs; their recorded shapes are covered by
+  the gate suites — Parts A–F subsume the round-4 probes and
+  the negative test — plus this battery. Stated plainly rather
+  than claimed as a re-run of scripts that no longer exist.)
+- Twins: rig and release byte-identical for score_v4.py
+  (md5 `19fe2b3e…`) and verdict_core.py (`cf2b272f…`);
+  check_evidence.py (blob `bf8538a5…`) and shown_material.py
+  (`f0237c52…`) unchanged from `ceff5884`; score_v3.py
+  untouched everywhere. New/changed blobs vs `ceff5884`:
+  score_v4.py `edf43863…`, verdict_core.py `aad202fc…` (new),
+  cert-board/board_score.py `d86e5a15…`. The addendum gained
+  §7 (design only). **Nothing pushed; sync record untouched
+  at 12 entries / `ceff5884`.**

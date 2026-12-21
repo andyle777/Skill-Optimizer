@@ -1000,3 +1000,24 @@ first.
   for Aether's layer, recorded here with counts
   rather than landed unilaterally. Full record:
   sweep-4 section, angle 1(b).
+- **Rejected candidate (universality programme item 2,
+  21 Dec 2026) — file-section scope for the TEXT adapter.**
+  Measured in the rig before any landing (deliverable:
+  `universality-impl/scope-measurement.md`): of 261 recorded
+  filings that reach the anchor test, file-section scope
+  flips 64 (24.5%) from verified to phantom — every one
+  class (i), evidence legitimately in the material's
+  preamble (spec/brief block), which is the citation form
+  the briefs' EVIDENCE RULE demands for missing-behaviour
+  defects. The scope would manufacture phantoms out of the
+  exact filings the protocol asks for. Rejected for text;
+  the text relation's scope is stated as whole-material in
+  `verdict_core`'s TEXT_ANCHOR_RELATION. Span scope remains
+  the design for the TRACE adapter (addendum §7.3), where
+  steps are individually addressed and the preamble
+  interleaving does not exist. Caveat recorded with the
+  measurement: the corpus holds no recorded phantoms and
+  every material has exactly one diff section, so the
+  measurement cannot show whole-material scope catching a
+  cross-file phantom — the choice is evidence-based for
+  the false-positive direction and unproven for the other.

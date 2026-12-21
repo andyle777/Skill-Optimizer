@@ -286,6 +286,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import score_v3 as v3  # noqa: E402  (canonical v3; imported, not edited here)
 from check_evidence import filing_problems  # noqa: E402
 from shown_material import resolve_shown_material  # noqa: E402  (P-10)
+from verdict_core import (AnchorRelation, accumulate_credits,  # noqa: E402
+                          evaluate_citation)
 
 ROOT = v3.ROOT
 
@@ -519,43 +521,79 @@ def _lines_in_order(qlines, mat_lines):
     return True
 
 
-def _quote_matches(q, dep, dep_md, lines, md_lines):
-    if _collapse(q) in _collapse(dep):
+class _PreparedMaterial:
+    """C1 — fused prepared material (matmul-free adaptation §5,
+    landed 21 Dec 2026 on Andy's authorisation): one material's
+    normal forms, computed ONCE and cached by the material
+    string. The pre-C1 code re-derived them inside
+    quote_in_shown for every filing and every candidate form of
+    its quote — measured on the recorded corpus, one baseline
+    scoring pass pushed 3,390,777 bytes through the normalisers
+    over 161,086 distinct material bytes (a 21.0x re-read,
+    8,230 B per filing). The desk test (rig, matmul-free-exp)
+    showed 0 of 412 recorded filings changing verdict; the
+    landing re-verified that on the full snapshot battery. The
+    cache is keyed by the material itself and is unbounded,
+    like _shown_cache: distinct materials in a scoring process
+    are few and small."""
+    __slots__ = ("dep", "dep_md", "dep_c", "dep_md_c",
+                 "lines", "md_lines")
+
+    def __init__(self, material):
+        self.dep = _deprefix(material)
+        self.dep_md = _strip_md(self.dep)
+        self.dep_c = _collapse(self.dep)
+        self.dep_md_c = _collapse(self.dep_md)
+        # P-12 (round-4 ruling 4, 21 Dec 2026): a line whose
+        # content is zero after markdown stripping (a
+        # marker-only line — "**", a bare fence) is filtered
+        # out of the material's line lists, plain and stripped
+        # alike. Before this, such a line entered md_lines as
+        # "" and a marker-only quote line could match a
+        # DIFFERENT marker-only material line through the
+        # per-line fallback; the whole-quote degenerate gate
+        # made that unreachable for a quote of only markers,
+        # but a rule that holds only because another rule
+        # holds is the P-04 / P-08 seam shape. The quote side
+        # is filtered identically in _quote_matches.
+        self.lines = [_collapse(l) for l in self.dep.splitlines()
+                      if _collapse(_strip_md(l))]
+        self.md_lines = [_collapse(_strip_md(l))
+                         for l in self.dep.splitlines()
+                         if _collapse(_strip_md(l))]
+
+
+_prepared_cache = {}
+
+
+def _prepared(material):
+    prep = _prepared_cache.get(material)
+    if prep is None:
+        prep = _prepared_cache[material] = _PreparedMaterial(material)
+    return prep
+
+
+def _quote_matches(q, prep):
+    if _collapse(q) in prep.dep_c:
         return True
-    if _collapse(_strip_md(q)) in _collapse(dep_md):
+    if _collapse(_strip_md(q)) in prep.dep_md_c:
         return True
     # P-12 (round-4 ruling 4): zero-content lines are filtered
-    # from BOTH line lists (see quote_in_shown), so a line that
-    # strips to nothing can never be the line that matches.
+    # from BOTH line lists (see _PreparedMaterial), so a line
+    # that strips to nothing can never be the line that matches.
     qlines = [_collapse(l) for l in q.splitlines()
               if _collapse(_strip_md(l))]
-    if qlines and _lines_in_order(qlines, lines):
+    if qlines and _lines_in_order(qlines, prep.lines):
         return True
     qmd = [_collapse(_strip_md(l)) for l in q.splitlines()
            if _collapse(_strip_md(l))]
-    return bool(qmd) and _lines_in_order(qmd, md_lines)
+    return bool(qmd) and _lines_in_order(qmd, prep.md_lines)
 
 
 def quote_in_shown(quote, material):
     if is_degenerate_quote(quote):
         return False
-    dep = _deprefix(material)
-    dep_md = _strip_md(dep)
-    # P-12 (round-4 ruling 4, 21 Dec 2026): a line whose content
-    # is zero after markdown stripping (a marker-only line —
-    # "**", a bare fence) is filtered out of the material's line
-    # lists, plain and stripped alike. Before this, such a line
-    # entered md_lines as "" and a marker-only quote line could
-    # match a DIFFERENT marker-only material line through the
-    # per-line fallback; the whole-quote degenerate gate made
-    # that unreachable for a quote of only markers, but a rule
-    # that holds only because another rule holds is the P-04 /
-    # P-08 seam shape. The quote side is filtered identically
-    # in _quote_matches.
-    lines = [_collapse(l) for l in dep.splitlines()
-             if _collapse(_strip_md(l))]
-    md_lines = [_collapse(_strip_md(l)) for l in dep.splitlines()
-                if _collapse(_strip_md(l))]
+    prep = _prepared(material)
     # The raw quote first (every pre-P-03 anchor path unchanged),
     # then the P-03-normalised form. The change is additive.
     # P-18 (hole sweep 4, 21 Dec 2026): a third candidate — the
@@ -582,9 +620,51 @@ def quote_in_shown(quote, material):
     if dep_only not in candidates:
         candidates.append(dep_only)
     for q in candidates:
-        if _quote_matches(q, dep, dep_md, lines, md_lines):
+        if _quote_matches(q, prep):
             return True
     return False
+
+
+TEXT_ANCHOR_RELATION = AnchorRelation(
+    name="text",
+    # E1 stated (gap item 2): the equivalence under which a
+    # quote counts as present in the shown material — the
+    # normalisation stack, named in application order. Each
+    # rule is a scar from a named P-number (see quote_in_shown
+    # and _normalise_quote); the relation STATES them so an
+    # adapter's equivalence is a declared object, not a repair
+    # stack nobody listed (addendum §5, leak 1).
+    equivalence=("diff-deprefix (P-03a symmetry; P-18 deprefix-only "
+                 "candidate)",
+                 "markdown-marker-strip: backticks and ** pairs "
+                 "(P-01, refined P-06)",
+                 "whitespace-collapse",
+                 "quote-rendering-repair, quote side only: "
+                 "literal \\n unescape + one wrapping quote pair "
+                 "(P-03b)",
+                 "ordered-line-subsequence fallback over "
+                 "zero-content-filtered lines (P-05, P-12)"),
+    # Scope, stated (addendum §5, leak 2): the text adapter
+    # searches the WHOLE material. A filing's (file, line)
+    # citation addresses the artefact under review, not the
+    # material — the material interleaves brief, spec and diff,
+    # and the evidence legitimately lives outside the cited
+    # file's diff section (the rig measurement is recorded in
+    # universality-impl/scope-measurement.md). Whole-material
+    # is therefore this adapter's declared choice, not an
+    # accident of the implementation; adapters whose citations
+    # ARE addresses into their material (traces: step ranges)
+    # declare scope="span" instead.
+    scope="whole_material",
+    presence_problems=filing_problems,
+    is_degenerate=is_degenerate_quote,
+    thin_reason=lambda evidence: (
+        "too thin to identify a defect"
+        if is_thin_quote(evidence) else None),
+    span_of=lambda filing: None,
+    contains=lambda evidence, material, span: quote_in_shown(
+        evidence, material),
+)
 
 
 def evaluate_filing(f, run_dir, task, axis):
@@ -592,24 +672,17 @@ def evaluate_filing(f, run_dir, task, axis):
     phantom_state: verified | failed | not_verifiable | not_attempted.
     thin_reason is "too thin to identify a defect" when the filing's
     evidence quote is thin (is_thin_quote) — an annotation carried
-    on the filing, never a ground for exclusion — else None."""
-    problems = filing_problems(f)
-    if problems:
-        return False, problems, "not_attempted", None
-    evidence = f.get("evidence", "")
-    if is_degenerate_quote(evidence):
-        # P-04: a quote that collapses to nothing under stripping
-        # is not evidence, whether or not material is locatable.
-        return False, ["degenerate evidence"], "not_attempted", None
-    thin = ("too thin to identify a defect"
-            if is_thin_quote(evidence) else None)
+    on the filing, never a ground for exclusion — else None.
+
+    The pipeline itself is verdict_core.evaluate_citation (gap
+    item 1: ONE core, parameterised by TEXT_ANCHOR_RELATION);
+    this wrapper supplies the material (E7: the shared resolver,
+    memoised) and unpacks the core's verdict dict into the
+    long-standing 4-tuple this scorer's drivers consume."""
     material = shown_material(run_dir, task, axis)
-    if material is None:
-        return True, [], "not_verifiable", thin
-    if quote_in_shown(str(evidence), material):
-        return True, [], "verified", thin
-    return False, ["evidence quote not present in shown material "
-                   "(phantom shape)"], "failed", thin
+    verdict = evaluate_citation(f, material, TEXT_ANCHOR_RELATION)
+    return (verdict["anchored"], verdict["reasons"],
+            verdict["phantom_state"], verdict["thin_reason"])
 
 
 def _score_task(task, findings):
@@ -628,20 +701,12 @@ def _score_task(task, findings):
             fps += 1
         else:
             filings[hit].append(f)
-    credits = 0.0
-    absorbed = 0
-    for i, (ax, cls, m) in enumerate(gt):
-        if filings[i]:
-            absorbed += len(filings[i]) - 1
-            credits += 1.0 if any(f.get("class") == cls for f in filings[i]) else 0.5
     expected = v3.EXPECTED_COUNT.get(task, 0)
-    if task == "task-5-clean-suppression":
-        score = max(0.0, 1.0 - 0.25 * fps)
-    elif expected:
-        score = min(1.0, max(0.0, credits / expected - 0.25 * fps))
-    else:
-        score = max(0.0, 1.0 - 0.25 * fps)
-    return credits, fps, absorbed, round(score, 3)
+    credits, absorbed, _per_bucket, score = accumulate_credits(
+        filings, [cls for (_ax, cls, _m) in gt], fps, expected,
+        lambda f: f.get("class"),
+        clean_task=(task == "task-5-clean-suppression"))
+    return credits, fps, absorbed, score
 
 
 def _board_layout(run_dir):
@@ -704,23 +769,43 @@ def score_run(run_dir, legacy=False):
         # process the same filing set from the same run dir.
         return score_board_run(run_dir, legacy=legacy)
     raw_dir = run_dir / "raw"
-    results = {}
-    unanchored = []
-    thin_flagged = []
+    # C2 — single-pass dual accounting (matmul-free adaptation
+    # §5, landed 21 Dec 2026 on Andy's authorisation): the
+    # gate/legacy pair was scored as TWO full passes — gate
+    # mode recursively re-ran the whole legacy pass, so every
+    # filing's evidence check ran twice to produce the paired
+    # figures the protocol requires. The evidence verdict is
+    # mode-independent (the modes differ only in what they DO
+    # with an unanchored filing — exclude vs report), so one
+    # scan now carries both ledgers: each filing is
+    # evidence-checked ONCE, and _score_task runs per mode on
+    # the two finding sets (matching is cheap; the evidence
+    # check was the dense operation). Desk test (rig,
+    # matmul-free-exp): outputs identical on the recorded rig
+    # runs, evaluate_filing calls exactly halved (22→11,
+    # 24→12, 16→8); the landing re-verified identity on the
+    # full snapshot battery, field by field, both modes.
+    ledgers = {False: {"results": {}, "unanchored": [],
+                       "thin_flagged": []},
+               True: {"results": {}, "unanchored": [],
+                      "thin_flagged": []}}
+    not_verifiable = []
     parse_failures = 0
     total_filings = 0
     fieldless = 0
     phantom_states = set()
     for task in v3.ALL_TASKS:
-        findings = []
+        findings = {False: [], True: []}
         statuses = {}
         material_sources = {}
-        received = 0
-        excluded = 0
-        unanchored_n = 0
-        thin_n = 0
-        degenerate_n = 0
-        malformed_n = 0
+        stats = {False: {"received": 0, "excluded": 0,
+                         "unanchored_n": 0, "thin_n": 0,
+                         "degenerate_n": 0, "nv_n": 0,
+                         "malformed_n": 0},
+                 True: {"received": 0, "excluded": 0,
+                        "unanchored_n": 0, "thin_n": 0,
+                        "degenerate_n": 0, "nv_n": 0,
+                        "malformed_n": 0}}
         for axis in ("standards", "spec"):
             try:
                 status, found = v3.load_findings(raw_dir, task, axis)
@@ -751,18 +836,15 @@ def score_run(run_dir, legacy=False):
                 dicts = [x for x in found if isinstance(x, dict)]
                 malformed_axis = len(found) - len(dicts)
                 if malformed_axis:
-                    malformed_n += malformed_axis
-                    # P-17 (final pass, 21 Dec 2026): malformed
-                    # items count toward the denominators — the
-                    # rates below are over items RECEIVED, as in
-                    # both board paths (ruling 3's denominator
-                    # rule); before this, the rig path's received
-                    # counted dict filings only, so the same raw
-                    # reported different rate denominators
-                    # depending on the scorer's layout path. No
-                    # recorded rig raw contains a non-dict item,
-                    # so no recorded figure moves.
-                    received += malformed_axis
+                    for mode_legacy in (False, True):
+                        stats[mode_legacy]["malformed_n"] += malformed_axis
+                        # P-17 (final pass, 21 Dec 2026): malformed
+                        # items count toward the denominators — the
+                        # rates below are over items RECEIVED, as in
+                        # both board paths (ruling 3's denominator
+                        # rule). No recorded rig raw contains a
+                        # non-dict item, so no recorded figure moves.
+                        stats[mode_legacy]["received"] += malformed_axis
                     total_filings += malformed_axis
                     found = dicts
                     status = "parse_partial" if dicts else "not_scored"
@@ -773,7 +855,6 @@ def score_run(run_dir, legacy=False):
                 parse_failures += 1
             for f in found:
                 f["_axis_pass"] = axis
-                received += 1
                 total_filings += 1
                 if "line" not in f and "evidence" not in f:
                     fieldless += 1
@@ -781,57 +862,106 @@ def score_run(run_dir, legacy=False):
                     f, run_dir, task, axis)
                 if pstate in ("verified", "failed", "not_verifiable"):
                     phantom_states.add(pstate)
-                if "degenerate evidence" in reasons:
-                    degenerate_n += 1
-                if anchored:
-                    findings.append(f)
-                else:
-                    unanchored_n += 1
-                    entry = {"task": task, "axis": axis,
-                             "defect": f.get("defect"), "class": f.get("class"),
-                             "file": f.get("file"), "reasons": reasons,
-                             "action": "reported_only" if legacy else "excluded"}
-                    unanchored.append(entry)
-                    if legacy:
-                        findings.append(f)
-                    else:
-                        excluded += 1
-                if thin_reason and (anchored or legacy):
-                    # Thin-quote annotation (Aether round-2): the
-                    # filing is scored normally; the reason rides
-                    # on the filing as its own reported category,
-                    # never inside the exclusion counts.
-                    thin_n += 1
-                    thin_flagged.append(
+                if pstate == "not_verifiable":
+                    # Gap item 3 (universality programme, 21 Dec
+                    # 2026; addendum invariant I1): material not
+                    # locatable is a NAMED state, reported on its
+                    # own — never silently inside the anchored
+                    # total. The filing still scores in both modes
+                    # (presence gates; a resolver miss must not
+                    # produce the harshest verdict, P-13's
+                    # principle), but it is counted and listed as
+                    # not_verifiable, here and in both board
+                    # paths. Zero recorded filings sit in this
+                    # state (census, 21 Dec 2026), so no recorded
+                    # figure moves. The state is mode-independent
+                    # (the filing is anchored in both ledgers), so
+                    # the list is shared and both outputs carry it
+                    # identically.
+                    for mode_legacy in (False, True):
+                        stats[mode_legacy]["nv_n"] += 1
+                    not_verifiable.append(
                         {"task": task, "axis": axis,
-                         "defect": f.get("defect"), "class": f.get("class"),
-                         "file": f.get("file"),
-                         "evidence": f.get("evidence"),
-                         "reason": thin_reason})
-        credits, fps, absorbed, score = _score_task(task, findings)
-        results[task] = {"statuses": statuses,
-                         "material_sources": material_sources,
-                         "malformed_items": malformed_n,
-                         "tp_credits": credits,
-                         "expected": v3.EXPECTED_COUNT.get(task, 0),
-                         "false_positives": fps,
-                         "duplicates_absorbed": absorbed,
-                         "findings_reported": len(findings),
-                         "filings_received": received,
-                         "unanchored_excluded": 0 if legacy else excluded,
-                         "unanchored_reported": unanchored_n if legacy else 0,
-                         "exclusion_rate": (round(excluded / received, 3)
-                                            if received and not legacy
-                                            else (0.0 if received else None)),
-                         "unanchored_rate": (round(unanchored_n / received, 3)
-                                             if received else None),
-                         "thin_filings": thin_n,
-                         "degenerate_filings": degenerate_n,
-                         "score": score}
-    mean = round(sum(r["score"] for r in results.values()) / len(results), 3) if results else 0.0
-    excluded_total = sum(r["unanchored_excluded"] for r in results.values())
-    unanchored_total = sum(r["unanchored_excluded"] + r["unanchored_reported"]
-                           for r in results.values())
+                         "defect": f.get("defect"),
+                         "class": f.get("class"),
+                         "file": f.get("file")})
+                for mode_legacy in (False, True):
+                    st = stats[mode_legacy]
+                    st["received"] += 1
+                    if "degenerate evidence" in reasons:
+                        st["degenerate_n"] += 1
+                    if anchored:
+                        findings[mode_legacy].append(f)
+                    else:
+                        st["unanchored_n"] += 1
+                        ledgers[mode_legacy]["unanchored"].append(
+                            {"task": task, "axis": axis,
+                             "defect": f.get("defect"),
+                             "class": f.get("class"),
+                             "file": f.get("file"), "reasons": reasons,
+                             "action": "reported_only" if mode_legacy
+                             else "excluded"})
+                        if mode_legacy:
+                            findings[mode_legacy].append(f)
+                        else:
+                            st["excluded"] += 1
+                    if thin_reason and (anchored or mode_legacy):
+                        # Thin-quote annotation (Aether round-2):
+                        # the filing is scored normally; the
+                        # reason rides on the filing as its own
+                        # reported category, never inside the
+                        # exclusion counts.
+                        st["thin_n"] += 1
+                        ledgers[mode_legacy]["thin_flagged"].append(
+                            {"task": task, "axis": axis,
+                             "defect": f.get("defect"),
+                             "class": f.get("class"),
+                             "file": f.get("file"),
+                             "evidence": f.get("evidence"),
+                             "reason": thin_reason})
+        for mode_legacy in (False, True):
+            st = stats[mode_legacy]
+            credits, fps, absorbed, score = _score_task(
+                task, findings[mode_legacy])
+            ledgers[mode_legacy]["results"][task] = {
+                "statuses": dict(statuses),
+                "material_sources": dict(material_sources),
+                "malformed_items": st["malformed_n"],
+                "tp_credits": credits,
+                "expected": v3.EXPECTED_COUNT.get(task, 0),
+                "false_positives": fps,
+                "duplicates_absorbed": absorbed,
+                "findings_reported": len(findings[mode_legacy]),
+                "filings_received": st["received"],
+                "unanchored_excluded": 0 if mode_legacy
+                else st["excluded"],
+                "unanchored_reported": st["unanchored_n"]
+                if mode_legacy else 0,
+                "exclusion_rate": (round(st["excluded"] / st["received"], 3)
+                                   if st["received"] and not mode_legacy
+                                   else (0.0 if st["received"] else None)),
+                "unanchored_rate": (round(st["unanchored_n"] / st["received"], 3)
+                                    if st["received"] else None),
+                "thin_filings": st["thin_n"],
+                "degenerate_filings": st["degenerate_n"],
+                "not_verifiable_filings": st["nv_n"],
+                "score": score}
+    shaped = {}
+    for mode_legacy in (False, True):
+        res = ledgers[mode_legacy]["results"]
+        shaped[mode_legacy] = {
+            "results": res,
+            "mean": (round(sum(r["score"] for r in res.values())
+                           / len(res), 3) if res else 0.0),
+            "excluded_total": sum(r["unanchored_excluded"]
+                                  for r in res.values()),
+            "unanchored_total": sum(
+                r["unanchored_excluded"] + r["unanchored_reported"]
+                for r in res.values())}
+    results = shaped[legacy]["results"]
+    mean = shaped[legacy]["mean"]
+    excluded_total = shaped[legacy]["excluded_total"]
+    unanchored_total = shaped[legacy]["unanchored_total"]
     # Score pairing (21 Dec 2026, protocol amendment on Aether's §4
     # review): every gate-mode output carries the legacy score of
     # the SAME filing set beside the gate score — per task
@@ -842,7 +972,10 @@ def score_run(run_dir, legacy=False):
     # credit; excluded filings that were invented hide noise.
     # "score" / "board_mean" keep their mode semantics unchanged.
     # A legacy-mode run names its own score as the legacy side and
-    # leaves the gate side null (gate mode was not run).
+    # leaves the gate side null (gate mode was not run) — under
+    # C2 both ledgers are always computed in the one scan, and
+    # the shaping below keeps the legacy return's gate side null
+    # exactly as the two-pass form did.
     if legacy:
         gate_mean = None
         legacy_mean = mean
@@ -850,12 +983,11 @@ def score_run(run_dir, legacy=False):
             r["gate_score"] = None
             r["legacy_score"] = r["score"]
     else:
-        paired = score_run(run_dir, legacy=True)
         gate_mean = mean
-        legacy_mean = paired["board_mean"]
+        legacy_mean = shaped[True]["mean"]
         for t, r in results.items():
             r["gate_score"] = r["score"]
-            r["legacy_score"] = paired["tasks"][t]["score"]
+            r["legacy_score"] = shaped[True]["results"][t]["score"]
     return {"tasks": results, "parse_failures": parse_failures,
             "malformed_items": sum(r["malformed_items"]
                                    for r in results.values()),
@@ -871,13 +1003,16 @@ def score_run(run_dir, legacy=False):
                                 if total_filings else None),
             "phantom_check": (sorted(phantom_states) if phantom_states
                               else ["not_attempted"]),
-            "thin_filings": len(thin_flagged),
-            "thin_rate": (round(len(thin_flagged) / total_filings, 3)
+            "thin_filings": len(ledgers[legacy]["thin_flagged"]),
+            "thin_rate": (round(len(ledgers[legacy]["thin_flagged"])
+                                / total_filings, 3)
                           if total_filings else None),
-            "thin_flagged_filings": thin_flagged,
+            "thin_flagged_filings": ledgers[legacy]["thin_flagged"],
             "degenerate_filings": sum(r["degenerate_filings"]
                                       for r in results.values()),
-            "unanchored_filings": unanchored,
+            "not_verifiable_filings": len(not_verifiable),
+            "not_verifiable_filings_list": not_verifiable,
+            "unanchored_filings": ledgers[legacy]["unanchored"],
             "_fieldless_filings": fieldless, "_total_filings": total_filings}
 
 
@@ -912,6 +1047,7 @@ def score_board_run(run_dir, legacy=False):
     results = {}
     unanchored = []
     thin_flagged = []
+    not_verifiable = []
     verdicts = []
     total_received = 0
     total_malformed = 0
@@ -920,6 +1056,7 @@ def score_board_run(run_dir, legacy=False):
         _material, source = _resolve_cached(run_dir, task, None)
         received = malformed_n = 0
         excluded = unanchored_n = thin_n = degenerate_n = 0
+        nv_n = 0
         status = "ok"
         data = []
         if not raw_path.is_file():
@@ -962,6 +1099,16 @@ def score_board_run(run_dir, legacy=False):
                 f, run_dir, task, None)
             if "degenerate evidence" in reasons:
                 degenerate_n += 1
+            if pstate == "not_verifiable":
+                # Gap item 3: the named middle state, counted
+                # and listed (see score_run); the per-filing
+                # verdict below already carries the state.
+                nv_n += 1
+                not_verifiable.append(
+                    {"task": task, "axis": None,
+                     "defect": f.get("defect"),
+                     "class": f.get("class"),
+                     "file": f.get("file")})
             verdicts.append({"task": task, "defect": f.get("defect"),
                              "anchored": anchored, "reasons": reasons,
                              "phantom_state": pstate,
@@ -998,6 +1145,7 @@ def score_board_run(run_dir, legacy=False):
                                              if received else None),
                          "thin_filings": thin_n,
                          "degenerate_filings": degenerate_n,
+                         "not_verifiable_filings": nv_n,
                          "score": None}
     excluded_total = sum(r["unanchored_excluded"] for r in results.values())
     unanchored_total = sum(r["unanchored_excluded"] + r["unanchored_reported"]
@@ -1019,6 +1167,8 @@ def score_board_run(run_dir, legacy=False):
             "thin_flagged_filings": thin_flagged,
             "degenerate_filings": sum(r["degenerate_filings"]
                                       for r in results.values()),
+            "not_verifiable_filings": len(not_verifiable),
+            "not_verifiable_filings_list": not_verifiable,
             "unanchored_filings": unanchored,
             "filing_verdicts": verdicts,
             "note": "Evidence-gate pass over the cert-board layout "
