@@ -1905,3 +1905,326 @@ comparison.)
 **LOCAL ONLY: nothing in this section was pushed. The
 GitHub remote remains at `0dbfb8e6`; the push of the
 final-pass state awaits Andy's word.**
+
+---
+
+## Hole sweep 4 — fuzz + path + raw-shape pass (21 Dec 2026, Andy's order: "do another scan patch then fix then patch"; LOCAL ONLY — no push in this order)
+
+Sweeps 1–3 were shape batteries and seam hunts. This sweep
+brought new angles, in the order worked: (1) seeded
+property/invariant fuzzing over the checker's own alphabet,
+(2) path handling in the shared resolver, (3) the P-14
+two-placeholder-set seam, (4) a second JSON/raw-shape matrix
+through both scorers and the standalone CLI, (5) a line-field
+type matrix, (6) performance adversaries. Five holes
+confirmed and patched (P-18…P-22); the old suites ran only
+as regression at the end (43/43, listed below). Probe
+scripts and outputs were kept with the sweep's working
+papers; every figure below is from an actual run.
+
+### Angle 1 — invariant fuzz (seed 20261221, 20,000 pairs)
+
+Alphabet: the tokens the checker actually faces — code
+fragments, markers (`*`, backticks, `#`, `>`, `-`), escapes
+(literal `\n`, real newlines, tabs, CRLF), quote wrappings,
+code tokens (`any(`, `d = r[0]`, `None`, `TODO`), unicode.
+Invariants, with the claim stated before running:
+
+- **(a) thin ⊥ degenerate: 0 violations.** Holds by
+  construction (shared `_stripped_quote` basis), now also
+  by measurement.
+- **(b) stripping idempotence — VIOLATED, characterised,
+  NOT patched.** `_stripped_quote` is not a fixed point:
+  425 of 20,000 quotes change again under a second
+  application (`_normalise_quote`: 814). Smallest repro:
+  `"--"` → `"-"` → `""`. Three families, one root — the
+  pipeline is a single pass over stages that can expose new
+  work for earlier stages: deprefix depth (279; `"--"`),
+  unwrap depth (69; `'""dq""'` → `'"dq"'` → `'dq'`), and
+  cross-stage exposure (73; ``'`->'`` → `'->'` → `'>'` —
+  marker stripping exposes a leading `-` a second deprefix
+  would eat). Verdict relevance, measured directly:
+  `quote_in_shown(N(q), m)` vs `quote_in_shown(q, m)`
+  disagreed on **3 of 20,000** pairs, all in the lenient
+  direction (a pre-normalised quote anchors where the raw
+  form does not). No caller in the repo pre-normalises —
+  both scorers pass raw evidence — and the depth-1 forms
+  are the reviewed spec, not accidents: P-03a deprefixes
+  each side once (the symmetry IS the depth), and P-03b's
+  text says "strip ONE wrapping quote pair". Making the
+  normaliser a fixed point would change quote-vs-material
+  symmetry and re-open P-03's reviewed trade-offs for a
+  surface no input reaches. Recorded here as a design
+  note for Aether's spec layer, with counts, rather than
+  patched unilaterally.
+- **(c) anchor monotonicity: 0 violations** (content added
+  as whole lines, prepended or appended; line-merging
+  appends are edits, not additions, and are out of the
+  claim).
+- **(d) no exceptions: 0 violations** across
+  quote_in_shown / is_degenerate_quote / is_thin_quote /
+  evaluate_filing / filing_problems on the fuzz domain.
+  (Two out-of-alphabet None cases were probed separately —
+  see P-22.)
+- **(e) verbatim containment — VIOLATED, patched as
+  P-18.** Claim: a quote with ≥ 1 alphanumeric after
+  stripping anchors against any material containing it
+  byte-for-byte. **7 violations in 14,163 planted cases**
+  (3 more on a second seed), every one the same family:
+  the quote carries a literal `\n` sequence AND a
+  diff-prefixed line. Smallest repro: quote `'-(->\n42'`
+  (literal backslash-n) against ITSELF — no anchor.
+  Root cause and fix under P-18 below. Post-patch: **0
+  violations on both seeds**, and the random-pair anchor
+  count is unchanged (269), so the new candidate widened
+  nothing else.
+
+### Angle 2 — path handling (P-19)
+
+Probed against a planted run dir (secret files at run level
+and outside the run). Pre-patch, `resolve_shown_material`:
+
+- task `"../secret"` read the run-level file outside
+  prompts/; task `"../../secret"` read clean outside the
+  run dir; task `"sub/hidden"` read a prompts SUBDIR file;
+- a symlink inside prompts/ pointing outside was followed
+  to the same outside file;
+- a candidate that was a DIRECTORY raised
+  IsADirectoryError out of evaluate_filing (whole gate
+  run dead);
+- a candidate that was a FIFO **blocked read_text()
+  forever** (probe killed at 5 s) — one planted special
+  file hung every scorer;
+- a candidate with invalid UTF-8 raised
+  UnicodeDecodeError;
+- a 300-character task name raised OSError
+  (ENAMETOOLONG) out of the existence check.
+- Case variants, trailing space/slash, `".."`, `"."` all
+  correctly returned no material; axis strings cannot
+  escape (the axis is embedded mid-filename; its traversal
+  shapes fell through to the plain candidate). chmod 000
+  is untestable in this VM (the sweep runs as root, which
+  bypasses permissions); the patch's OSError skip covers
+  the EACCES shape by construction.
+- P-13's empty-candidate fall-through re-verified.
+
+Fix and before/after under P-19 below. One honesty note:
+the fix's FIRST form (resolved parent vs the candidate's
+own literal parent, unresolved) failed its own re-probe —
+`"prompts/.."` resolves to the run dir, so traversal still
+passed. The landed form compares the candidate's resolved
+parent against the BASE's resolved prompts dir. The
+failed form was never the shipped state at any gate; it
+is recorded because the sweep's discipline is that a
+patch is its re-probe, not its intention.
+
+### Angle 3 — the P-14 two-set seam: TESTED-CLEAN
+
+Compositions probed (evidence × line over
+None/null/TODO/none/n/a/-/N/A/padded forms): the two
+tests judge different fields and no composition produced
+an inconsistent verdict — evidence `None`/`null`/`TODO`
+pass the evidence test and are arbitrated by the phantom
+check; the same tokens in the LINE field still read as
+"no line" from the full set, which is the documented
+intent (a line field reading "none" is a reviewer saying
+no line; an evidence field quoting None is quoting code).
+Drift risk checked in the source: the sets are defined
+from ONE literal — `EVIDENCE_PLACEHOLDERS = PLACEHOLDERS
+- {"none", "null", "todo"}` — so there is no second
+literal to drift. No patch.
+
+### Angle 4 — raw-shape matrix, round 2 (P-20, P-21)
+
+Through board_score, score_v4.score_board_run and the
+rig path, plus the standalone CLI. Designed statuses
+held everywhere they existed: dict-not-list, invalid
+JSON, empty, whitespace-only → not_scored (board paths)
+/ parse_failed (rig); BOM → the same (a BOM raw yields
+nothing scoreable on any path; no silent score); CRLF
+fine; duplicate keys last-wins identically on both
+paths; evidence as nested list / dict / bool / number /
+null presence-fails cleanly with no exception (P-14's
+matrix, completed); mixed valid+malformed →
+parse_partial with malformed counted (ruling 3);
+all-malformed and CALL FAILED → not_scored.
+
+Two crash classes survived, both the P-09/P-15 species
+(one corrupt artefact kills the whole run, no output):
+
+- **P-20:** a raw path that is a DIRECTORY raised
+  IsADirectoryError in all three scoring paths, and an
+  invalid-UTF-8 raw raised UnicodeDecodeError in all
+  three (in the rig path it escapes through v3's
+  load_findings, which is imported unchanged — the guard
+  sits on score_v4's side of the import).
+- **P-21:** check_evidence.py's CLI still died with
+  tracebacks at FILE level (P-15 fixed the item level):
+  AssertionError on a dict-shaped raw, JSONDecodeError
+  on invalid/empty/BOM files, FileNotFoundError on a
+  missing file — exit 1 with a traceback and no report.
+
+Fixes and before/after under P-20 / P-21 below.
+
+### Angle 5 — line-field matrix: TESTED-CLEAN
+
+`line` as string / int / float / NaN / infinity /
+negative / zero / 10³⁰ / None / empty / whitespace /
+"none" / "None" / "TODO" / list / dict / bool / range
+string: no exception anywhere; NaN and the exotic types
+read as "line present". One shared function
+(filing_problems) serves both scorers, so cross-scorer
+consistency holds by construction and the probes
+confirm it. Sweep 2's "fail-safe quirk" verdict on NaN
+stands, now re-verified under the current code.
+
+### Angle 6 — performance adversaries: TESTED-CLEAN
+
+Worst cases timed: 5 MB single-line material, quote
+miss 0.60 s / hit 0.37 s; 38 KB quote vs 5 MB material
+0.58 s; 10k-line material with in-order / scattered /
+reversed quotes ≤ 0.11 s; 50k-line quote vs 50k-line
+material 0.20 s; 100 KB marker runs (asterisks,
+backticks) < 0.01 s; 200× literal-`\n` quote < 0.01 s;
+1 MB evidence through filing_problems < 0.01 s. Nothing
+superlinear; nothing near the 10 s bar. (_lines_in_order
+is linear in the material length by iterator
+construction; the measurements agree.)
+
+### Patches landed (each with fails-before / passes-after probes)
+
+- **P-18 — quote_in_shown lacked a deprefix-only
+  candidate** (`score_v4.py`). The candidate set was
+  {raw, _normalise_quote}; the normalised form unescapes
+  literal `\n` BEFORE deprefixing, so a quote carrying
+  both a literal `\n` and diff-prefixed lines could never
+  meet the material (deprefixed, never unescaped), and
+  the raw form keeps prefixes the material lost. Added
+  the third candidate `_deprefix(str(quote))` — P-03a's
+  symmetry repair without P-03b's rendering repairs —
+  tried last, skipped when it duplicates an earlier
+  candidate. Before: the three fuzz repros and a
+  realistic shape (a diff line quoting a string literal,
+  `- x = "a\nb"` against its own material) all failed to
+  anchor. After: all anchor; absent-text controls still
+  fail; fuzz (e) 7 → 0 on both seeds.
+- **P-19 — the resolver trusted paths and filesystem**
+  (`shown_material.py`). A candidate now wins only if
+  it is a regular file whose resolved parent is exactly
+  its base's resolved prompts dir, and the read is
+  guarded (OSError/RuntimeError skip; decode with
+  errors="replace"). Before: traversal/subdir/symlink
+  reads outside the prompts dirs, directory crash, FIFO
+  hang, UTF-8 crash, ENAMETOOLONG crash (probe outputs
+  above). After: every shape returns (None, None) or the
+  correct in-dir material; the FIFO case returns in
+  0.0 s; an invalid-UTF-8 material stays usable with
+  its damaged span replaced; normal and parent-fallback
+  (P-13) resolution unchanged; evaluate_filing against
+  a directory prompts candidate now returns
+  not_verifiable instead of raising.
+- **P-20 — raw-file reading unguarded in all three
+  scoring paths** (`cert-board/board_score.py`,
+  `score_v4.py`). Board paths: the raw gate is now
+  is_file (directory/FIFO → "not_run", the missing-file
+  outcome) and the read decodes with errors="replace"
+  (a damaged raw's filings fail their own checks; the
+  run completes). Rig path: score_run wraps its
+  v3.load_findings call in (OSError, UnicodeDecodeError)
+  → "parse_failed", the rig's existing unreadable-raw
+  bucket; v3 itself is not edited. Before: directory
+  and invalid-UTF-8 raws raised out of all three paths.
+  After: directory → not_run / parse_failed;
+  invalid-UTF-8 → the run completes with the raw's
+  filings received and checked.
+- **P-21 — check_evidence CLI file-level tracebacks**
+  (`check_evidence.py`). main() now catches (OSError,
+  UnicodeDecodeError, JSONDecodeError, AssertionError)
+  per file: prints `<file>: ERROR — not a readable
+  filings list (<type>: <msg>)` on stderr, counts the
+  file, continues with the remaining files, exits 1.
+  Before: dict-raw → AssertionError traceback; invalid /
+  empty / BOM → JSONDecodeError traceback; missing file
+  → FileNotFoundError traceback. After: each exits 1
+  with the clean ERROR line and the checked-filings
+  summary; valid files before/after a bad one are still
+  checked; the all-valid path is byte-identical output,
+  exit 0.
+- **P-22 — _deprefix(None) raised** (`score_v4.py`).
+  quote_in_shown(q, None) died with AttributeError
+  (None.splitlines) while _collapse already tolerates
+  None ("s or ''"). _deprefix now returns "" for None,
+  mirroring _collapse; quote_in_shown(q, None) returns
+  False. No in-repo caller passes None (both call sites
+  guard), so no verdict changes — the public function's
+  input domain stops raising. Before: AttributeError.
+  After: False.
+
+### Gates (verbatim, post-change, final synced code)
+
+- `v3 gate verdict: PASS (101 checks, 0 failures)` (rig-only, recorded)
+- `gate verdict: PASS (0 failures)` (rescore-v4 incl. Part F; rig-only, recorded)
+- `EXAMPLE: PASS — task 1 scores 1.000 in gate mode, evidence gate and phantom check exercised`
+
+**Superseded-spec gate checks: NONE.** No gate check
+encoded any behaviour this sweep changed; the absence
+is stated as a finding, as before.
+
+### Board movements — NONE
+
+Recorded-board comparison (scratch dumps of all 7
+recorded run dirs × board_score + score_v4.score_board_run
+× gate + legacy = 28 snapshots, diffed field-by-field
+against a pre-change baseline that reproduced the
+recorded final-pass figures exactly — variant-a gate
+0.242 / exclusion 0.0 / thin 3 / 96 filings; rep2-a gate
+0.239 / 75): **zero snapshots moved** — every per-task
+score, status, credit, FP count, material source,
+exclusion / thin / degenerate / malformed count and
+every filing verdict identical. Filing-grain agreement
+recomputed from the post-change dumps: **0
+disagreements** in all 14 run/mode combinations
+(variant-a 96 = 96, variant-b 113 = 113, rep2-a 75 = 75,
+rep2-b 97 = 97, rep3-a and prefix dirs 0 = 0; thin and
+unanchored sets equal at filing grain, not just in
+count). Legacy paired diff recomputed (analyze_reps on
+a scratch copy; `runs/analysis.json` untouched):
+**+0.0868, Wilcoxon p = 0.1422 — unchanged, still not
+significant**; gate paired diff +0.3871 (p = 0.0002),
+unchanged.
+
+### Regression battery (settled suites, post-change)
+
+43/43 PASS: the round-2 11 shapes; the ≥1 acceptance
+shapes (single-char quotes anchor thin-flagged in every
+dressing); sweep-1's P-05 subsequence and P-06 asterisk
+shapes; P-01 backtick and P-03b wrap/escape shapes with
+their invented-text controls; the four P-18 shapes
+(three anchor, one absent-text control still fails);
+round-4 presence shapes and P-14's placeholder matrix;
+P-15's non-dict answer; P-16's stray-file layout probe;
+P-17's rig denominator probe (malformed 1, received 2);
+P-13's empty-prompts fall-through. All sweep-4 probe
+scripts re-run post-patch: paths, raws, CLI, line
+matrix, seam compositions and performance cases all
+behave as recorded above.
+
+### Files changed (release + rig twin, byte-identical where duplicated)
+
+- `score_v4.py` — P-18 third candidate; P-20 board-run
+  raw guard + rig load guard; P-22 _deprefix None.
+  Rig/release md5 `019d434c…` (identical).
+- `shown_material.py` — P-19 resolver guards. md5
+  `51c8b108…` (identical).
+- `check_evidence.py` — P-21 CLI file-level guard. md5
+  `aef8d119…` (identical).
+- `cert-board/board_score.py` — P-20 raw guard
+  (release only). md5 `8df2e20b…`.
+- `rejected-edit-buffer.md` — P-18…P-22 entries; the
+  invariant-(b) design note.
+- Harness skill state (`skill-optimizer/SKILL.md`)
+  updated.
+
+**LOCAL ONLY: nothing in this section was pushed. The
+GitHub remote remains at `7f4507cc`; the sweep-4 state
+is held locally ahead of it, awaiting Andy's word.**

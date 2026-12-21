@@ -917,3 +917,86 @@ first.
   count to `received` and `total_filings`. No recorded
   rig raw contains a non-dict item; no recorded figure
   moves. Full record: final-pass section.
+- **P-18 — quote_in_shown lacked a deprefix-only candidate
+  (LANDED locally 21 Dec 2026, hole sweep 4)**
+  (`score_v4.py`, `quote_in_shown`): the candidate set
+  {raw, _normalise_quote} could not anchor a quote that
+  carries BOTH a literal \n sequence and diff-prefixed
+  lines — _normalise_quote unescapes before deprefixing,
+  the material is deprefixed but never unescaped, and
+  the raw form keeps prefixes the material lost. Found
+  by seeded invariant fuzzing (verbatim containment:
+  7 of 14,163 planted cases, seed 20261221; smallest
+  repro: '-(->\n42' against itself). Fix: a third
+  candidate, _deprefix(str(quote)) — P-03a's symmetry
+  without P-03b's unescape — tried last, skipped when
+  it duplicates an earlier candidate. Post-patch fuzz:
+  0 violations on two seeds; recorded board unmoved.
+  Full record: sweep-4 section.
+- **P-19 — the shared resolver trusted paths and
+  filesystem (LANDED locally 21 Dec 2026, hole sweep 4)**
+  (`shown_material.py`): task strings built candidates
+  outside the prompts dirs ("../secret" read the
+  run-level file; "../../secret" read clean outside
+  the run; "sub/hidden" read a subdir), a symlink
+  inside prompts/ pointing outside was followed, a
+  DIRECTORY candidate raised IsADirectoryError out of
+  the gate, a FIFO candidate hung read_text() forever,
+  invalid UTF-8 raised UnicodeDecodeError, and a
+  300-char task name raised OSError. Fix: a candidate
+  wins only as a regular file whose resolved parent is
+  exactly its base's resolved prompts dir; reads are
+  guarded (OSError/RuntimeError skip; errors="replace").
+  Note: the fix's first form (resolved parent vs the
+  candidate's own literal parent) failed its re-probe
+  — "prompts/.." resolves to the run dir — and was
+  corrected before landing; the failed form is
+  recorded in the sweep-4 section. No recorded
+  candidate is affected. Full record: sweep-4 section.
+- **P-20 — raw-file reading unguarded in all three
+  scoring paths (LANDED locally 21 Dec 2026, hole
+  sweep 4)** (`cert-board/board_score.py`,
+  `score_v4.py`): a raw path that is a directory
+  raised IsADirectoryError and an invalid-UTF-8 raw
+  raised UnicodeDecodeError in board_score,
+  score_board_run and the rig path (via v3's
+  load_findings, imported unchanged). Fix: board
+  paths gate on is_file (directory/FIFO → "not_run")
+  and decode with errors="replace"; score_run wraps
+  load_findings in (OSError, UnicodeDecodeError) →
+  "parse_failed". v3 itself is not edited. Full
+  record: sweep-4 section.
+- **P-21 — check_evidence CLI file-level tracebacks
+  (LANDED locally 21 Dec 2026, hole sweep 4)**
+  (`check_evidence.py`, `main`): P-15 fixed the
+  item level; at file level a missing file, invalid
+  JSON, an empty file, a BOM, or a valid-JSON
+  non-list still ended the CLI in a traceback. Fix:
+  per-file catch of (OSError, UnicodeDecodeError,
+  JSONDecodeError, AssertionError) → a clean ERROR
+  line on stderr, the file counted, remaining files
+  still checked, exit 1. Full record: sweep-4
+  section.
+- **P-22 — _deprefix(None) raised AttributeError
+  (LANDED locally 21 Dec 2026, hole sweep 4)**
+  (`score_v4.py`): quote_in_shown(q, None) died on
+  None.splitlines() while _collapse already tolerates
+  None. Fix: _deprefix returns "" for None, mirroring
+  _collapse. No in-repo caller passes None (both call
+  sites guard), so no verdict changes; the public
+  function's input domain stops raising. Full
+  record: sweep-4 section.
+- **Design note (hole sweep 4, NOT a patch) —
+  normalisation is depth-1 and not idempotent.**
+  Seeded fuzz: _stripped_quote changes under a second
+  application on 425 of 20,000 quotes (families:
+  deprefix depth, unwrap depth, cross-stage
+  exposure); quote_in_shown verdicts differ for a
+  pre-normalised quote on 3 of 20,000 pairs, all in
+  the lenient direction, and no caller pre-normalises.
+  The depth-1 forms are the reviewed spec (P-03a's
+  one-pass symmetry; P-03b's "one wrapping quote
+  pair"). A fixed-point normaliser is a spec change
+  for Aether's layer, recorded here with counts
+  rather than landed unilaterally. Full record:
+  sweep-4 section, angle 1(b).

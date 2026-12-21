@@ -79,6 +79,15 @@ P-15):
   into filing_problems — the P-09 crash, surviving in the
   third consumer.
 
+Sweep-4 amendment (21 Dec 2026, Andy's order; buffer P-21):
+- P-21 — the CLI's file-level reads were still unguarded
+  after P-15: a missing file (FileNotFoundError), invalid
+  JSON, an empty file or a BOM (JSONDecodeError), and a
+  valid-JSON non-list (the assert) all ended the run in a
+  traceback. main() now reports each such file as an ERROR
+  on stderr, counts it, continues with the remaining files,
+  and exits 1. The per-filing verdicts are unchanged.
+
 Usage: python3 check_evidence.py <raw.txt> [raw2.txt ...]
 """
 import json
@@ -127,10 +136,26 @@ def main():
     if not files:
         print("usage: check_evidence.py <raw.txt> [...]", file=sys.stderr)
         return 2
-    total = bad = 0
+    total = bad = bad_files = 0
     for p in files:
-        data = json.loads(Path(p).read_text())
-        assert isinstance(data, list), p
+        try:
+            data = json.loads(Path(p).read_text())
+            assert isinstance(data, list), p
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError,
+                AssertionError) as e:
+            # P-21 (hole sweep 4, 21 Dec 2026): a file that is
+            # missing, unreadable, invalid JSON (including a
+            # BOM or an empty file), or valid JSON that is not
+            # a filings list previously killed the CLI with a
+            # traceback — the P-15 crash species at file level.
+            # A checker reports; it does not die. The file is
+            # an error, the run continues with the next file,
+            # and the exit status is non-zero.
+            bad_files += 1
+            print(f"{Path(p).name}: ERROR — not a readable "
+                  f"filings list ({type(e).__name__}: {e})",
+                  file=sys.stderr)
+            continue
         for f in data:
             total += 1
             problems = filing_problems(f)
@@ -141,7 +166,10 @@ def main():
                 print(f"{Path(p).name}: UNANCHORED "
                       f"{defect!r} — {', '.join(problems)}")
     print(f"checked {total} filings: {total - bad} anchored, {bad} unanchored")
-    return 1 if bad else 0
+    if bad_files:
+        print(f"{bad_files} file(s) unreadable or not filings lists",
+              file=sys.stderr)
+    return 1 if (bad or bad_files) else 0
 
 
 if __name__ == "__main__":

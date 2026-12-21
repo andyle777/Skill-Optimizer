@@ -295,6 +295,15 @@ def _collapse(s):
 
 
 def _deprefix(text):
+    if text is None:
+        # P-22 (hole sweep 4, 21 Dec 2026): tolerate None the
+        # way _collapse does ("s or ''"), so quote_in_shown(q,
+        # None) returns False instead of raising AttributeError
+        # on None.splitlines(). No in-repo caller passes None
+        # (evaluate_filing and board_score both guard), so no
+        # verdict changes; the public function's input domain
+        # stops raising.
+        return ""
     out = []
     for line in text.splitlines():
         if line.startswith(("+", "-")) and not line.startswith(("+++", "---")):
@@ -549,7 +558,30 @@ def quote_in_shown(quote, material):
                 if _collapse(_strip_md(l))]
     # The raw quote first (every pre-P-03 anchor path unchanged),
     # then the P-03-normalised form. The change is additive.
-    for q in (str(quote), _normalise_quote(quote)):
+    # P-18 (hole sweep 4, 21 Dec 2026): a third candidate — the
+    # quote deprefixed but NOT unescaped. _normalise_quote
+    # unescapes literal \n sequences BEFORE deprefixing, so for
+    # a quote that carries BOTH a literal \n and diff-prefixed
+    # lines, the unescape re-splits the text and the deprefixed
+    # form can never meet the material: the material is
+    # deprefixed but never unescaped (P-03b repairs the quote
+    # only), and the raw quote keeps its prefixes while the
+    # material loses its own. Such a quote failed to anchor
+    # against material containing it BYTE-FOR-BYTE verbatim
+    # (seeded fuzz, invariant "verbatim containment": 7 of
+    # 14,163 planted cases on seed 20261221, 3 more on a second
+    # seed — every one this family; smallest repro: quote
+    # '-(->\\n42' against itself). The deprefix-only candidate
+    # is P-03a's symmetry repair without P-03b's rendering
+    # repairs — the same transformation the material receives,
+    # applied to the quote — so text absent from the material
+    # stays absent. It is tried last and skipped when it
+    # duplicates an earlier candidate.
+    candidates = [str(quote), _normalise_quote(quote)]
+    dep_only = _deprefix(str(quote))
+    if dep_only not in candidates:
+        candidates.append(dep_only)
+    for q in candidates:
         if _quote_matches(q, dep, dep_md, lines, md_lines):
             return True
     return False
@@ -690,7 +722,18 @@ def score_run(run_dir, legacy=False):
         degenerate_n = 0
         malformed_n = 0
         for axis in ("standards", "spec"):
-            status, found = v3.load_findings(raw_dir, task, axis)
+            try:
+                status, found = v3.load_findings(raw_dir, task, axis)
+            except (OSError, UnicodeDecodeError):
+                # P-20 (hole sweep 4, 21 Dec 2026): v3's loader
+                # (imported unchanged) reads the raw file
+                # unguarded — a raw path that is a directory or
+                # holds invalid UTF-8 raised out of it and
+                # killed the whole score run. On this side of
+                # the import the axis is "parse_failed", the
+                # rig's existing bucket for a raw that cannot
+                # be read as filings. v3 itself is not edited.
+                status, found = "parse_failed", []
             if status == "ok":
                 # P-09 completed (round-4 ruling 3, 21 Dec 2026):
                 # a raw list holding malformed (non-dict) items
@@ -879,10 +922,23 @@ def score_board_run(run_dir, legacy=False):
         excluded = unanchored_n = thin_n = degenerate_n = 0
         status = "ok"
         data = []
-        if not raw_path.exists():
+        if not raw_path.is_file():
+            # P-20 (hole sweep 4, 21 Dec 2026): is_file, not
+            # exists — a raw path that is a directory or a FIFO
+            # exists() but read_text() then raised
+            # IsADirectoryError (or blocked forever on the
+            # FIFO), killing the whole run. Not a regular file
+            # is "not_run", the missing-file outcome. The read
+            # decodes with errors="replace": one invalid-UTF-8
+            # raw previously raised UnicodeDecodeError out of
+            # the run; replacement characters fail the affected
+            # filings' checks, the fail-safe direction. The
+            # twin guard is in cert-board/board_score.py, and
+            # the rig path is guarded at its load_findings call
+            # in score_run.
             status = "not_run"
         else:
-            raw = raw_path.read_text()
+            raw = raw_path.read_text(encoding="utf-8", errors="replace")
             if raw.startswith("CALL FAILED"):
                 status = "not_scored"
             else:

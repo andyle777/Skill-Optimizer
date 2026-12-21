@@ -93,10 +93,19 @@ def score_run(run_dir, legacy=False):
         thin_n, degenerate_n = 0, 0
         malformed_n = 0
         status = "ok"
-        if not raw_path.exists():
+        if not raw_path.is_file():
+            # P-20 (hole sweep 4, 21 Dec 2026): is_file, not
+            # exists — a raw path that is a directory or a FIFO
+            # exists() but read_text() then raised
+            # IsADirectoryError (or blocked forever), killing
+            # the whole board run; and an invalid-UTF-8 raw
+            # raised UnicodeDecodeError the same way. Not a
+            # regular file is "not_run"; the read decodes with
+            # errors="replace" so damaged spans fail their
+            # filings' checks instead of voiding the run.
             status = "not_run"
         else:
-            raw = raw_path.read_text()
+            raw = raw_path.read_text(encoding="utf-8", errors="replace")
             if raw.startswith("CALL FAILED"):
                 # Ruling 3 (round 4, 21 Dec 2026): a failed call
                 # yields nothing scoreable — "not_scored", no
