@@ -217,6 +217,39 @@ P-10 / P-11 / P-12):
   rule that held only because another rule held, the P-04 /
   P-08 seam shape).
 
+Final pass (21 Dec 2026, Andy's order; LOCAL ONLY — push held
+for Andy's word; full record in UPGRADE-REPORT-2026-12-21.md,
+final-pass section):
+- The degenerate floor adopts Aether's round-5 ruling: >= 1
+  alphanumeric in the projection (degenerate iff the
+  projection is empty). This supersedes the round-4
+  projection->=2 reading on the single-character shapes (her
+  round-4 probe list required padded/bare one-letter quotes
+  degenerate; her round-5 statement names >= 1 as her ruling
+  — the tension is recorded in is_degenerate_quote, not
+  smoothed over). Thin re-bases to projection >= 1. Zero
+  recorded filings carry a projection of exactly 1, so no
+  recorded figure moves.
+- P-13 (in shown_material.py): an empty or whitespace-only
+  prompts file no longer wins the resolver and turns every
+  filing for the task phantom; empty candidates are skipped,
+  and material is locatable only if some candidate has
+  content.
+- P-14 (in check_evidence.py): the evidence placeholder test
+  no longer presence-fails genuine code tokens — "none",
+  "null" and "todo" are verbatim code (Python None, JSON
+  null, TODO markers) and the phantom check arbitrates them;
+  a non-string evidence value is not a verbatim quote.
+- P-15 (in check_evidence.py): filing_problems survives a
+  non-dict filing (the standalone checker's P-09 crash).
+- P-16: run-dir layout detection — an axis-suffixed raw stem
+  decides for the rig layout (see _board_layout); one stray
+  file can no longer reroute a rig run through the board
+  contract.
+- P-17: the rig path's rate denominators count malformed
+  items as received, as both board paths already did (see
+  score_run).
+
 Regression gate (rescore-v4/gate-results.json): legacy sets and the
 30 probe repeats re-score identical to v3; round 4's rep dirs score
 in gate mode identical to their recorded v3 figures (38/38 filings
@@ -403,7 +436,32 @@ def is_degenerate_quote(quote):
     # fewer than 2 alphanumeric characters in total. The
     # divergence from the literal wording is named here and in
     # the round-4 report section for Aether's next round.
-    return _alnum_count(_stripped_quote(quote)) < 2
+    #
+    # FINAL PASS — round-5 supersession (21 Dec 2026, Andy's
+    # order; Aether's round-5 review of the pushed round-4
+    # build): her round-5 statement names the remaining
+    # divergence herself — "their build implements alnum total
+    # >= 2; my ruling said >= 1" — and the >= 1 ruling governs:
+    # degenerate iff the alphanumeric projection is EMPTY (zero
+    # alphanumeric characters after stripping). A single-
+    # character quote ("x", "(x)", a padded or escape-dressed
+    # "a") is therefore evidence-shaped: it anchors when present
+    # in the material and lands thin-flagged (see
+    # is_thin_quote). This DELIBERATELY supersedes two shapes
+    # in her round-4 probe list — "padded one letter and bare
+    # one letter degenerate" — and sits against her round-4
+    # warning that a padded single character must not buy
+    # defect credit; the tension is recorded here, in the
+    # buffer and in the final-pass report section, flagged for
+    # Aether's correction if the round-5 statement was the
+    # loose one. Note for her audit: under >= 1 her
+    # exclusion_audit's positive control (a one-character
+    # symbol quote verbatim in the material) no longer fires
+    # as an exclusion — the filing anchors, thin-flagged,
+    # instead. Corpus cost measured at landing: zero recorded
+    # filings anywhere (board or rig) carry an alphanumeric
+    # projection of exactly 1, so no recorded figure moves.
+    return _alnum_count(_stripped_quote(quote)) == 0
 
 
 def is_thin_quote(quote):
@@ -415,13 +473,21 @@ def is_thin_quote(quote):
     # an exclusion: the filing is scored exactly as before, and
     # thin filings are reported as their own category, apart
     # from the exclusion counts, so a count keeps one meaning.
-    # Round-4 basis (ruling 1): "passes the floor" now means
+    # Round-4 basis (ruling 1): "passes the floor" meant
     # the round-4 degenerate floor — an alphanumeric projection
     # of length >= 2 (see is_degenerate_quote) — so thin and
     # degenerate stay mutually exclusive by construction: thin
     # iff projection >= 2 AND stripped length < 8.
+    # Final-pass basis (round-5 supersession, 21 Dec 2026):
+    # the floor is now projection >= 1 (degenerate iff the
+    # projection is empty), so thin re-bases to match: thin
+    # iff projection >= 1 AND stripped length < 8. Mutual
+    # exclusivity with degenerate holds by construction, and
+    # single-character quotes — the round-5 divergence shape —
+    # land here: anchored, scored, thin-flagged, never
+    # excluded.
     stripped = _stripped_quote(quote)
-    return _alnum_count(stripped) >= 2 and len(stripped) < 8
+    return _alnum_count(stripped) >= 1 and len(stripped) < 8
 
 
 def _lines_in_order(qlines, mat_lines):
@@ -549,13 +615,29 @@ def _score_task(task, findings):
 def _board_layout(run_dir):
     """P-11 (round-4 ruling 2b): the cert-board run-dir layout —
     raw/<task>.txt files whose stems carry no axis suffix —
-    as opposed to the rig layout's raw/<task>-<axis>.txt."""
+    as opposed to the rig layout's raw/<task>-<axis>.txt.
+
+    P-16 (final pass, 21 Dec 2026): the axis suffix is the rig
+    format's own marker — v3's writer always emits it — so an
+    axis-suffixed stem anywhere in raw/ decides for the rig,
+    however many other files sit beside it. The first form of
+    this test (board iff ANY stem lacks the suffix) let one
+    stray file (a notes.txt, an editor artefact) in a rig raw
+    dir silently reroute the whole run through the board
+    contract, scoring the board's task universe against a rig
+    dir. Named residual: a board dir whose EVERY task name
+    ended in -spec/-standards would still read as rig — the
+    two formats cannot be separated by stems alone at that
+    edge, and no recorded dir sits near either edge (every
+    recorded rig stem carries the suffix; no recorded board
+    stem does)."""
     raw = Path(run_dir) / "raw"
     if not raw.is_dir():
         return False
-    return any(not (p.stem.endswith("-standards")
-                    or p.stem.endswith("-spec"))
-               for p in raw.glob("*.txt"))
+    stems = [p.stem for p in raw.glob("*.txt")]
+    if any(stem.endswith(("-standards", "-spec")) for stem in stems):
+        return False
+    return bool(stems)
 
 
 def _board_tasks(run_dir):
@@ -627,6 +709,18 @@ def score_run(run_dir, legacy=False):
                 malformed_axis = len(found) - len(dicts)
                 if malformed_axis:
                     malformed_n += malformed_axis
+                    # P-17 (final pass, 21 Dec 2026): malformed
+                    # items count toward the denominators — the
+                    # rates below are over items RECEIVED, as in
+                    # both board paths (ruling 3's denominator
+                    # rule); before this, the rig path's received
+                    # counted dict filings only, so the same raw
+                    # reported different rate denominators
+                    # depending on the scorer's layout path. No
+                    # recorded rig raw contains a non-dict item,
+                    # so no recorded figure moves.
+                    received += malformed_axis
+                    total_filings += malformed_axis
                     found = dicts
                     status = "parse_partial" if dicts else "not_scored"
             statuses[axis] = status

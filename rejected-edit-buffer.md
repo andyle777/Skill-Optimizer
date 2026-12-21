@@ -826,3 +826,94 @@ first.
   Recorded-board comparison: no recorded filing's verdict
   changed. Full record: `UPGRADE-REPORT-2026-12-21.md`,
   round-4 section.
+- **Floor supersession — the ≥1 ruling (Aether's round-5
+  review; LANDED locally 21 Dec 2026 at Andy's order, final
+  pass; NOT pushed — push held for Andy's word)**
+  (`score_v4.py`, `is_degenerate_quote` /
+  `is_thin_quote`): the round-4 landing implemented the
+  degenerate floor as an alphanumeric projection of ≥ 2.
+  Aether installed that build as her 1.2.2 (clean replace at
+  `0dbfb8e6`), re-ran her own selftest (75/75) and the
+  bundled example (PASS, 1.000 — separate measurements, not
+  merged), added an exclusion audit (variant-a: 96 filings,
+  0 exclusions under the ≥2 floor; positive control fires),
+  and named the one remaining divergence: "their build
+  implements alnum total >= 2; my ruling said >= 1. The
+  residual is a single character symbol quote. Named, not
+  patched, because the ruling is mine and theirs is
+  shipped." Andy ordered it patched. The floor is now:
+  degenerate iff the projection is EMPTY; thin iff
+  projection ≥ 1 AND stripped length < 8. **Tension named
+  for her correction:** her round-4 probe list required
+  padded and bare one-letter quotes DEGENERATE, and her
+  round-4 text warned a padded single character must not
+  buy defect credit; the round-5 statement supersedes both
+  on this shape. Under ≥ 1 her exclusion audit's positive
+  control no longer fires as an exclusion — a one-character
+  quote verbatim in the material anchors, thin-flagged.
+  Corpus cost: zero recorded filings (board or rig) carry
+  a projection of exactly 1; the recorded-board comparison
+  moved zero fields. Full record:
+  `UPGRADE-REPORT-2026-12-21.md`, final-pass section.
+- **P-13 — contentless prompts files win the resolver
+  (LANDED locally 21 Dec 2026, final pass)**
+  (`shown_material.py`): the shared resolver returned the
+  first EXISTING candidate; an empty or whitespace-only
+  prompts file beat real material at a later candidate and
+  returned "" as the material, judging every filing for
+  the task phantom (gate-excluded) where a missing file
+  yields not_verifiable (anchored). Fix: candidates with
+  no content are skipped; all-contentless means not
+  locatable, the missing-file outcome. No recorded prompts
+  file is empty or whitespace-only; no recorded figure
+  moves. Full record: final-pass section.
+- **P-14 — evidence placeholder set collides with code
+  tokens (LANDED locally 21 Dec 2026, final pass)**
+  (`check_evidence.py`, `filing_problems`): whole-evidence
+  quotes of "None", "null" or "TODO" presence-failed as
+  "no verbatim evidence quote" even when verbatim in the
+  shown material — the placeholder test judging the
+  quote's words, the last presence arm doing so after
+  round 4 removed the length arm. Fix: the evidence test
+  uses EVIDENCE_PLACEHOLDERS (the full set minus those
+  three code tokens; the phantom check arbitrates them);
+  the line test keeps the full PLACEHOLDERS; a non-string
+  evidence value is not a verbatim quote (a JSON null
+  previously rode str() into the string "None" and
+  collided from the other side; numeric evidence passed
+  presence outright). No recorded filing carries
+  placeholder-shaped or non-string evidence. Full record:
+  final-pass section.
+- **P-15 — standalone checker kept the P-09 crash (LANDED
+  locally 21 Dec 2026, final pass)** (`check_evidence.py`):
+  the module's CLI iterated raw lists straight into
+  `filing_problems` and died with AttributeError on a
+  non-dict item — the crash ruling 3 removed from both
+  scorers, surviving in the third consumer. Fix:
+  `filing_problems` returns ["malformed filing (not an
+  object)"] for a non-dict, and the CLI labels it
+  `<malformed>` and counts it unanchored (exit 1, a report
+  instead of a traceback). Full record: final-pass section.
+- **P-16 — stray file reroutes a rig run (LANDED locally
+  21 Dec 2026, final pass)** (`score_v4.py`,
+  `_board_layout`): layout detection read "board iff ANY
+  raw stem lacks an axis suffix", so one stray file in a
+  rig raw dir silently routed the whole run through the
+  board contract. Fix: an axis-suffixed stem anywhere in
+  raw/ decides for the rig (v3's writer always emits it);
+  board layout requires raw files and no axis marker.
+  Named residual: a board dir whose every task name ended
+  in -spec/-standards would still read as rig — stems
+  alone cannot separate the formats at that edge, and no
+  recorded dir sits near either edge. Full record:
+  final-pass section.
+- **P-17 — rig-path denominators excluded malformed items
+  (LANDED locally 21 Dec 2026, final pass)**
+  (`score_v4.py`, `score_run`): both board paths count
+  malformed items as received (ruling 3's denominator
+  rule); the rig path dropped them before counting, so
+  the same raw reported different rate denominators by
+  layout path. Fix: the rig axis loop adds the malformed
+  count to `received` and `total_filings`. No recorded
+  rig raw contains a non-dict item; no recorded figure
+  moves. Full record: final-pass section.

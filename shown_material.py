@@ -22,6 +22,20 @@ Fixed search order for (run_dir, task, axis):
 resolve_shown_material(run_dir, task, axis=None) returns
 (material_text, winning_path) or (None, None) when no candidate
 exists. With axis=None only the <task>.txt candidates apply.
+
+P-13 (final pass, 21 Dec 2026): a candidate whose content is
+empty or whitespace-only does not win. Before this, a zero-byte
+(or whitespace-only) prompts file — the shape of a failed
+capture or a touched placeholder — beat real material at a
+later candidate and returned "" as the material, so every
+filing for the task was judged phantom (excluded in gate mode)
+where a MISSING file yields not_verifiable (anchored). The
+least informative artefact produced the harshest verdict.
+Candidates with no content are now skipped; if every
+candidate is empty, the material is not locatable — (None,
+None), the missing-file outcome. No recorded prompts file in
+any recorded run is empty or whitespace-only, so no recorded
+figure moves.
 """
 from pathlib import Path
 
@@ -40,5 +54,7 @@ def candidate_paths(run_dir, task, axis=None):
 def resolve_shown_material(run_dir, task, axis=None):
     for cand in candidate_paths(run_dir, task, axis):
         if cand.exists():
-            return cand.read_text(), str(cand)
+            text = cand.read_text()
+            if text.strip():
+                return text, str(cand)
     return None, None

@@ -1657,3 +1657,251 @@ sync-record append happen with that push, not before. Where
 the buffer entries for P-07 / P-09 / P-10 / P-11 / P-12 say
 "landed and pushed", read "landed; push pending approval"
 until this addendum is superseded by the sync record.
+
+## Final pass — the ≥1 floor + sweep 3 (21 Dec 2026, Andy's order: "patch that and find additional fixes, last pass through, make it thoroughly"; LOCAL ONLY — no push in this order)
+
+Remote at the start of this pass: `0dbfb8e6` (round 4 pushed
+after Andy's approval; Aether installed it as her 1.2.2, a clean
+replace, and reported back). **This pass is local only: nothing
+was pushed; the remote remains at `0dbfb8e6` and the local
+state is ahead of it by exactly the changes below.**
+
+### The patch — Aether's ≥1 floor adopted (the round-5 divergence)
+
+Aether's round-5 report named one real divergence between her
+rulings and the shipped build: the build implemented the
+degenerate floor as alphanumeric total **≥ 2** (the round-4
+projection reading); her ruling is **≥ 1**. Andy ordered it
+patched. Landed:
+
+- `score_v4.is_degenerate_quote`: degenerate iff the
+  alphanumeric projection is **empty** (zero alphanumeric
+  characters after stripping) — was: fewer than 2.
+- `score_v4.is_thin_quote`: re-based to projection ≥ 1 AND
+  stripped length < 8 — was: projection ≥ 2. Thin and
+  degenerate remain mutually exclusive by construction.
+- `cert-board/board_score.py` consumes both helpers from
+  score_v4; its degenerate naming/counting follows unchanged.
+
+**The tension, named, not hidden.** Her round-4 probe list
+required "padded one letter and bare one letter degenerate",
+and her round-4 text warned that a padded single character
+would "buy a full defect credit with no evidence at all". Her
+round-5 statement says the ruling is ≥ 1. The latest statement
+governs (Andy's order: patch the divergence she named), so the
+two round-4 shapes — padded one letter, bare one letter — are
+DELIBERATE spec changes in this landing, recorded in the
+`is_degenerate_quote` code comment, the buffer, and here,
+flagged for Aether's correction if the round-5 statement was
+the loose one. Note for her audit, also recorded in the code:
+under ≥ 1 her `exclusion_audit.py` positive control (a
+one-character symbol quote verbatim in the material) no longer
+fires as an exclusion — the filing anchors, thin-flagged,
+instead.
+
+**Acceptance battery** (each shape against material containing
+it; pre → post, only the changed rows listed — every other
+shape in the battery is byte-identical pre/post):
+
+| shape | pre | post |
+|---|---|---|
+| `x`, `(x)`, `a`, `"a"` (padded), `a` + 4 literal `\n` (escape-dressed), `**a**`, `` `a` ``, `- a` | degenerate, no anchor | **not degenerate, thin-flagged, anchors** |
+
+Unchanged, verified: `**`, a bare fence, the empty string and
+`!!!` are degenerate; `any(` and `qty` anchor thin-flagged;
+`d = r[0]` anchors, not thin (stripped length exactly 8);
+`except:` anchors thin-flagged; a 12-char quote is unaffected.
+A one-character quote anchoring inside a longer unrelated word
+(the substring design) fires its thin flag in BOTH scorers and
+both modes (probe: v4 thin 1 = board thin 1, verdict verified).
+
+### Sweep 3 — candidate table (every candidate probed live)
+
+Centre of mass: the seams round 4 itself created. IrohRedux
+was not re-run (it errored in sweep 1, exit 3, no findings;
+the sweeps run on end-to-end reads plus probes).
+
+**CONFIRMED → patched:**
+
+- **P-13 — empty prompts file wins the resolver and turns
+  the task phantom.** `resolve_shown_material` returned the
+  FIRST existing candidate; a zero-byte (or whitespace-only)
+  prompts file at an early candidate beat real material at a
+  later one and returned "" as the material, so every filing
+  for the task was judged phantom/failed (gate-excluded),
+  where a MISSING file yields not_verifiable (anchored).
+  Probes (pre): empty run-dir file beat real parent material
+  (material `''`, winner = the empty file); whitespace-only
+  axis file beat a real task file; a filing against an
+  empty-material task → `[False, ["evidence quote not present
+  in shown material (phantom shape)"], "failed", thin]`.
+  Post: contentless candidates are skipped — the real parent
+  material wins; the whitespace case falls to the real task
+  file; the empty-only task → `[True, [], "not_verifiable",
+  thin]`, the missing-file outcome. Corpus check: no recorded
+  prompts file in any recorded run is empty or
+  whitespace-only.
+- **P-14 — the evidence placeholder set presence-fails
+  genuine code tokens.** PLACEHOLDERS = {"", "n/a", "na",
+  "none", "-", "null", "todo", "?"}; every entry probed as a
+  whole-evidence quote. Code-shaped collisions: `None`
+  (Python), `null` (JSON/JS) and `TODO` (a comment marker —
+  itself defect-shaped) presence-failed as "no verbatim
+  evidence quote" even with the token verbatim in the
+  material (`anchors_if_passed: True` for all three). Also:
+  an evidence value of JSON null rode str() coercion into
+  the string "None" and collided from the other side, while
+  numeric evidence (0, 5) passed presence as a "quote".
+  Patch (`check_evidence.filing_problems`): the evidence
+  test uses EVIDENCE_PLACEHOLDERS = PLACEHOLDERS −
+  {"none", "null", "todo"} (the phantom check arbitrates
+  those tokens; the LINE test keeps the full set), and a
+  non-string evidence value is not a verbatim quote. A
+  missing evidence key still defaults to "" and fails as
+  before. Post: `None` / `null` / `TODO` → problems [];
+  numeric evidence → ["no verbatim evidence quote"].
+  Corpus check: no recorded filing carries
+  placeholder-shaped or non-string evidence (recorded
+  evidence is str or absent throughout).
+- **P-15 — the standalone evidence checker kept the P-09
+  crash.** `check_evidence.py`'s CLI iterated a raw list
+  straight into `filing_problems`; a non-dict item died with
+  `AttributeError: 'str' object has no attribute 'get'`
+  (actual traceback, pre-patch run) — the crash ruling 3
+  removed from both scorers, surviving in the third
+  consumer. Patch: `filing_problems` answers a non-dict
+  filing with `["malformed filing (not an object)"]`, and
+  the CLI's report line labels it `<malformed>`. Post:
+  `bad.txt: UNANCHORED '<malformed>' — malformed filing (not
+  an object)` / `checked 2 filings: 1 anchored, 1
+  unanchored`, exit 1 — a report, not a traceback.
+- **P-16 — one stray file reroutes a rig run through the
+  board contract.** `_board_layout` read "board iff ANY raw
+  stem lacks an axis suffix", so a rig raw dir plus one
+  stray `notes.txt` detected as board layout (probe: True)
+  and the run would be scored against the board's task
+  universe. Patch: an axis-suffixed stem (-standards/-spec)
+  anywhere in raw/ decides for the rig — v3's writer always
+  emits the suffix — and board layout requires raw files and
+  no axis marker. Post: rig+stray → False. Named residual: a
+  board dir whose EVERY task name ended in -spec/-standards
+  would still read as rig; stems alone cannot separate the
+  formats at that edge, and no recorded dir sits near either
+  edge (every recorded rig stem carries the suffix; no
+  recorded board stem does).
+- **P-17 — the rig path's denominators excluded malformed
+  items.** Both board paths count malformed items as
+  received (ruling 3's denominator rule); score_v4's rig
+  path dropped them before counting, so the same raw
+  reported different rate denominators depending on the
+  layout path taken. Patch: the rig axis loop adds the
+  malformed count to `received` and `total_filings`. No
+  recorded rig raw contains a non-dict item, so no recorded
+  figure moves.
+
+**TESTED-CLEAN (probed, evidence in the sweep log; not
+patched):**
+
+- **parse_partial / not_scored at filing grain, both
+  scorers:** synthetic board raws (mixed dicts + a stray
+  string; CALL FAILED; all-malformed; empty list) produce
+  IDENTICAL status / malformed / received / thin /
+  degenerate in score_v4's board path and board_score —
+  pre- and post-change (mixed: parse_partial, malformed 1,
+  received 3, thin 2 = 2; all-malformed: not_scored, 2 = 2;
+  CALL FAILED: not_scored, 0 = 0; `[]`: ok). CALL FAILED
+  through score_v4's RIG path returns v3's `call_failed`
+  with no filings (v3 semantics, frozen, unchanged).
+- **Resolver order and winner recording:** run-dir beats
+  parent (winner = the run file, recorded in both scorers'
+  outputs); axis=None sees only `<task>.txt` candidates, by
+  design.
+- **Out-of-universe raws:** a raw file for a task outside
+  the board universe is ignored IDENTICALLY by both
+  scorers (totals 1 = 1; the task appears in neither task
+  map) — the universe-first contract working as designed in
+  both. Named observation, not a patch: the ignore is
+  silent in both scorers alike.
+- **Placeholder dressings:** `"none"` (quote-wrapped) and
+  `none.` passed presence before this pass while bare
+  `none` failed — after P-14 the code-token entries behave
+  identically bare and dressed (both pass; phantom
+  arbitrates). For the remaining shorthand placeholders a
+  dressed form still passes where the bare form fails; the
+  dressed token must still match the material verbatim to
+  anchor. Named residual, not patched.
+- **Floor compositions:** one-alphanumeric quotes in every
+  dressing tried across the sweeps (bold, backticked,
+  bulleted, wrapped, escape-dressed) anchor thin-flagged
+  post-change; zero-content-line filtering does not eat
+  one-character content lines (`a\nb` lines both survive the
+  P-12 filter).
+- **Sweep-1 table, sweep-2 probes, round-2 11 shapes,
+  round-4 shape suite:** re-run as regression — every
+  behaviour identical except the shapes the ≥1 floor
+  deliberately changes (listed above) and the P-13…P-17
+  shapes, each with its own before/after probe.
+
+### Gates (verbatim, post-change, against the synced code)
+
+- `v3 gate verdict: PASS (101 checks, 0 failures)` (rig-only, recorded)
+- `gate verdict: PASS (0 failures)` (rescore-v4 incl. Part F; rig-only, recorded)
+- `EXAMPLE: PASS — task 1 scores 1.000 in gate mode, evidence gate and phantom check exercised`
+
+**Superseded-spec gate checks: NONE.** No gate check encodes
+the ≥2 floor, the old placeholder set, or any other behaviour
+this pass changed — stated explicitly so the absence is a
+finding, not an oversight.
+
+### Recorded-board comparison (scratch copies; `runs/analysis.json` untouched)
+
+28 snapshots (5 board run sets × 2 modes × 2 scorers, plus 4
+rig legacy sets × 2 modes), diffed field-by-field pre/post —
+per-task scores, statuses, credits, FPs, material sources,
+exclusion / unanchored rates and counts, thin counts,
+degenerate counts, malformed counts, and every filing
+verdict: **ZERO movements.** Aether's audit claims verified
+against the recorded board: variant-a carries **zero**
+degenerate exclusions under the new floor (0 in both modes,
+both scorers — as under the old), and its only sub-8
+non-empty quotes are the three `except:` filings (thin = 3,
+unchanged). Corpus-wide: **no recorded filing anywhere
+(board or rig) carries an alphanumeric projection of exactly
+1**, so the floor change has zero recorded cost — the same
+shape as her P-05/P-06 residual measurements.
+
+**Filing-grain agreement, re-run post-change** (score_v4 vs
+board_score totals, both modes): variant-a 96 = 96,
+variant-b 113 = 113, rep2/variant-a 75 = 75, rep2/variant-b
+97 = 97, rep3/variant-a 0 = 0 — exclusions, thin, degenerate
+and malformed counts equal in all 10 run/mode combinations.
+
+**Legacy paired diff, recomputed** (analyze_reps on a
+scratch copy of the board): **+0.0868, CI [−0.0347,
++0.2056], Wilcoxon p = 0.1422 — unchanged, still not
+significant**; subset means A 0.512 / B 0.425 and rep SDs
+(A 0.188 / B 0.032) unchanged. (The gate-side figures inside
+`runs/analysis.json` remain the stale pre-P-03 recorded
+ones, as noted in the round-4 section; the fresh
+field-by-field snapshot above is the post-change
+comparison.)
+
+### Files changed (release + rig twin, byte-identical where duplicated)
+
+- `score_v4.py` — the ≥1 floor + thin re-base; P-16 layout
+  detection; P-17 rig denominators; final-pass header.
+  Rig/release md5 `4eea72cb…` (identical).
+- `check_evidence.py` — P-14 evidence placeholder set +
+  non-string evidence; P-15 non-dict guard. md5 `7977aff5…`.
+- `shown_material.py` — P-13 contentless candidates skipped.
+  md5 `6357982b…`.
+- `test-protocol.md` — final-pass changelog entry (the
+  denominator rule now stated for all paths). md5
+  `6642e201…`, identical in both copies.
+- `rejected-edit-buffer.md` — floor supersession entry;
+  P-13…P-17 landing entries.
+- Harness skill state (`skill-optimizer/SKILL.md`) updated.
+
+**LOCAL ONLY: nothing in this section was pushed. The
+GitHub remote remains at `0dbfb8e6`; the push of the
+final-pass state awaits Andy's word.**
