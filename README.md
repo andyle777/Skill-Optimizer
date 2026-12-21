@@ -222,6 +222,122 @@ passes per round, per-task scores identical between the rounds.
   bundled baseline by path, so the example's result depends only
   on files in this repo.
 
+## Credits — research basis
+
+The design and its tests draw on published work. Each paper
+below is listed with the part it played; the full sweep, with
+the reasoning per paper, is in
+`research-sweep-2026-12-21.md`.
+
+**Founding inspiration**
+
+- **EfficientSkill: Learning Skills for Token-Efficient
+  Multi-Turn Agents**
+  ([arXiv:2611.19823](https://arxiv.org/abs/2611.19823)) —
+  two-phase order (accuracy anchor first, guarded pruning
+  second); output-token and turn accounting.
+
+**Skill evolution design**
+
+- **SkillOpt**
+  ([arXiv:2605.23904](https://arxiv.org/abs/2605.23904)) —
+  bounded edit budget; rejected-edit buffer.
+- **EvoSkill**
+  ([arXiv:2603.02766](https://arxiv.org/abs/2603.02766)) —
+  folder-level evolution; Pareto program selection.
+- **EvoSkill v2**
+  ([arXiv:2610.25931](https://arxiv.org/abs/2610.25931)) — the
+  no-selection warning: selection on a small noisy board is
+  itself an overfitting source.
+- **CoEvoSkills**
+  ([arXiv:2604.01687](https://arxiv.org/abs/2604.01687)) —
+  information-isolated, escalating surrogate verifier.
+- **Trace2Skill**
+  ([arXiv:2603.25158](https://arxiv.org/abs/2603.25158)) —
+  parallel consolidation over sequential editing.
+- **GEPA**
+  ([arXiv:2507.19457](https://arxiv.org/abs/2507.19457)) (ICLR
+  2026 Oral) — per-instance Pareto retention during search.
+
+**Compression**
+
+- **LLMLingua-2**
+  ([arXiv:2403.12968](https://arxiv.org/abs/2403.12968)) —
+  the compression baseline to beat.
+- **SAMMO**
+  ([arXiv:2404.02319](https://arxiv.org/abs/2404.02319)) —
+  symbolic-graph representation; break-even accounting.
+- **SCULPT**
+  ([arXiv:2410.20788](https://arxiv.org/abs/2410.20788)) —
+  tree-structured, node-local edits.
+- **SkillReducer**
+  ([arXiv:2603.29919](https://arxiv.org/abs/2603.29919)) —
+  routing-description compression split from body
+  restructuring.
+- **FrugalPrompt**
+  ([arXiv:2510.16439](https://arxiv.org/abs/2510.16439)) —
+  adopted as a failure boundary: token-level compression
+  collapses on reasoning/procedure content.
+- **Reason Wide, Not Deep**
+  ([arXiv:2608.07885](https://arxiv.org/abs/2608.07885)) —
+  distillation cost and per-episode saving as separate
+  ledgers.
+
+**Evidence and judging**
+
+- **ALCE**
+  ([arXiv:2305.14627](https://arxiv.org/abs/2305.14627)) —
+  citation precision/recall as separate, entailment-checked
+  metrics.
+- **CiteCheck**
+  ([arXiv:2605.27700](https://arxiv.org/abs/2605.27700)) —
+  retrieve-then-verify; Exact / Minor / Major severity split.
+- **Justice or Prejudice? (CALM)**
+  ([arXiv:2410.02736](https://arxiv.org/abs/2410.02736)) —
+  12-bias checklist for judges.
+- **JudgeBench**
+  ([arXiv:2410.12784](https://arxiv.org/abs/2410.12784)) —
+  judge calibration on correctness pairs.
+- **Style Outweighs Substance**
+  ([arXiv:2409.15268](https://arxiv.org/abs/2409.15268)) —
+  defect-injection probes for judge calibration.
+
+**Board design and statistics**
+
+- **Adding Error Bars to Evals (Miller)**
+  ([arXiv:2411.00640](https://arxiv.org/abs/2411.00640)) —
+  clustered standard errors; paired differences; power
+  analysis.
+- **Measuring All the Noises of LLM Evals**
+  ([arXiv:2512.21326](https://arxiv.org/abs/2512.21326)) —
+  noise decomposition; repeats-per-item before board size.
+- **SkillsBench**
+  ([arXiv:2602.12670](https://arxiv.org/abs/2602.12670)) —
+  paired three-condition board template with deterministic
+  verifiers.
+
+**Net cost**
+
+- **Cost-of-Pass**
+  ([arXiv:2504.13359](https://arxiv.org/abs/2504.13359)) —
+  cost per attempt ÷ pass rate.
+- **CAPO**
+  ([arXiv:2504.16005](https://arxiv.org/abs/2504.16005)) —
+  racing in board evaluation; length-penalised objective.
+- **CRAFT**
+  ([arXiv:2606.04661](https://arxiv.org/abs/2606.04661)) —
+  anti-scalarisation: return a Pareto front.
+- **AI Agents That Matter**
+  ([arXiv:2407.01502](https://arxiv.org/abs/2407.01502)) —
+  fixed-vs-variable cost split; trivial-baseline controls.
+- **FrugalGPT**
+  ([arXiv:2305.05176](https://arxiv.org/abs/2305.05176)) —
+  budget-constrained total-cost framing.
+
+These papers informed the design and its tests; effect sizes
+quoted from them are author-reported unless replicated on the
+rig's own board.
+
 ## A note on the file names
 
 The documents in this repository are the lab record of the build,
