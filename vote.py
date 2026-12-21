@@ -37,6 +37,17 @@ KEPT — that is what the abstain list and Principle 4's evidence
 anchoring are for. The backtest in d01-implementation.md shows both
 halves of that sentence on real data.
 
+P-23 amendment (22 Dec 2026, Andy's order; scan rows 14/15):
+main()'s raw-file reads were the last unguarded intake in the
+bundle — a missing file, a directory named *.txt, a FIFO,
+invalid UTF-8, malformed JSON, or a valid-JSON non-list each
+ended the CLI in a traceback (or, on the FIFO, a hang). The
+loader now follows the P-21 shape (check_evidence.py): a
+non-regular file is refused before it is read, and every
+file-level failure is a clean ERROR line on stderr with exit
+1. Voting needs every rep, so a bad file aborts the run
+instead of being skipped. Valid inputs are untouched.
+
 Usage:
   python3 vote.py --task <task> --axis <standards|spec> <raw1> [raw2 ...]
                   [--out <path>]
@@ -220,8 +231,30 @@ def main():
     files = [a for a in args if a.endswith(".txt")]
     reps = []
     for p in files:
-        data = json.loads(Path(p).read_text())
-        assert isinstance(data, list), p
+        path = Path(p)
+        # P-23 (22 Dec 2026): the P-21 guard, vote.py edition.
+        # A non-regular file (missing, directory, FIFO) is
+        # refused BEFORE any read — read_text() on a FIFO
+        # blocks forever and on a directory raises. Every
+        # file-level failure after that (unreadable, invalid
+        # UTF-8, malformed JSON, valid JSON that is not a
+        # filings list, a list holding non-object items) is
+        # a clean ERROR on stderr and exit 1, never a
+        # traceback. Voting aggregates every rep, so a bad
+        # file aborts the run rather than being skipped.
+        if not path.is_file():
+            print(f"{path.name}: ERROR — not a readable filings "
+                  f"list (not a regular file: {p})", file=sys.stderr)
+            return 1
+        try:
+            data = json.loads(path.read_text())
+            assert isinstance(data, list), p
+            assert all(isinstance(f, dict) for f in data), p
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError,
+                AssertionError) as e:
+            print(f"{path.name}: ERROR — not a readable filings "
+                  f"list ({type(e).__name__}: {e})", file=sys.stderr)
+            return 1
         reps.append(data)
     per_rep = [score_axis(fs, task, axis) for fs in reps]
     kept, abstain = aggregate(reps, task, axis)

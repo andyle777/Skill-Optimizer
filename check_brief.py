@@ -30,6 +30,20 @@ covered the briefs before the first failure).
 Comparison is whitespace/case/markdown-emphasis normalised; the briefs in
 this rig paste the baseline verbatim, so anything short of a full match
 is a real defect in the brief, not a formatting artefact.
+
+P-23 amendment (22 Dec 2026, Andy's order; scan rows 14/15):
+the brief and baseline reads were unguarded — a missing or
+directory brief ended the CLI in a FileNotFoundError /
+IsADirectoryError traceback, and a FIFO brief hung it. A
+brief that is not a regular file is now refused before any
+read, and every file-level failure (unreadable, invalid
+UTF-8, a baseline that fails mid-read) is reported as an
+ERROR for that brief, in the P-21 shape: the brief counts as
+failed, the remaining briefs still get their verdicts, and
+the exit status is 1. The baseline gate in main() now asks
+is_file() instead of exists(), so a directory/FIFO baseline
+takes the existing exit-2 error instead of crashing or
+hanging the run. Valid briefs are checked exactly as before.
 """
 import hashlib
 import os
@@ -89,8 +103,26 @@ def baseline_entries(baseline=None):
 
 def check(brief_path, baseline=None):
     path = Path(baseline) if baseline else BASELINE
-    brief = normalise(Path(brief_path).read_text())
-    entries = baseline_entries(path)
+    # P-23 (22 Dec 2026): a brief that is not a regular file
+    # (missing, directory, FIFO) is refused BEFORE any read —
+    # read_text() blocks forever on a FIFO and raises on a
+    # directory. The refusal is an ERROR line and a failed
+    # verdict for this brief only; main() still evaluates the
+    # rest of the batch. A read that fails anyway (unreadable,
+    # invalid UTF-8, the baseline failing mid-read) takes the
+    # same path instead of a traceback.
+    brief_file = Path(brief_path)
+    if not brief_file.is_file():
+        print(f"{brief_path}: ERROR — not a regular file, "
+              f"nothing was checked for this brief", file=sys.stderr)
+        return False
+    try:
+        brief = normalise(brief_file.read_text())
+        entries = baseline_entries(path)
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"{brief_path}: ERROR — unreadable "
+              f"({type(e).__name__}: {e})", file=sys.stderr)
+        return False
     missing = []
     for name, text in entries:
         if text not in brief:
@@ -133,7 +165,11 @@ def main():
               "<brief-file> [...]", file=sys.stderr)
         return 2
     baseline = resolve_baseline(override)
-    if not baseline.exists():
+    if not baseline.is_file():
+        # P-23 (22 Dec 2026): is_file(), not exists() — a
+        # baseline path that is a directory or a FIFO exists()
+        # but read_text() then raised (or hung). Same error
+        # message and exit 2 as the missing-file case.
         print(f"ERROR: baseline not found: {baseline} — an explicit "
               "--baseline / CHECK_BRIEF_BASELINE must name a real "
               "file; nothing was checked.", file=sys.stderr)

@@ -986,6 +986,34 @@ first.
   sites guard), so no verdict changes; the public
   function's input domain stops raising. Full
   record: sweep-4 section.
+- **P-23 — auxiliary loaders' file intake still
+  unguarded (LANDED locally 22 Dec 2026, security-scan
+  follow-up)** (`vote.py`, `score_v3.py` load_findings,
+  `check_brief.py`): the 21 Dec security scan (rows
+  14/15) found the P-19/P-20/P-21 species surviving in
+  the three loaders the hole sweeps had not covered —
+  unguarded read_text()/json.loads in vote.py's main,
+  v3's load_findings (P-20 wrapped its calls from
+  score_v4 instead of editing v3), and check_brief's
+  brief/baseline reads. Missing, directory, FIFO,
+  invalid-UTF-8 and malformed inputs tracebacked (or,
+  on a FIFO, hung). Fix, in each file's own
+  conventions: vote.py refuses a non-regular file
+  before reading and reports every file-level failure
+  as a clean ERROR on stderr, exit 1 (a bad rep aborts
+  the vote — every rep is needed); load_findings now
+  produces exactly the outcomes the score_v4 wrap
+  already imposed (missing → "not_run"; existing
+  non-regular or unreadable/invalid-UTF-8 →
+  "parse_failed", refused before any read); check_brief
+  refuses a non-regular brief per brief (ERROR, that
+  brief fails, the batch continues) and its baseline
+  gate asks is_file() (existing exit-2 error). No
+  valid-input behaviour changes; v3 gate 101/101 and
+  the rescore-v4 gate (parts A–F) both PASS after the
+  change. Full record:
+  ~/workspace/security/skill-optimizer-patch-rows14-15-2026-12-22.md.
+  LOCAL ONLY — not pushed; push awaits Andy's tap.
 - **Design note (hole sweep 4, NOT a patch) —
   normalisation is depth-1 and not idempotent.**
   Seeded fuzz: _stripped_quote changes under a second

@@ -34,6 +34,21 @@ freeze's justification stands: every recorded run scored >0 tasks,
 so no recorded figure can move (re-verified in full by
 rescore-v3/run_gate.py after the change).
 
+P-23 amendment (22 Dec 2026, Andy's order; scan rows 14/15):
+load_findings() was the one loader the P-20 sweep left
+unguarded — P-20 wrapped its CALLS from score_v4 instead of
+editing v3, so v3's own CLI still raised IsADirectoryError on
+a directory raw and blocked forever on a FIFO raw. The loader
+now carries the P-20 guard itself, producing exactly the
+outcomes the score_v4 wrap already imposed: missing is
+"not_run" (unchanged), an existing non-regular raw
+(directory, FIFO — refused before any read, so no hang) is
+"parse_failed", and a read failing with OSError or invalid
+UTF-8 is "parse_failed". Statuses for every readable or
+missing raw are exactly as before, so no recorded figure
+can move (re-verified by rescore-v3/run_gate.py after the
+change).
+
 Changes in v2 (from v1):
 - Widened matchers: broader keyword/synonym sets per defect identity, and
   text normalisation ("iroh runtime errors" -> "irohruntimeerror") so a
@@ -136,9 +151,25 @@ ALL_TASKS = sorted({d.name for d in (ROOT / "tasks").glob("task-*")})
 def load_findings(raw_dir, task, axis):
     """Returns (status, findings). status: ok | call_failed | not_run."""
     path = raw_dir / f"{task}-{axis}.txt"
+    # P-23 (22 Dec 2026): the P-20 guard, now inside the loader
+    # itself. P-20 wrapped this loader's calls from score_v4 —
+    # (OSError, UnicodeDecodeError) → "parse_failed" — and left
+    # v3 unedited, so v3's own CLI still raised on a directory
+    # raw and hung on a FIFO raw. The loader now produces
+    # exactly the wrapped outcomes itself: a missing raw is
+    # "not_run" (unchanged); a raw that exists but is not a
+    # regular file (directory, FIFO) is "parse_failed" and is
+    # refused BEFORE any read, so the FIFO cannot block; a
+    # read that fails anyway (OSError, invalid UTF-8) is
+    # "parse_failed", the existing unreadable-raw bucket.
     if not path.exists():
         return "not_run", []
-    raw = path.read_text()
+    if not path.is_file():
+        return "parse_failed", []
+    try:
+        raw = path.read_text()
+    except (OSError, UnicodeDecodeError):
+        return "parse_failed", []
     if raw.startswith("CALL FAILED"):
         return "call_failed", []
     try:
