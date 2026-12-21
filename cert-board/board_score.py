@@ -77,6 +77,11 @@ def score_run(run_dir, legacy=False):
                     total_filings += 1
                     problems = filing_problems(f)
                     pstate = "not_attempted"
+                    if not problems and score_v4._degenerate(
+                            str(f.get("evidence", ""))):
+                        # P-04 (21 Dec 2026): name the reason here
+                        # too, not just in score_v4.evaluate_filing.
+                        problems = ["degenerate evidence"]
                     if not problems and material is not None:
                         if score_v4.quote_in_shown(str(f.get("evidence", "")), material):
                             pstate = "verified"

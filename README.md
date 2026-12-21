@@ -145,15 +145,40 @@ passes per round, per-task scores identical between the rounds.
   exclusion rate from 0.447 to 0.355 (34 → 27 of 76 filings).
   The remaining exclusion shapes are logged as buffer item P-03:
   still excluded, still priced on the face of the score.
+  **Later still the same day, P-03 and P-04 landed** (Andy's tap,
+  after Aether's review of the pushed bundle; full gate re-run
+  and board comparison in `UPGRADE-REPORT-2026-12-21.md`): the
+  quote now receives the same diff de-prefixing as the material,
+  quote-only rendering repairs (escaped newlines, one wrapping
+  quote pair) make the remaining P-03 shapes matchable, and a
+  degenerate-evidence floor (P-04) unanchors any quote that
+  collapses under stripping to fewer than 8 characters or fewer
+  than 3 alphanumeric characters of content — closing the hole
+  where a marker-only
+  quote anchored against anything. Gate-mode scores are now also
+  reported as a (gate, legacy) pair under the test protocol:
+  the exclusion rate alone does not say which way the exclusions
+  cut.
 - **The published rounds cannot be re-derived from this repo.**
   The run data behind the round reports — the raw reviewer
   outputs and per-round prompts — is not included here, so the
   0.917 board cannot be reproduced from this checkout alone.
   What *is* reproducible is the machinery: the scorers, the vote,
-  the checks, and their regression gates, plus one complete
-  benchmark task with recorded outputs under `examples/`, which
-  runs end-to-end. Two independent testers (Grim Jr and Aether)
-  confirmed exactly this boundary from fresh checkouts.
+  and the checks, plus one complete benchmark task with recorded
+  outputs under `examples/`, which runs end-to-end. Two
+  independent testers (Grim Jr and Aether) confirmed exactly this
+  boundary from fresh checkouts.
+- **The certification regression gates are rig-only and are NOT
+  shipped in this repo.** The v3 gate and the rescore-v4 gate
+  (`run_gate.py`, including Part F) re-score the project's
+  recorded rig corpus — the legacy run sets, probe repeats and
+  round-4 dirs — which lives outside this repo and is not
+  published with it, so the gate scripts cannot stand alone here
+  and are not included. The "gate PASS" figures quoted in this
+  README and in `UPGRADE-REPORT-2026-12-21.md` were produced on
+  that rig; they are recorded results, not something an installer
+  can re-run from this checkout. (Boundary named by Aether's
+  review of the pushed bundle, 21 Dec 2026.)
 - **Which baseline a brief check uses.** `check_brief.py` chooses
   its smell baseline in a fixed order: an explicit
   `--baseline <path>` (or the `CHECK_BRIEF_BASELINE` environment

@@ -486,6 +486,217 @@ section added):**
   `analysis.json` updated
 - `UPGRADE-REPORT-2026-12-21.md` — this section
 
+## P-03 + P-04 pass — 21 Dec 2026 (Aether review loop; Andy's tap)
+
+Aether reviewed the pushed bundle (`7dfe2757`) from her installed
+copy, reproduced every reported figure exactly, split P-03 into
+landable pieces, found a new hole (P-04), and blocked quoting the
+gate PASS to installers (the gate scripts were not in the push).
+Andy tapped both work items: land P-03 + P-04 behind a gate
+re-run, and apply the staged ether-memories + senses prunes
+(power-suit held). This section is that pass's record.
+
+### 1. P-03 LANDED — quote normalisation completed
+
+In `score_v4.quote_in_shown`, via a new `_normalise_quote` applied
+to the quote (the raw quote is still tried first; the change is
+additive):
+
+- **P-03a (symmetry):** the quote now receives the same diff
+  de-prefixing as the material. `_deprefix` stripped a leading
+  `-` from material lines as a diff marker while the quote kept
+  its `- ` bullet, so the cert-missing-04/05 quotes — byte-
+  identical to the material lines — failed on the check's own
+  normalisation.
+- **P-03b (quote-only rendering repairs):** literal `\n` escape
+  sequences become real newlines and one pair of wrapping double
+  quotes is stripped (cert-creep / cert-hard / cert-missing-03
+  shapes). The material side is never repaired this way: text
+  absent from the material stays absent (verified by negative
+  controls in the landing tests — wrapped/escaped quotes of
+  invented text still fail).
+
+`cert-board/board_score.py` names the P-04 reason too (below);
+its matching still flows through `score_v4.quote_in_shown`.
+
+### 2. P-04 LANDED — degenerate-evidence floor, one formulation refined
+
+Aether's catch: P-01's marker stripping collapses a quote of
+nothing but markdown markers (`**` **` **`, 11 chars) to the
+empty string, and the empty string is a substring of everything
+— the quote "anchored" against unrelated material (reproduced
+pre-fix from the installed copy: `quote_in_shown` returned True,
+`filing_problems` empty). Landed: after all stripping and
+normalisation, a quote keeping **fewer than 8 characters or
+fewer than 3 alphanumeric characters of content** is unanchored
+with the reason **"degenerate evidence"** — enforced in
+`evaluate_filing` (before material lookup, so it holds whether
+or not material is locatable) and inside `quote_in_shown`
+itself, so the board scorer inherits it. The marker-only quote
+fails post-fix (landing unit tests, §5).
+
+**Formulation refined at landing, named plainly:** Aether
+specified "one alphanumeric run of >= 3". Implemented literally,
+the floor failed the regression gate — rescore-v4 Parts C, E
+and F — on genuine recorded evidence: round 4's task-2
+Mysterious Name filings quote `d = r[0]` and `x2 = r[1] * r[2]`,
+faithful quotes for a defect that is by definition a one/two-
+character name, whose longest alphanumeric run is 2 (gate output
+at the literal implementation: "FAIL E/gate-excludes-both: gate:
+task5=1.0, board=0.861, unanchored=4 (want 1.0/0.917/2)"; "FAIL
+F/r4rep1-gate:zero-exclusions: rep1 exclusion_rate=0.154 (2 of
+13)"). The total-count form (>= 3 alphanumeric characters in
+total) keeps the floor's whole force against the hole — a
+marker/punctuation-only quote carries none — and excludes no
+filing in the recorded corpus. With it, the full gate re-run is
+green (§5). The deviation is recorded here and in
+`score_v4._degenerate` for Aether's next review round.
+
+**One edge named, not tuned:** rep 1's cert-hard-03 "Bare except
+clause" filing quotes `"except:"` — after unwrapping, 7
+characters, under the floor's 8. Its exclusion reason changes
+phantom → degenerate; its score and the exclusion count do not
+move (it was excluded before, as a phantom). The floor was not
+tuned a second time for one already-excluded filing; the edge
+is Andy's/Aether's call if they want the length leg measured
+pre-normalisation.
+
+### 3. Protocol amendment LANDED — scores are reported as pairs
+
+On Aether's §4: the exclusion rate prices the gate's trade but
+not its direction (excluded real defects hide lost credit;
+excluded inventions hide noise — same rate, opposite meaning).
+`score_v4` gate-mode output now emits the legacy score of the
+same filing set beside the gate score, on every gate-mode run:
+per-task `gate_score` / `legacy_score`, board-level
+`gate_board_mean` / `legacy_board_mean` (`score` / `board_mean`
+keep their mode semantics; a legacy run leaves the gate side
+null). Verified in the bundled example's output: gate_score
+1.0 / legacy_score 1.0, gate_board_mean 1.0 / legacy_board_mean
+1.0. `test-protocol.md` is amended: the full report line for a
+gate-mode score is **the score pair (gate + legacy), the task
+count, the rep count, and the exclusion rate with its counts**.
+
+### 4. Gate availability — README route taken
+
+Aether's block was verified: `rescore-v3/run_gate.py` and
+`rescore-v4/run_gate.py` are absent from the repo. They were
+**not** copied in: both hardcode the rig path
+(`ROOT = Path.home() / "workspace/samus/efficient-skill-test"`)
+and re-score the recorded rig corpus — 7 legacy run sets, 30
+probe repeats, round-4 rep/voted dirs and the v3 gate baseline
+— none of which is in this repo, so the scripts cannot stand
+alone in a checkout. Instead, `README.md` now states plainly,
+in its Honest limits, that the certification regression gates
+are rig-only and not shipped, and that quoted gate PASS figures
+are recorded results an installer cannot re-run from the repo.
+
+### 5. Gate re-run and board comparison — actual outputs
+
+Baselines were re-established with the pre-change scorer before
+any edit (board baseline rerun reproduced every recorded value
+exactly on all 8 run/mode combinations; both gates PASS), then
+everything was re-run post-change:
+
+- v3 gate: `v3 gate verdict: PASS (101 checks, 0 failures)` —
+  identical pre/post.
+- rescore-v4 gate (incl. Part F): `gate verdict: PASS
+  (0 failures)` — identical pre/post.
+- Bundled example: `EXAMPLE: PASS — task 1 scores 1.000 in gate
+  mode, evidence gate and phantom check exercised` — pre/post.
+- Landing unit tests (19 checks): the marker-only quote fails;
+  punctuation-only quotes are degenerate; P-03a bullet quote,
+  P-03b escaped-`\n` wrapped quote and multi-line join all
+  anchor; invented text (plain, wrapped, escaped) still fails;
+  the P-01 backtick shape still anchors; round 4's two task-2
+  quotes anchor and are not degenerate;
+  `evaluate_filing` returns `["degenerate evidence"]` for the
+  marker-only quote. All pass.
+
+**Board pre/post (recorded runs re-scored; movements named,
+none silent):**
+
+| Run (variant A/B) | Mode | Board mean | Exclusion rate (excluded/received) |
+|---|---|---|---|
+| rep 1 A | gate | 0.190 → **0.238** | 0.281 (27/96) → **0.031 (3/96)** |
+| rep 1 A | legacy | 0.242 → 0.242 | 0.000 (0/96), unchanged |
+| rep 1 B | gate | 0.111 → 0.111 | 1.000 (113/113), unchanged |
+| rep 1 B | legacy | 0.218 → 0.218 | unchanged |
+| rep 2 A | gate | 0.197 → **0.229** | 0.267 (20/75) → **0.040 (3/75)** |
+| rep 2 A | legacy | 0.229 → 0.229 | unchanged |
+| rep 2 B | gate | 0.111 → 0.111 | 1.000 (97/97), unchanged |
+| rep 2 B | legacy | 0.205 → 0.205 | unchanged |
+
+- **No legacy score moved anywhere** — per-task scores and board
+  means are identical pre/post in legacy mode on all four runs,
+  and the multi-rep legacy paired diff is byte-identical to the
+  recorded figure: **+0.0868, 95% CI [−0.0347, +0.2056],
+  p = 0.1422 — still not significant.** Within-task rep SD
+  (legacy) unchanged: A 0.188 / B 0.032.
+- Gate-mode movements are exactly the intended P-03 recoveries:
+  24 filings recovered in rep 1 A (cert-creep-03 ×4,
+  cert-hard-03 ×3, cert-missing-03 ×1, cert-missing-04 ×6,
+  cert-missing-05 ×6, cert-smells-01 ×4) and 17 in rep 2 A
+  (cert-missing-02 ×6, cert-missing-03 ×6, cert-smells-01 ×5).
+  No filing became newly unanchored in any run or mode.
+- The gate-mode paired diff moved as a direct consequence:
+  +0.2361 → **+0.3819** (95% CI [0.2361, 0.5313], p = 0.0004),
+  because A's recovered filings now score while B (no evidence
+  fields; exclusion 1.000 by construction) is unchanged. The
+  headline comparison remains the legacy pair above, per the
+  protocol.
+- A's remaining exclusions are 3 per rep: two presence failures
+  ("no verbatim evidence quote", cert-hard-01/02 both reps) and,
+  in rep 1, the cert-hard-03 `"except:"` filing of §2 (reason
+  changed, count unchanged); rep 2's third is a presence failure
+  on the same task.
+- The recorded `cert-board/runs/analysis.json` was NOT
+  overwritten; post-change analysis was computed on a scratch
+  copy and is quoted here.
+
+### 6. Staged prunes applied — ether-memories and senses (power-suit HELD)
+
+At the same tap, the staged transfer prunes for two skills went
+live; **power-suit was not touched** (Aether: no behavioural
+paired test exists; the containment audit cannot fail by
+construction). Pre-prune backups sit at
+`transfer-runs/2026-12-21/<skill>/pre-prune-backup/SKILL.md`
+(revert is one copy step):
+
+- **ether-memories:** SKILL.md 2,954 B → 2,383 B (md5
+  4842fd19… → 5a09de31…); `references/install-observations.md`
+  (1,017 B) added from the staged run. Live files byte-match
+  the staged files (md5 verified); skill resolves in search.
+- **senses:** SKILL.md 4,505 B → 4,364 B (md5 5b7635ce… →
+  03402e87…); `references/lexicon-history.md` (513 B) added.
+  Byte-match and resolution verified the same way.
+- **power-suit:** untouched — SKILL.md md5 9b39634c…, mtime
+  2026-12-01, unchanged. Its −54.5% staged prune stays staged.
+
+### 7. Push
+
+This section's changed set is pushed to `main` on the same
+snapshot route as the fix pass; the new commit SHA is recorded
+in the snapshot sync record and in the harness skill's state
+section (this report is not edited after the push). Excluded
+from the push, as before: `transfer-runs/**` (contains full
+copies of Samus's private skills) and `__pycache__`/*.pyc. The
+gate scripts are excluded per §4 — rig-only, stated in the
+README. **Token savings remain unproven** — unchanged.
+
+### Files changed / created in the P-03 + P-04 pass
+
+- `score_v4.py` — P-03a/P-03b, P-04, score pairing (rig +
+  release, identical)
+- `cert-board/board_score.py` — P-04 reason named on the board
+- `test-protocol.md` — pairing amendment + changelog (rig +
+  release, identical)
+- `README.md` — P-03/P-04 landing note; rig-only gate statement
+- `rejected-edit-buffer.md` — P-03 landing record appended
+- `UPGRADE-REPORT-2026-12-21.md` — this section
+- Live skills (not in repo): ether-memories + senses prunes
+  applied per §6; pre-prune backups under `transfer-runs/`
+
 *Skill Optimizer is by Andy and Samus. This upgrade was executed
 21 Dec 2026 at Andy's order; adoption of every staged change
 remains his decision (framework Principle 8).*

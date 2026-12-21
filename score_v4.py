@@ -84,6 +84,38 @@ rescore-v4 incl. Part F, bundled example 1.000) confirms no
 recorded score moved; legacy mode is untouched in behaviour
 (legacy excludes nothing either way).
 
+P-03 + P-04 — quote normalisation completed, degenerate-evidence
+floor (landed 21 Dec 2026, Andy's tap, after Aether's review of the
+pushed bundle): P-01's re-score left 25 phantom-shape exclusions on
+the board in three further formatting shapes, and Aether's split
+review landed them as P-03: (a) the quote now receives the same
+diff de-prefixing as the material — _deprefix stripped a leading
+'-' from material lines as a diff marker while the quote kept its
+'- ' bullet, so byte-identical quotes (cert-missing-04/05) failed
+on the check's own normalisation; (b) quote-only rendering repairs
+— literal \n escape sequences become real newlines and one pair of
+wrapping double quotes is stripped (cert-creep / cert-hard /
+cert-missing-03) — applied to the quote only, never the material,
+so text absent from the material stays absent. Aether also found
+the hole P-01 opened (P-04): a quote of nothing but markdown
+markers collapses under marker stripping to the empty string,
+which is a substring of everything, so it "anchored" against
+unrelated material. After all stripping and normalisation a quote
+must keep >= 8 characters and at least 3 alphanumeric characters
+of content, else it is unanchored with the reason "degenerate
+evidence". (Aether's run-of->=3 formulation was refined to a
+total count at landing — the run form excludes round 4's genuine
+task-2 Mysterious Name quotes, "d = r[0]" and "x2 = r[1] * r[2]",
+and fails the gate; see _degenerate.) Both
+changes are additive for genuine quotes; the full gate re-run at
+landing and the board pre/post comparison are recorded in
+UPGRADE-REPORT-2026-12-21.md. Same landing also amends the
+reporting protocol (Aether §4): gate-mode output now carries the
+legacy score of the same filing set beside the gate score
+(per-task "legacy_score" / "gate_score", board-level
+"legacy_board_mean" / "gate_board_mean") — the exclusion rate
+alone does not say which way the exclusions cut.
+
 Regression gate (rescore-v4/gate-results.json): legacy sets and the
 30 probe repeats re-score identical to v3; round 4's rep dirs score
 in gate mode identical to their recorded v3 figures (38/38 filings
@@ -170,18 +202,81 @@ def _strip_md(s):
     return s.replace("`", "").replace("*", "")
 
 
-def quote_in_shown(quote, material):
-    dep = _deprefix(material)
-    if _collapse(quote) in _collapse(dep):
+def _normalise_quote(quote):
+    # P-03 (landed 21 Dec 2026, Andy's tap; Aether's split review).
+    # Quote-side normalisation, two parts; the material side is
+    # never given part (b).
+    # (a) Symmetry: the quote receives the same diff de-prefixing
+    # as the material. _deprefix strips a leading '-'/'+'/' ' from
+    # material lines as diff markers, but the quote kept its '- '
+    # bullet, so cert-missing-04/05 quotes byte-identical to the
+    # material lines failed on the check's own normalisation.
+    # (b) Rendering repairs, quote only: reviewers paste multi-line
+    # code quotes wrapped in one pair of double quotes with
+    # newlines escaped as literal \n sequences (cert-creep /
+    # cert-hard / cert-missing-03). Unescape the \n sequences and
+    # strip one wrapping quote pair, so a rendering variant of the
+    # same text is matchable. Text absent from the material stays
+    # absent: the material is not repaired, only the quote is.
+    q = str(quote)
+    if "\\n" in q:
+        q = q.replace("\\n", "\n")
+    q = q.strip()
+    if len(q) >= 2 and q.startswith('"') and q.endswith('"'):
+        q = q[1:-1]
+    return _deprefix(q)
+
+
+def _degenerate(quote):
+    # P-04 (landed with P-03, 21 Dec 2026; Aether's catch): after
+    # every stripping and normalisation, a quote that keeps fewer
+    # than 8 characters, or fewer than 3 alphanumeric characters
+    # of actual content, is not evidence at all. P-01's marker
+    # stripping collapses a quote of nothing but markdown markers
+    # (e.g. "**` **` **") to whitespace, and the empty string is a
+    # substring of everything — such a quote "anchored" against
+    # unrelated material. Degenerate quotes are unanchored,
+    # reason "degenerate evidence" (see evaluate_filing).
+    # Formulation note: Aether's review specified "one
+    # alphanumeric run of >= 3"; at landing that form failed the
+    # regression gate (Parts C/E/F) on genuine recorded evidence —
+    # round 4's task-2 Mysterious Name filings quote "d = r[0]"
+    # and "x2 = r[1] * r[2]", faithful quotes for a defect that is
+    # BY DEFINITION a one/two-character name, whose longest
+    # alphanumeric run is 2. The total-count form landed instead:
+    # it keeps the floor's whole force against the hole (a
+    # marker/punctuation-only quote carries < 3 alphanumerics)
+    # and excludes no filing in the recorded corpus — the gate
+    # re-run at landing is the evidence (UPGRADE-REPORT-2026-12-21).
+    stripped = _collapse(_strip_md(_normalise_quote(quote)))
+    alnum = sum(1 for ch in stripped if ch.isalnum())
+    return len(stripped) < 8 or alnum < 3
+
+
+def _quote_matches(q, dep, dep_md, lines, md_lines):
+    if _collapse(q) in _collapse(dep):
         return True
-    if _collapse(_strip_md(quote)) in _collapse(_strip_md(dep)):
+    if _collapse(_strip_md(q)) in _collapse(dep_md):
         return True
-    lines = {_collapse(l) for l in dep.splitlines() if l.strip()}
-    if all(_collapse(l) in lines for l in quote.splitlines() if l.strip()):
+    if all(_collapse(l) in lines for l in q.splitlines() if l.strip()):
         return True
-    md_lines = {_collapse(_strip_md(l)) for l in dep.splitlines() if l.strip()}
     return all(_collapse(_strip_md(l)) in md_lines
-               for l in quote.splitlines() if l.strip())
+               for l in q.splitlines() if l.strip())
+
+
+def quote_in_shown(quote, material):
+    if _degenerate(quote):
+        return False
+    dep = _deprefix(material)
+    dep_md = _strip_md(dep)
+    lines = {_collapse(l) for l in dep.splitlines() if l.strip()}
+    md_lines = {_collapse(_strip_md(l)) for l in dep.splitlines() if l.strip()}
+    # The raw quote first (every pre-P-03 anchor path unchanged),
+    # then the P-03-normalised form. The change is additive.
+    for q in (str(quote), _normalise_quote(quote)):
+        if _quote_matches(q, dep, dep_md, lines, md_lines):
+            return True
+    return False
 
 
 def evaluate_filing(f, run_dir, task, axis):
@@ -190,6 +285,10 @@ def evaluate_filing(f, run_dir, task, axis):
     problems = filing_problems(f)
     if problems:
         return False, problems, "not_attempted"
+    if _degenerate(f.get("evidence", "")):
+        # P-04: a quote that collapses to nothing under stripping
+        # is not evidence, whether or not material is locatable.
+        return False, ["degenerate evidence"], "not_attempted"
     material = shown_material(run_dir, task, axis)
     if material is None:
         return True, [], "not_verifiable"
@@ -292,8 +391,34 @@ def score_run(run_dir, legacy=False):
     excluded_total = sum(r["unanchored_excluded"] for r in results.values())
     unanchored_total = sum(r["unanchored_excluded"] + r["unanchored_reported"]
                            for r in results.values())
+    # Score pairing (21 Dec 2026, protocol amendment on Aether's §4
+    # review): every gate-mode output carries the legacy score of
+    # the SAME filing set beside the gate score — per task
+    # ("gate_score" / "legacy_score") and board-wide
+    # ("gate_board_mean" / "legacy_board_mean") — because the
+    # exclusion rate alone does not say which way the exclusions
+    # cut: excluded filings that were real defects hide lost
+    # credit; excluded filings that were invented hide noise.
+    # "score" / "board_mean" keep their mode semantics unchanged.
+    # A legacy-mode run names its own score as the legacy side and
+    # leaves the gate side null (gate mode was not run).
+    if legacy:
+        gate_mean = None
+        legacy_mean = mean
+        for r in results.values():
+            r["gate_score"] = None
+            r["legacy_score"] = r["score"]
+    else:
+        paired = score_run(run_dir, legacy=True)
+        gate_mean = mean
+        legacy_mean = paired["board_mean"]
+        for t, r in results.items():
+            r["gate_score"] = r["score"]
+            r["legacy_score"] = paired["tasks"][t]["score"]
     return {"tasks": results, "parse_failures": parse_failures,
             "board_mean": mean,
+            "gate_board_mean": gate_mean,
+            "legacy_board_mean": legacy_mean,
             "evidence_mode": "legacy" if legacy else "gate",
             "total_filings": total_filings,
             "excluded_filings": excluded_total,

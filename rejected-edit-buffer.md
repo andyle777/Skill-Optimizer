@@ -536,3 +536,26 @@ first.
   raw. NOT landed in the fix pass: P-01 was the tapped change;
   these shapes were only characterised by its re-score. Until
   landed, the exclusion rate keeps their cost visible.
+  **Landing record (P-03 + P-04 pass, 21 Dec 2026, Andy's tap
+  after Aether's review of the pushed bundle):** landed as
+  proposed — the quote now receives the same diff de-prefixing
+  as the material (shape iii), and quote-only rendering repairs
+  unescape literal `\n` sequences and strip one wrapping quote
+  pair (shapes i–ii); the material side is never repaired.
+  Aether's review also found the hole P-01 opened, landed with
+  it as **P-04**: a marker-only quote collapses under stripping
+  to the empty string and anchored against anything; after all
+  stripping a quote must keep >= 8 characters and >= 3
+  alphanumeric characters of content, else unanchored, reason
+  "degenerate evidence". (Aether specified an alphanumeric
+  *run* of >= 3; the run form failed the gate on round 4's
+  genuine task-2 quotes — "d = r[0]", "x2 = r[1] * r[2]" — so
+  the total-count form landed; see `score_v4._degenerate`.)
+  Full gate re-run at landing: v3 PASS (101/101), rescore-v4
+  PASS incl. Part F, example PASS (1.000). No legacy score
+  moved anywhere; gate-mode movements are the intended
+  recoveries — variant A exclusion 0.281 → 0.031 (rep 1,
+  27 → 3 of 96) and 0.267 → 0.040 (rep 2, 20 → 3 of 75).
+  Full record: `UPGRADE-REPORT-2026-12-21.md`, P-03 + P-04
+  section. P-05 candidate (Aether): the line-set fallback is
+  order-blind — noted, not landed, not a blocker.
