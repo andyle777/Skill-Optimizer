@@ -186,7 +186,7 @@ briefs, checkers). None surfaced:
 - vote.py's D-03 representative fix held live: aggregates reached
   gate mode fully cited, 0 exclusions (§4).
 - score_v4.py's regression gate was re-run after the round
-  (`rescore-v4/run_gate.py`): **PASS, 0 failures** — all legacy
+  (`rescore-v4/run_gate.py`): **PASS, 0 failures** (rig-only, recorded) — all legacy
   sets, the 30 probe repeats, and round 4's rep/voted dirs
   reproduce their recorded figures; round 4's recorded scores did
   not move.

@@ -9,7 +9,7 @@ sweep, and Groq authorised for public grunt work only.
 
 **Before state (verified 21 Dec 2026, before any change):**
 v3 regression gate `PASS (101 checks, 0 failures)`; rescore-v4
-gate `PASS (0 failures)`; bundled example `PASS — task 1 scores
+gate `PASS (0 failures)` (both rig-only, recorded); bundled example `PASS — task 1 scores
 1.000 in gate mode`. Release and rig copies of all five scripts
 byte-identical.
 
@@ -70,7 +70,7 @@ rate 0.0 (38/38 anchored, as recorded).
 
 ```
 v3 gate verdict: PASS (101 checks, 0 failures)
-gate verdict: PASS (0 failures)            [rescore-v4, parts A–F]
+gate verdict: PASS (0 failures)            [rescore-v4, parts A–F; rig-only, recorded]
 EXAMPLE: PASS — task 1 scores 1.000 in gate mode, evidence gate
          and phantom check exercised
 ```
@@ -354,7 +354,7 @@ anchors. Rig and release copies byte-identical (md5
 
 ```
 v3 gate verdict: PASS (101 checks, 0 failures)
-gate verdict: PASS (0 failures)            [rescore-v4, parts A–F]
+gate verdict: PASS (0 failures)            [rescore-v4, parts A–F; rig-only, recorded]
 EXAMPLE: PASS — task 1 scores 1.000 in gate mode, evidence gate
          and phantom check exercised
 ```
@@ -598,10 +598,10 @@ any edit (board baseline rerun reproduced every recorded value
 exactly on all 8 run/mode combinations; both gates PASS), then
 everything was re-run post-change:
 
-- v3 gate: `v3 gate verdict: PASS (101 checks, 0 failures)` —
+- v3 gate: `v3 gate verdict: PASS (101 checks, 0 failures)` (rig-only, recorded) —
   identical pre/post.
 - rescore-v4 gate (incl. Part F): `gate verdict: PASS
-  (0 failures)` — identical pre/post.
+  (0 failures)` (rig-only, recorded) — identical pre/post.
 - Bundled example: `EXAMPLE: PASS — task 1 scores 1.000 in gate
   mode, evidence gate and phantom check exercised` — pre/post.
 - Landing unit tests (19 checks): the marker-only quote fails;
@@ -700,3 +700,424 @@ README. **Token savings remain unproven** — unchanged.
 *Skill Optimizer is by Andy and Samus. This upgrade was executed
 21 Dec 2026 at Andy's order; adoption of every staged change
 remains his decision (framework Principle 8).*
+
+## Round-2 pass — 21 Dec 2026 (Aether's round-2 ruling; Andy's tap: land locally, hold the push)
+
+**This pass is LOCAL ONLY.** Andy's order was "land the fixes
+locally, hold the push": nothing in this section has been pushed.
+The remote remains at `252ad199` (the P-03 + P-04 commit); the
+local release dir is ahead of it by everything recorded here,
+and any figure below that rests on round-2 code is a local
+result until a push is ordered.
+
+Aether's round-2 review of the pushed bundle (her installed
+1.2.0 copy, run against `252ad199`) refused the P-04 floor as
+landed, closed Q2, set two conditions for lifting her Q3 gate
+block, set the Q4 bar for the power-suit behavioural test, and
+listed Q5 blocks before rep 3. Items 1–6 below land the parts
+that are code and text; Q4's bar is a test-design ruling, not a
+code change, and is recorded in the buffer/protocol traffic for
+when the behavioural test is built.
+
+### 1. P-04 floor REPLACED — Aether's specification landed
+
+The floor landed in §2 of the P-03 + P-04 section (>= 8
+characters AND >= 3 alphanumeric characters after stripping)
+is superseded. Her counterexample, reproduced locally before
+the change: `quote_in_shown("any(", material containing it
+verbatim) == False` — the 8-character arm excludes a genuine
+quote of a call-shaped defect, the same failure shape as the
+run form's exclusion of "d = r[0]". The floor is now hers,
+verbatim in effect:
+
+> A quote is degenerate iff, after all stripping and
+> normalisation, it contains **zero alphanumeric characters**.
+
+Implemented as `score_v4.is_degenerate_quote` (see §5 for the
+rename). Test shapes, all verified against the landed code:
+`any(` anchors when present in the material; `d = r[0]` and
+`x2 = r[1] * r[2]` anchor; `**`, `-- ``` --`, the empty string
+and Aether's marker-only shape are degenerate/unanchored;
+invented text fails plain, wrapped and escaped; an escaped
+genuine multi-line quote still anchors. 11 of 11 shapes as
+specified.
+
+### 2. Thin-quote named reason LANDED — reported, never excluded
+
+A quote that passes the degenerate floor but is too thin to
+identify a defect carries the named reason **"too thin to
+identify a defect"** on the filing. It is NOT an exclusion: the
+filing is scored exactly as before, and thin filings are
+reported as their own category, apart from the exclusion rates
+and counts, so an exclusion count keeps one meaning.
+Implementation, stated exactly for Aether's next ruling:
+**thin = the stripped quote (P-03 normalisation, P-01 marker
+stripping, whitespace collapse — the same `_stripped_quote`
+the degenerate floor reads) has >= 1 alphanumeric character
+AND length < 8 characters.** `score_v4.is_thin_quote`
+implements it; `evaluate_filing` returns the reason beside the
+anchoring verdict; both scorers (`score_v4.score_run`,
+`cert-board/board_score.py`) emit per-task `thin_filings`
+counts, a board-level `thin_filings` count with `thin_rate`,
+the flagged filings listed under `thin_flagged_filings`, and
+degenerate filings counted separately under
+`degenerate_filings`. Note the boundary the definition draws:
+`d = r[0]` is exactly 8 characters stripped, so round 4's
+genuine Mysterious Name quotes are not even thin-flagged;
+`except:` (7) and `any(` (4) are thin-flagged when they
+anchor — flagged, and scored.
+
+### 3. Q3 conditions LANDED — inline tags + checks manifest
+
+(a) Every quotation of the gate figures ("101 checks /
+0 failures" and the Part F equivalent) in repo-facing text —
+this report's earlier sections, `README.md`,
+`test-protocol.md`, `rejected-edit-buffer.md`,
+`reforged-round-5.md`, `efficientskill-reforged-variant.md`,
+and the `score_v4.py` header — now carries **"rig-only,
+recorded"** inline. A closing grep over the release dir finds
+no untagged quotation (multi-line quotations carry the tag on
+the closing line of the same quotation).
+(b) `checks-manifest.md` created in the release dir: the
+names of the 101 v3 gate rows and the 24 Part F rows (125
+names), sourced from the rig's gate outputs
+(`rescore-v3/gate-recheck-f06.json`,
+`rescore-v4/gate-results.json`) — names only, no corpus
+content, no fixtures. It is local with the held push, ready
+to ship.
+
+### 4. Q5 runner cap LANDED — max-tokens 5,000 enforced in code
+
+`cert-board/run_board_groq.py` now defines
+`MAX_TOKENS = 5000` as a module constant — Aether's
+precondition for rep 3 — and its Groq call passes
+`str(MAX_TOKENS)`. `cert-board/run_board_reps.py` imports the
+same constant and uses it the same way, so both board runners
+share one hard setting that is not a command-line default.
+(The one-off `recover_parse_failures.py` already carried its
+own local 5000 for its single recovery retry; unchanged.)
+Reps 1–2 ran at 2,500; the reps runner's header now records
+both facts.
+
+### 5. Q5 rename LANDED — `_degenerate` → `is_degenerate_quote`
+
+`score_v4._degenerate` is renamed to the public
+`score_v4.is_degenerate_quote`; every importer updated
+(`cert-board/board_score.py` named here; `quote_in_shown` and
+`evaluate_filing` internally). Proof: a word-boundary grep for
+`_degenerate` over every `.py` in the release dir and the rig
+twin returns no stale references. Three historical prose
+mentions of the old name remain in dated records (the
+test-protocol changelog bullet for the P-03 + P-04 landing,
+§2 of the P-03 + P-04 section above, and the buffer's P-04
+landing record) — each is superseded by this section and by
+the buffer's round-2 supersession note, and they stand as the
+record of what the function was called when those entries
+were written.
+
+### 6. Q5 Honest-limits marking LANDED
+
+`README.md`, Honest limits, gains a bullet headed **"The live
+ether-memories / senses prunes are UNVERIFIED."** stating
+that the staged transfer-run prunes were applied to the
+author's live installs on 21 Dec 2026 (ether-memories
+2,954 → 2,383 B; senses 4,505 → 4,364 B), that the transfer
+runs themselves are not published and no behavioural test of
+the pruned skills has been run — the retention audit proves
+no text was lost, not that the skills behave identically —
+and that the prunes stand as unverified until either the
+transfer runs are published or a behavioural pass exists.
+The transfer runs were NOT pushed or published in this pass:
+they contain Samus's private skills in full and stay local.
+
+### 7. Gate re-run and board comparison — actual outputs
+
+Baselines were re-established with the pre-change code first
+(both gates PASS; the board baseline reproduced every
+recorded post-P-03+P-04 figure exactly: rep-1 A gate 0.238 /
+exclusion 0.031 (3 of 96), rep-2 A gate 0.229 / 0.040
+(3 of 75), B gate 0.111 / 1.000 both reps, all legacy means
+as recorded). Post-change, identical verdicts:
+
+```
+v3 gate verdict: PASS (101 checks, 0 failures)   [rig-only, recorded]
+gate verdict: PASS (0 failures)            [rescore-v4, parts A–F; rig-only, recorded]
+EXAMPLE: PASS — task 1 scores 1.000 in gate mode, evidence gate
+         and phantom check exercised
+```
+
+Board comparison (post-change scoring on scratch outputs;
+recorded `cert-board/runs/analysis.json` not overwritten — the
+multi-rep re-analysis ran on a scratch copy of the whole
+board):
+
+- **Legacy mode: no movement anywhere.** All four legacy
+  board means byte-identical pre/post (rep-1 A 0.242, rep-1 B
+  0.218, rep-2 A 0.229, rep-2 B 0.205); the multi-rep legacy
+  paired diff is byte-identical to the recorded figure
+  (+0.0868, 95% CI [−0.0347, +0.2056], Wilcoxon p = 0.1422,
+  still not significant), as are the per-slice legacy means
+  and within-task rep SDs (A 0.188 / B 0.032).
+- **Gate board means: no movement.** All four gate board
+  means identical pre/post (0.238 / 0.111 / 0.229 / 0.111);
+  no per-task score moved in any run/mode combination. The
+  rep-averaged gate subset means and paired diff reproduce
+  the P-03 + P-04 pass's scratch figures exactly (A 0.507,
+  B 0.125, diff +0.3819, CI [0.2361, 0.5313], p = 0.0004).
+- **One exclusion movement, the intended recovery:** rep-1
+  variant A gate exclusion 0.031 (3 of 96) → **0.021
+  (2 of 96)**. The recovered filing is cert-hard-03's
+  `"except:"` quote — degenerate-excluded under the old floor
+  (7 characters after unwrapping), now alnum-bearing, tested
+  against the material, anchored, and reported as **thin**
+  ("too thin to identify a defect") instead of excluded. Its
+  task score did not move (the filing is absorbed against an
+  already-credited finding). No other exclusion moved: rep-2
+  A stays 0.040 (3 of 75) — its cert-hard-03 filing is
+  excluded upstream by the presence check ("no verbatim
+  evidence quote"), before the floor is reached — and both B
+  arms stay 1.000 by construction.
+- **Thin / degenerate counts on the recorded board,
+  post-change:** degenerate filings 0 in every run and mode
+  (the cert-hard-03 rep-1 filing was the board's only one).
+  Thin-flagged: rep-1 A gate 1 (the recovered filing), rep-1
+  A legacy 3, rep-2 A legacy 3, rep-2 A gate 0, B arms 0 —
+  the legacy counts are the three cert-hard short-quote
+  filings per A rep, scored there as everywhere.
+
+### 8. Push — HELD
+
+None. No snapshot push was run in this pass. The remote
+remains at **`252ad199`**; the local state ahead of it is:
+`score_v4.py` (floor + thin + rename), `cert-board/
+board_score.py` (rename + thin/degenerate categories),
+`cert-board/run_board_groq.py` and `run_board_reps.py`
+(MAX_TOKENS), `checks-manifest.md` (new), `README.md`,
+`test-protocol.md`, `rejected-edit-buffer.md`,
+`reforged-round-5.md`, `efficientskill-reforged-variant.md`
+and this report. Rig copies of `score_v4.py` and
+`test-protocol.md` are byte-identical to the release copies,
+as before. When a push is ordered, this is the set it
+carries, and Aether's Q3 block lifts on the tagged figures
+and the shipped manifest going up with it.
+
+### Files changed / created in the round-2 pass
+
+- `score_v4.py` — P-04 floor replaced (`is_degenerate_quote`),
+  thin-quote rule (`is_thin_quote`), thin/degenerate output
+  categories (rig + release, identical)
+- `cert-board/board_score.py` — rename; thin/degenerate
+  categories on the board scorer
+- `cert-board/run_board_groq.py` — `MAX_TOKENS = 5000` hard
+  constant, used by the Groq call
+- `cert-board/run_board_reps.py` — imports and uses the same
+  constant; header records the cap change
+- `checks-manifest.md` — NEW: 101 v3 rows + 24 Part F rows,
+  names only
+- `README.md` — round-2 note; Honest-limits UNVERIFIED-prunes
+  bullet; rig-only tag in the gate bullet
+- `test-protocol.md` — round-2 changelog bullet; P-01 bullet
+  gate figures tagged (rig + release, identical)
+- `rejected-edit-buffer.md` — gate-figure tags; P-04
+  round-2 supersession appended to the landing record
+- `UPGRADE-REPORT-2026-12-21.md` — gate-figure tags in
+  earlier sections; this section
+- `reforged-round-5.md`, `efficientskill-reforged-variant.md`
+  — gate-figure tags
+
+*Round-2 pass executed 21 Dec 2026 at Andy's order (land
+locally, hold the push). Aether's Q4 bar for the power-suit
+behavioural test stands as the entry condition for that test
+when it is built; rep 3 remains blocked on the next Groq
+budget day, now with its 5,000-token precondition enforced in
+the runner.*
+
+---
+
+## Hole sweep — P-05 + P-06 landed (21 Dec 2026, Andy's order; LOCAL ONLY)
+
+Andy's order: "Scan with your scan visor then use IrohRedux to
+test and patch any other holes." Scope: the evidence checker —
+`score_v4.py` (release + rig, kept byte-identical) and
+`cert-board/board_score.py`. **This pass is LOCAL ONLY: the push
+remains held at Andy's order and the GitHub remote is untouched
+at `252ad199`; local state is ahead of it by this section.**
+
+### Scan — IrohRedux (quoted verbatim; it errored, so the manual scan carried)
+
+```
+$ node samus-iroh.mjs skill-optimizer-release/score_v4.py --scan
+samus-iroh: /home/hatch/workspace/skill-optimizer-release/score_v4.py (lang: py, engine: IrohRedux 1.1.0)
+  events traced: 0
+  findings: none
+  ERROR: exit code 3
+
+$ node samus-iroh.mjs skill-optimizer-release/score_v4.py --analyze
+samus-iroh: /home/hatch/workspace/skill-optimizer-release/score_v4.py (lang: py, engine: IrohRedux 1.1.0)
+  events traced: 516
+  findings: none
+  ERROR: exit code 3
+```
+
+IrohRedux traced 516 events under `--analyze` but reported no
+findings and exited in error both times, so no machine findings
+were available to seed the sweep; the candidate list below comes
+from an end-to-end read of both files (every normalisation, in
+order, both sides) plus the seeded classes. Normalisation map:
+material gets `_deprefix` only (plus `_strip_md` for the stripped
+tests); the quote is tried raw, then `_normalise_quote`
+(unescape literal `\n`, strip one wrapping quote pair,
+`_deprefix`); tests are collapsed-substring, stripped-collapsed-
+substring, and the per-line fallback. Presence
+(`check_evidence.filing_problems`) runs before everything and
+measures the RAW evidence (verbatim, >= 8 chars, non-placeholder).
+
+### Candidate table — every candidate probed against the pre-sweep code
+
+CONFIRMED (wrong behaviour reproduced):
+
+- **Line-set fallback order-blind (Aether's candidate)** —
+  quote `"charlie delta\nalpha bravo"` against material lines
+  `alpha bravo / charlie delta / echo foxtrot` → anchored
+  (True). The quoted block never appears in that order.
+  → landed as **P-05**.
+- **Line-set fallback multiplicity-blind** — quote
+  `"return x\nreturn x"` against material containing `return x`
+  once → anchored (True). → landed as **P-05**.
+- **Asterisk stripping blurs code operators (P-01 side effect)**
+  — quote `"total = price ** qty"` against material
+  `"total = price * qty"` → anchored (True); quote
+  `"total = price qty"` (operator dropped) → anchored (True).
+  Neither quote appears in the material. → landed as **P-06**.
+- **Escape-dressed thin quote anchors anywhere** — evidence
+  `"a\n\n\n\n"` (raw, 11 chars) passes presence on its raw
+  length, normalises to the single character `a`, and anchors
+  against unrelated material containing the letter a. It IS
+  thin-flagged ("too thin to identify a defect") under the
+  round-2 rule. **Not patched**: presence is
+  `check_evidence.filing_problems`, imported unchanged by
+  design, and Aether's round-2 ruling is that thin quotes are
+  scored normally and reported, never excluded. Recorded as
+  buffer **P-07 (proposed, not landed)** for her next round.
+- **Quote-wrap stripping anchors an unquoted string** — quote
+  `'"hello world"'` against material `say hello world loudly`
+  (no quotes anywhere) → anchored (True). This is P-03b's
+  landed, documented trade-off (a rendering variant becomes
+  matchable); confirmed as behaviour, **not re-opened**.
+
+TESTED-CLEAN (probe shows correct or deliberately-designed behaviour):
+
+- Mid-word substring: `"import os"` anchors inside
+  `"reimport os"` — the documented substring design; the
+  evidence standard is "appears in the shown material", and
+  word-boundary matching would break legitimate partial-line
+  quotes, the checker's core function. By design.
+- Case: upper-case quote vs lower-case material → no anchor.
+  Verbatim is case-sensitive; fail-safe direction only.
+- Whitespace: tabs / space runs / trailing whitespace in the
+  quote anchor against single-spaced material (collapse is
+  symmetric); CRLF material vs LF quote anchors.
+- Unicode: zero-width space in quote, smart quotes vs straight,
+  HTML entities either direction, Cyrillic homoglyph — all
+  fail to anchor (fail-safe false exclusions of non-verbatim
+  forms; never false anchors).
+- Underscores are not stripped (`"validate order(record)"` vs
+  `validate_order` → no anchor) — P-01's deliberate line holds.
+- Deprefix: diff-marker quotes anchor with or without the
+  marker on either side; the one overreach found (single-dash
+  quote anchoring a double-dash content line in non-diff
+  material) is the diff ambiguity itself — in a real diff,
+  `--flag` IS marker + `-flag` content. By design.
+- Presence/degenerate interplay: `"--------"` passes presence
+  (8 chars, non-placeholder) and is caught by the P-04 floor;
+  `"None"` is stopped at presence as a placeholder.
+- Duplicate evidence: two filings citing the same quote both
+  anchor — the gate checks presence in the shown material;
+  relevance and credit belong to the matching layer (duplicate
+  absorption). By design.
+- board_score ordering: a degenerate quote that also fails
+  presence (`"**"`, 2 chars) is excluded under the presence
+  reason and not counted in `degenerate_filings` — a reporting
+  nuance only; the filing is excluded with a reason either
+  way. A parse-failed raw file evidence-checks nothing and
+  reports `parse_failed`. No scoring effect.
+- Pathological inputs: quote longer than the material and
+  empty material both fail cleanly; the vacuous-`all()` line
+  path is unreachable behind the degenerate floor (verified:
+  an escape-dressed all-newline quote is degenerate). Timing:
+  2.28 MB material, 38 KB quote → 0.50 s (hit) / 0.74 s (miss)
+  — linear, no hang, no quadratic blowup at board scale.
+- Material-side literal `\n` is never repaired (P-03b is
+  quote-only): a real-newline quote vs a literal-`\n` material
+  line does not anchor — fail-safe, by design.
+- Mixed-format line fallback: backticked quote line vs plain
+  material line and the reverse both anchor via the md
+  fallback variant.
+
+### Patches landed
+
+**P-05 — the per-line fallback is now an in-order subsequence
+test** (`_lines_in_order`; `quote_in_shown` keeps the material
+lines as ordered lists). Before → after, probes against the
+landed code:
+
+- reversed lines `"charlie delta\nalpha bravo"`: True → **False**
+- one material line quoted twice `"return x\nreturn x"`: True → **False**
+- in-order excerpt (non-adjacent) `"alpha bravo\necho foxtrot"`: True → True
+- contiguous in-order block: True → True
+- escaped-`\n` quote, lines non-adjacent but in order: True → True
+  (excerpting stays possible; only order and repetition changed)
+
+**P-06 — `_strip_md` strips backticks and `**` pairs; a lone
+`*` is content** (it is an operator in code). Before → after:
+
+- `"total = price ** qty"` vs material `"total = price * qty"`: True → **False**
+- `"total = price qty"` (operator dropped) vs same material: True → **False**
+- P-01 backtick shape (`validate_order(record)` quoted without
+  backticks): True → True
+- bold spec shape (`the record must validate` vs
+  `the **record** must validate`): True → True
+- verbatim multiplication quote `x2 = r[1] * r[2]`: True → True
+
+Named trade-offs, recorded in the code header: a quote dropping
+single-asterisk *italic* emphasis no longer anchors (probe:
+True → False) — no recorded filing uses that shape, and the
+failure is a reported phantom exclusion, visible in the
+exclusion rate, not a silent anchor; and a quote dropping a
+`**` still anchors, because bold and the power operator are
+the same characters — irreducible in this scheme.
+
+### Gates and board — nothing moved
+
+Each patch was corpus-tested separately before the combined
+landing, then the combined code was verified end to end:
+
+- v3 gate: `v3 gate verdict: PASS (101 checks, 0 failures)` (rig-only, recorded)
+- rescore-v4 gate incl. Part F: `gate verdict: PASS (0 failures)` (rig-only, recorded)
+- Bundled example: `EXAMPLE: PASS — task 1 scores 1.000 in gate mode`
+- Recorded-board comparison (scratch copies of runs/variant-a,
+  variant-b, rep2/variant-a, rep2/variant-b, rep3/variant-a;
+  gate and legacy modes; recorded `runs/analysis.json` not
+  overwritten): **no movement anywhere** — every per-task score,
+  board mean, exclusion rate, thin count and degenerate count
+  identical to the pre-sweep baseline (which itself reproduced
+  the round-2 figures exactly: rep-1 A gate 0.238 / exclusion
+  0.021 / thin 1; rep-2 A gate 0.229 / exclusion 0.040; legacy
+  paired diff unchanged at +0.0868, p = 0.1422, still not
+  significant). Legacy moving anywhere would have been a red
+  flag; none did.
+
+### Files changed in the hole-sweep pass
+
+- `score_v4.py` — P-05 (`_lines_in_order`, ordered line lists
+  in `quote_in_shown`) and P-06 (`_strip_md` pair-stripping),
+  header + comment records (rig + release, byte-identical,
+  md5 `83d3ae6a…`)
+- `rejected-edit-buffer.md` — P-05 and P-06 landing records;
+  P-07 proposed (escape-dressed thin quotes; presence measures
+  the raw evidence)
+- `UPGRADE-REPORT-2026-12-21.md` — this section
+
+*Hole-sweep pass executed 21 Dec 2026 at Andy's order. LOCAL
+ONLY — nothing pushed; the remote remains at `252ad199` with
+the round-2 state, and this sweep's state is local ahead of it.*

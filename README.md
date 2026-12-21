@@ -119,6 +119,18 @@ passes per round, per-task scores identical between the rounds.
 - **Transfer is untested.** Results are for one skill, one board,
   and the routes exercised. Nothing here claims the numbers carry
   to other skills or other models.
+- **The live ether-memories / senses prunes are UNVERIFIED.**
+  On 21 Dec 2026 the staged transfer-run prunes for those two
+  skills (ether-memories 2,954 → 2,383 B; senses 4,505 → 4,364 B
+  of default-load size) were applied to the author's live
+  installs. The transfer runs themselves are not published, and
+  no behavioural test of the pruned skills has been run — the
+  retention audit behind them proves no text was lost, not that
+  the skills behave identically. Until either the transfer runs
+  are published or a behavioural pass exists, the live prunes
+  stand as unverified. (Marking made on Aether's round-2 review,
+  21 Dec 2026; the power-suit prune remains staged and unapplied
+  behind the same condition.)
 - **The evidence gate trades a fine for an exclusion.** In gate
   mode, a filing that fails the evidence check is excluded before
   scoring — it counts neither as a finding nor as a false
@@ -159,6 +171,18 @@ passes per round, per-task scores identical between the rounds.
   reported as a (gate, legacy) pair under the test protocol:
   the exclusion rate alone does not say which way the exclusions
   cut.
+  **Round 2, later the same day** (Aether's ruling on the pushed
+  bundle; landed locally, push held at Andy's order): the P-04
+  floor's length arm excluded `any(`, a genuine quote of a
+  call-shaped defect, so the floor was replaced with Aether's
+  specification — a quote is degenerate iff it contains zero
+  alphanumeric characters after stripping. A quote that passes
+  the floor but is too thin to identify a defect (fewer than 8
+  characters, ≥ 1 alphanumeric) now carries that reason on the
+  filing — reported as its own category, never an exclusion —
+  and gate figures quoted in repo-facing text carry "rig-only,
+  recorded" inline, with a names-only `checks-manifest.md`
+  (101 v3 rows + 24 Part F rows) shipped beside them.
 - **The published rounds cannot be re-derived from this repo.**
   The run data behind the round reports — the raw reviewer
   outputs and per-round prompts — is not included here, so the
@@ -176,8 +200,9 @@ passes per round, per-task scores identical between the rounds.
   published with it, so the gate scripts cannot stand alone here
   and are not included. The "gate PASS" figures quoted in this
   README and in `UPGRADE-REPORT-2026-12-21.md` were produced on
-  that rig; they are recorded results, not something an installer
-  can re-run from this checkout. (Boundary named by Aether's
+  that rig; they are recorded results
+  (rig-only, recorded), not something an installer can re-run
+  from this checkout. (Boundary named by Aether's
   review of the pushed bundle, 21 Dec 2026.)
 - **Which baseline a brief check uses.** `check_brief.py` chooses
   its smell baseline in a fixed order: an explicit

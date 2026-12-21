@@ -80,7 +80,8 @@ historical corpus never hit this because its quotes are code lines.
 Underscores are deliberately not stripped (identifier characters).
 The change is additive — every quote that anchored before still
 anchors — and the full gate re-run at landing (v3 101/101,
-rescore-v4 incl. Part F, bundled example 1.000) confirms no
+rescore-v4 incl. Part F, bundled example 1.000; rig-only,
+recorded) confirms no
 recorded score moved; legacy mode is untouched in behaviour
 (legacy excludes nothing either way).
 
@@ -100,21 +101,57 @@ so text absent from the material stays absent. Aether also found
 the hole P-01 opened (P-04): a quote of nothing but markdown
 markers collapses under marker stripping to the empty string,
 which is a substring of everything, so it "anchored" against
-unrelated material. After all stripping and normalisation a quote
-must keep >= 8 characters and at least 3 alphanumeric characters
-of content, else it is unanchored with the reason "degenerate
-evidence". (Aether's run-of->=3 formulation was refined to a
-total count at landing — the run form excludes round 4's genuine
-task-2 Mysterious Name quotes, "d = r[0]" and "x2 = r[1] * r[2]",
-and fails the gate; see _degenerate.) Both
-changes are additive for genuine quotes; the full gate re-run at
-landing and the board pre/post comparison are recorded in
+unrelated material. The floor as first landed required >= 8
+characters and >= 3 alphanumeric characters after stripping;
+Aether's round-2 review (21 Dec 2026, later the same day)
+refused that formulation — its 8-character arm excludes "any(",
+a genuine quote of a call-shaped defect, the same failure shape
+as the run form's exclusion of "d = r[0]". Her floor replaced
+it, and is the current rule: after all stripping and
+normalisation a quote is degenerate iff it contains ZERO
+alphanumeric characters (see is_degenerate_quote). A quote that
+passes that floor but is too thin to identify a defect (fewer
+than 8 characters after stripping, >= 1 alphanumeric) is NOT
+excluded: it carries the named reason "too thin to identify a
+defect" on the filing, reported as its own category, apart from
+exclusions (see is_thin_quote). Both changes are additive for
+genuine quotes; the full gate re-run at landing and the board
+pre/post comparison are recorded in
 UPGRADE-REPORT-2026-12-21.md. Same landing also amends the
 reporting protocol (Aether §4): gate-mode output now carries the
 legacy score of the same filing set beside the gate score
 (per-task "legacy_score" / "gate_score", board-level
 "legacy_board_mean" / "gate_board_mean") — the exclusion rate
 alone does not say which way the exclusions cut.
+
+P-05 + P-06 — hole sweep (landed 21 Dec 2026, Andy's order;
+local only, push held): a full sweep of the evidence checker
+(visor scan + IrohRedux trace + a probe per candidate class)
+confirmed two further holes. P-05 (Aether's candidate from the
+P-03 landing): the per-line containment fallback was a set test
+— order-blind and multiplicity-blind — so a quote whose lines
+appeared anywhere in the material, in any order, or a single
+material line quoted twice, "anchored" though the quoted block
+never appears. The fallback now requires the quote's lines to
+appear in the material in order (a subsequence; excerpting
+non-adjacent lines in order still anchors, reordering and
+repetition do not). P-06: P-01's marker stripping removed every
+asterisk, so operator-distinct code collapsed together — a
+quote of "total = price ** qty", or one dropping the operator
+entirely, anchored against material reading "total = price *
+qty". _strip_md now strips backticks and "**" pairs (the bold
+shape P-01's evidence actually cited) and keeps a lone "*" as
+the content it is in code. Named trade-off: a quote that drops
+single-asterisk italic emphasis from spec text no longer
+anchors (no recorded filing uses that shape; the failure is a
+reported phantom exclusion, visible, not a silent anchor), and
+a quote dropping a "**" still anchors — bold and the power
+operator are the same characters, irreducible in this scheme.
+Both patches are corpus-clean: full gate re-run (v3 101/101,
+rescore-v4 incl. Part F, bundled example 1.000; rig-only,
+recorded) and the recorded-board comparison show no score,
+exclusion, thin or degenerate figure moving anywhere. Full
+sweep record: UPGRADE-REPORT-2026-12-21.md, hole-sweep section.
 
 Regression gate (rescore-v4/gate-results.json): legacy sets and the
 30 probe repeats re-score identical to v3; round 4's rep dirs score
@@ -199,7 +236,16 @@ def _strip_md(s):
     # substring test. Underscores are NOT stripped: they are
     # identifier characters in code (snake_case), and removing
     # them would blur distinct names into false anchors.
-    return s.replace("`", "").replace("*", "")
+    # P-06 refinement (hole sweep, 21 Dec 2026): only "**" pairs
+    # are stripped, not every asterisk. A lone "*" in code is an
+    # operator (multiplication, unpacking), and stripping it let
+    # operator-distinct quotes anchor — "total = price ** qty",
+    # or the operator dropped entirely, against material reading
+    # "total = price * qty". "**" stays stripped because bold is
+    # the emphasis shape the P-01 evidence cited; that a quote
+    # dropping a "**" still anchors (bold and the power operator
+    # are the same characters) is the named residual.
+    return s.replace("`", "").replace("**", "")
 
 
 def _normalise_quote(quote):
@@ -227,30 +273,69 @@ def _normalise_quote(quote):
     return _deprefix(q)
 
 
-def _degenerate(quote):
-    # P-04 (landed with P-03, 21 Dec 2026; Aether's catch): after
-    # every stripping and normalisation, a quote that keeps fewer
-    # than 8 characters, or fewer than 3 alphanumeric characters
-    # of actual content, is not evidence at all. P-01's marker
-    # stripping collapses a quote of nothing but markdown markers
-    # (e.g. "**` **` **") to whitespace, and the empty string is a
-    # substring of everything — such a quote "anchored" against
-    # unrelated material. Degenerate quotes are unanchored,
-    # reason "degenerate evidence" (see evaluate_filing).
-    # Formulation note: Aether's review specified "one
-    # alphanumeric run of >= 3"; at landing that form failed the
-    # regression gate (Parts C/E/F) on genuine recorded evidence —
-    # round 4's task-2 Mysterious Name filings quote "d = r[0]"
-    # and "x2 = r[1] * r[2]", faithful quotes for a defect that is
-    # BY DEFINITION a one/two-character name, whose longest
-    # alphanumeric run is 2. The total-count form landed instead:
-    # it keeps the floor's whole force against the hole (a
-    # marker/punctuation-only quote carries < 3 alphanumerics)
-    # and excludes no filing in the recorded corpus — the gate
-    # re-run at landing is the evidence (UPGRADE-REPORT-2026-12-21).
-    stripped = _collapse(_strip_md(_normalise_quote(quote)))
-    alnum = sum(1 for ch in stripped if ch.isalnum())
-    return len(stripped) < 8 or alnum < 3
+def _stripped_quote(quote):
+    """The quote after every stripping and normalisation the
+    evidence check applies: P-03 quote normalisation, P-01
+    markdown-marker stripping, whitespace collapse."""
+    return _collapse(_strip_md(_normalise_quote(quote)))
+
+
+def is_degenerate_quote(quote):
+    # P-04 (landed with P-03, 21 Dec 2026; Aether's catch;
+    # formulation replaced at her round-2 ruling, same day):
+    # after every stripping and normalisation, a quote containing
+    # ZERO alphanumeric characters is not evidence at all. P-01's
+    # marker stripping collapses a quote of nothing but markdown
+    # markers (e.g. "**` **` **") to whitespace, and the empty
+    # string is a substring of everything — such a quote
+    # "anchored" against unrelated material. Degenerate quotes
+    # are unanchored, reason "degenerate evidence" (see
+    # evaluate_filing).
+    # Formulation history, kept because two earlier forms each
+    # excluded genuine evidence: Aether's first spec (one
+    # alphanumeric RUN of >= 3) failed the regression gate on
+    # round 4's task-2 Mysterious Name quotes "d = r[0]" and
+    # "x2 = r[1] * r[2]" (longest run 2); the landed total-count
+    # form (>= 8 chars AND >= 3 alphanumerics) excluded "any(",
+    # a genuine quote of a call-shaped defect, on its length arm.
+    # The zero-alphanumeric form is the whole hole and nothing
+    # else: a quote with no letters or digits at all cannot
+    # identify anything, and every genuine quote — however
+    # short — carries at least one.
+    return not any(ch.isalnum() for ch in _stripped_quote(quote))
+
+
+def is_thin_quote(quote):
+    # Thin-quote rule (Aether round-2, Q1 + Q5, 21 Dec 2026): a
+    # quote that passes the degenerate floor (>= 1 alphanumeric)
+    # but is too thin to identify a defect — fewer than 8
+    # characters after stripping — carries the named reason
+    # "too thin to identify a defect" ON the filing. It is NOT
+    # an exclusion: the filing is scored exactly as before, and
+    # thin filings are reported as their own category, apart
+    # from the exclusion counts, so a count keeps one meaning.
+    stripped = _stripped_quote(quote)
+    return any(ch.isalnum() for ch in stripped) and len(stripped) < 8
+
+
+def _lines_in_order(qlines, mat_lines):
+    # P-05 (hole sweep, 21 Dec 2026; Aether's candidate from the
+    # P-03 landing): the per-line fallback was a set-membership
+    # test — order-blind and multiplicity-blind — so a quote
+    # whose lines appeared anywhere in the material in any
+    # order, or one material line quoted twice, anchored though
+    # the quoted block never appears as quoted. The fallback now
+    # requires the quote's lines to appear among the material
+    # lines in the same order: a subsequence, not necessarily
+    # contiguous, so excerpting lines in order still anchors.
+    it = iter(mat_lines)
+    for q in qlines:
+        for m in it:
+            if m == q:
+                break
+        else:
+            return False
+    return True
 
 
 def _quote_matches(q, dep, dep_md, lines, md_lines):
@@ -258,19 +343,20 @@ def _quote_matches(q, dep, dep_md, lines, md_lines):
         return True
     if _collapse(_strip_md(q)) in _collapse(dep_md):
         return True
-    if all(_collapse(l) in lines for l in q.splitlines() if l.strip()):
+    qlines = [_collapse(l) for l in q.splitlines() if l.strip()]
+    if qlines and _lines_in_order(qlines, lines):
         return True
-    return all(_collapse(_strip_md(l)) in md_lines
-               for l in q.splitlines() if l.strip())
+    qmd = [_collapse(_strip_md(l)) for l in q.splitlines() if l.strip()]
+    return bool(qmd) and _lines_in_order(qmd, md_lines)
 
 
 def quote_in_shown(quote, material):
-    if _degenerate(quote):
+    if is_degenerate_quote(quote):
         return False
     dep = _deprefix(material)
     dep_md = _strip_md(dep)
-    lines = {_collapse(l) for l in dep.splitlines() if l.strip()}
-    md_lines = {_collapse(_strip_md(l)) for l in dep.splitlines() if l.strip()}
+    lines = [_collapse(l) for l in dep.splitlines() if l.strip()]
+    md_lines = [_collapse(_strip_md(l)) for l in dep.splitlines() if l.strip()]
     # The raw quote first (every pre-P-03 anchor path unchanged),
     # then the P-03-normalised form. The change is additive.
     for q in (str(quote), _normalise_quote(quote)):
@@ -280,22 +366,28 @@ def quote_in_shown(quote, material):
 
 
 def evaluate_filing(f, run_dir, task, axis):
-    """Returns (anchored, reasons, phantom_state).
-    phantom_state: verified | failed | not_verifiable | not_attempted."""
+    """Returns (anchored, reasons, phantom_state, thin_reason).
+    phantom_state: verified | failed | not_verifiable | not_attempted.
+    thin_reason is "too thin to identify a defect" when the filing's
+    evidence quote is thin (is_thin_quote) — an annotation carried
+    on the filing, never a ground for exclusion — else None."""
     problems = filing_problems(f)
     if problems:
-        return False, problems, "not_attempted"
-    if _degenerate(f.get("evidence", "")):
+        return False, problems, "not_attempted", None
+    evidence = f.get("evidence", "")
+    if is_degenerate_quote(evidence):
         # P-04: a quote that collapses to nothing under stripping
         # is not evidence, whether or not material is locatable.
-        return False, ["degenerate evidence"], "not_attempted"
+        return False, ["degenerate evidence"], "not_attempted", None
+    thin = ("too thin to identify a defect"
+            if is_thin_quote(evidence) else None)
     material = shown_material(run_dir, task, axis)
     if material is None:
-        return True, [], "not_verifiable"
-    if quote_in_shown(str(f.get("evidence", "")), material):
-        return True, [], "verified"
+        return True, [], "not_verifiable", thin
+    if quote_in_shown(str(evidence), material):
+        return True, [], "verified", thin
     return False, ["evidence quote not present in shown material "
-                   "(phantom shape)"], "failed"
+                   "(phantom shape)"], "failed", thin
 
 
 def _score_task(task, findings):
@@ -335,6 +427,7 @@ def score_run(run_dir, legacy=False):
     raw_dir = run_dir / "raw"
     results = {}
     unanchored = []
+    thin_flagged = []
     parse_failures = 0
     total_filings = 0
     fieldless = 0
@@ -345,6 +438,8 @@ def score_run(run_dir, legacy=False):
         received = 0
         excluded = 0
         unanchored_n = 0
+        thin_n = 0
+        degenerate_n = 0
         for axis in ("standards", "spec"):
             status, found = v3.load_findings(raw_dir, task, axis)
             statuses[axis] = status
@@ -356,9 +451,12 @@ def score_run(run_dir, legacy=False):
                 total_filings += 1
                 if "line" not in f and "evidence" not in f:
                     fieldless += 1
-                anchored, reasons, pstate = evaluate_filing(f, run_dir, task, axis)
+                anchored, reasons, pstate, thin_reason = evaluate_filing(
+                    f, run_dir, task, axis)
                 if pstate in ("verified", "failed", "not_verifiable"):
                     phantom_states.add(pstate)
+                if "degenerate evidence" in reasons:
+                    degenerate_n += 1
                 if anchored:
                     findings.append(f)
                 else:
@@ -372,6 +470,18 @@ def score_run(run_dir, legacy=False):
                         findings.append(f)
                     else:
                         excluded += 1
+                if thin_reason and (anchored or legacy):
+                    # Thin-quote annotation (Aether round-2): the
+                    # filing is scored normally; the reason rides
+                    # on the filing as its own reported category,
+                    # never inside the exclusion counts.
+                    thin_n += 1
+                    thin_flagged.append(
+                        {"task": task, "axis": axis,
+                         "defect": f.get("defect"), "class": f.get("class"),
+                         "file": f.get("file"),
+                         "evidence": f.get("evidence"),
+                         "reason": thin_reason})
         credits, fps, absorbed, score = _score_task(task, findings)
         results[task] = {"statuses": statuses, "tp_credits": credits,
                          "expected": v3.EXPECTED_COUNT.get(task, 0),
@@ -386,6 +496,8 @@ def score_run(run_dir, legacy=False):
                                             else (0.0 if received else None)),
                          "unanchored_rate": (round(unanchored_n / received, 3)
                                              if received else None),
+                         "thin_filings": thin_n,
+                         "degenerate_filings": degenerate_n,
                          "score": score}
     mean = round(sum(r["score"] for r in results.values()) / len(results), 3) if results else 0.0
     excluded_total = sum(r["unanchored_excluded"] for r in results.values())
@@ -428,6 +540,12 @@ def score_run(run_dir, legacy=False):
                                 if total_filings else None),
             "phantom_check": (sorted(phantom_states) if phantom_states
                               else ["not_attempted"]),
+            "thin_filings": len(thin_flagged),
+            "thin_rate": (round(len(thin_flagged) / total_filings, 3)
+                          if total_filings else None),
+            "thin_flagged_filings": thin_flagged,
+            "degenerate_filings": sum(r["degenerate_filings"]
+                                      for r in results.values()),
             "unanchored_filings": unanchored,
             "_fieldless_filings": fieldless, "_total_filings": total_filings}
 

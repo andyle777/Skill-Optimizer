@@ -36,6 +36,14 @@ BOARD = ROOT / "board"
 RUNS = ROOT / "runs"
 GROQ = Path.home() / "workspace/custom-connectors/custom.groq/bin/groq.py"
 MODEL = "openai/gpt-oss-20b"
+# Hard per-pass output cap (Aether precondition for rep 3,
+# round-2 ruling 21 Dec 2026): 5,000 max-tokens on EVERY pass,
+# enforced here in code — a module constant both board runners
+# import, not a command-line default someone can forget or
+# override per run. At the old 2,500 the variant-A failures were
+# budget-driven (slice-concentrated on cert-smells), so a rep at
+# the old cap would measure the budget, not the brief.
+MAX_TOKENS = 5000
 SUBSET = {"cert-missing": 5, "cert-wrong": 5, "cert-creep": 3,
           "cert-smells": 5, "cert-hard": 3, "cert-clean": 3}
 
@@ -78,7 +86,7 @@ def build_prompt(variant, task):
 def call_groq(prompt):
     result = subprocess.run(
         [sys.executable, str(GROQ), "chat", "--model", MODEL,
-         "--prompt", prompt, "--max-tokens", "2500"],
+         "--prompt", prompt, "--max-tokens", str(MAX_TOKENS)],
         capture_output=True, text=True, timeout=240)
     if result.returncode != 0:
         return False, (result.stderr or result.stdout or "nonzero exit").strip()[-400:], {}

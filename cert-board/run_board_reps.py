@@ -6,7 +6,10 @@ Runs one additional rep of the paired Groq run over the SAME 24
 subset tasks and the SAME briefs as rep 1 (run_board_groq.py),
 writing to runs/rep<N>/variant-{a,b}/ so rep 1's record is never
 touched. Identical instrument to rep 1: model openai/gpt-oss-20b,
---max-tokens 2500, same prompt builder. Passes are ordered
+same prompt builder; the per-pass cap is the hard MAX_TOKENS
+constant imported from run_board_groq (5,000 since Aether's
+round-2 precondition, 21 Dec 2026 — reps 1–2 ran at 2,500).
+Passes are ordered
 task-major (A then B per task) so a daily-cap cut loses whole
 pairs from the tail instead of one arm. Resumable (completed
 passes are skipped). STOPS at the first rate-limit error and
@@ -26,13 +29,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from run_board_groq import build_prompt, extract_filings, GROQ, MODEL, subset_tasks  # noqa: E402
+from run_board_groq import build_prompt, extract_filings, GROQ, MODEL, MAX_TOKENS, subset_tasks  # noqa: E402
 
 
 def call_groq(prompt):
     result = subprocess.run(
         [sys.executable, str(GROQ), "chat", "--model", MODEL,
-         "--prompt", prompt, "--max-tokens", "2500"],
+         "--prompt", prompt, "--max-tokens", str(MAX_TOKENS)],
         capture_output=True, text=True, timeout=240)
     if result.returncode != 0:
         return False, (result.stderr or result.stdout or "nonzero exit").strip()[-400:], {}

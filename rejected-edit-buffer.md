@@ -299,7 +299,7 @@ below this line, dated, in the same format.)
   prompts byte-identical to round 4, pre-flight PASS 12/12 ×6,
   vote aggregates carried `line`/`evidence` into gate mode with
   0 exclusions, and the v4 regression gate re-ran PASS (0 failures)
-  with round 4's recorded figures unmoved. Per the round's hotfix
+  (rig-only, recorded) with round 4's recorded figures unmoved. Per the round's hotfix
   rule, reviewer-behaviour findings were reported, not patched.
 - **Routing ruling (Andy's order, repeated for this round):** zero
   Groq calls — all 36 passes on own tokens. Recorded again as a
@@ -356,8 +356,8 @@ first.
   error, writing nothing, when (a) no tasks are discovered, or
   (b) no task has any axis with reviewer output behind it.
   `score_run()` is untouched, so no recorded figure can move —
-  the full rescore-v4 gate re-ran PASS (0 failures) after the
-  change, and a real run (round-4 rep1) still scores 0.917 via
+  the full rescore-v4 gate re-ran PASS (0 failures) (rig-only,
+  recorded) after the change, and a real run (round-4 rep1) still scores 0.917 via
   the CLI. Not applied to `score_v3.py`: it shares the flaw but
   is the frozen v3 instrument (imported, never edited); the fix
   lives in the canonical v4 entry path, noted in v4's header.
@@ -423,11 +423,11 @@ first.
   scored >0 tasks. Regression (mandatory gate, new
   `rescore-v3/run_gate.py`): the full legacy rescoring under v3
   reproduces every recorded figure EXACTLY — 101 checks,
-  0 failures: all 7 recorded run sets (the rounds 1–3 boards
+  0 failures (rig-only, recorded): all 7 recorded run sets (the rounds 1–3 boards
   among them) per-task and board-mean, all 30 probe repeats,
   all 5 D-01 vote backtests rebuilt from the saved probe
   outputs, and both recorded v2→v3 movements. The rescore-v4
-  gate also re-ran PASS (0 failures) — no cross-effect.
+  gate also re-ran PASS (0 failures) (rig-only, recorded) — no cross-effect.
   Documentation: v3's header records the guard, and v4's header
   no longer claims v3 is "never edited" (corrected in place;
   docstring/comments only, no v4 behaviour change).
@@ -488,7 +488,7 @@ first.
   (identifier characters in code — stripping them would blur
   distinct names into false anchors). Full gate re-run at
   landing: v3 gate PASS (101 checks, 0 failures); rescore-v4 gate
-  PASS (0 failures, incl. Part F); bundled example PASS (task 1 =
+  PASS (0 failures, incl. Part F) (rig-only, recorded); bundled example PASS (task 1 =
   1.000, gate mode). **No recorded historical score moved** — both
   gates pin the recorded figures exactly, and the cert board's
   legacy-mode comparison is byte-identical before/after (A 0.542,
@@ -504,7 +504,7 @@ first.
   the project's change log). `score_v4.py` now reports
   `exclusion_rate` and `unanchored_rate` per task and board-wide;
   scoring maths unchanged; v3 gate 101/101 and rescore-v4 gate
-  (incl. new Part F, 24 checks) PASS. See
+  (incl. new Part F, 24 checks) PASS (rig-only, recorded). See
   `UPGRADE-REPORT-2026-12-21.md`.
 - **P-02 — Board growth order (repeats before items): NOTED, not
   actioned.** Wang (arXiv:2512.21326, Dec 2025) shows paired
@@ -552,10 +552,88 @@ first.
   genuine task-2 quotes — "d = r[0]", "x2 = r[1] * r[2]" — so
   the total-count form landed; see `score_v4._degenerate`.)
   Full gate re-run at landing: v3 PASS (101/101), rescore-v4
-  PASS incl. Part F, example PASS (1.000). No legacy score
+  PASS incl. Part F (gate figures rig-only, recorded), example PASS (1.000). No legacy score
   moved anywhere; gate-mode movements are the intended
   recoveries — variant A exclusion 0.281 → 0.031 (rep 1,
   27 → 3 of 96) and 0.267 → 0.040 (rep 2, 20 → 3 of 75).
   Full record: `UPGRADE-REPORT-2026-12-21.md`, P-03 + P-04
   section. P-05 candidate (Aether): the line-set fallback is
   order-blind — noted, not landed, not a blocker.
+  **Round-2 supersession (21 Dec 2026, later the same day;
+  Aether's round-2 ruling, Andy's tap — landed LOCALLY, push
+  held at Andy's order; the remote stays at the P-03 + P-04
+  commit `252ad199`):** the P-04 floor recorded above
+  (>= 8 characters AND >= 3 alphanumeric characters) is
+  SUPERSEDED. Its length arm excluded `any(`, a genuine quote
+  of a call-shaped defect — the same failure shape as the run
+  form's exclusion of "d = r[0]". The floor is now Aether's
+  specification: a quote is degenerate iff it contains ZERO
+  alphanumeric characters after all stripping and
+  normalisation. `_degenerate` is renamed
+  `score_v4.is_degenerate_quote` (public; `cert-board/
+  board_score.py` imports it). A new thin-quote rule rides
+  with it: a quote passing the floor but under 8 characters
+  after stripping carries the named reason "too thin to
+  identify a defect" on the filing — reported as its own
+  category, never an exclusion. Gates re-ran green; no legacy
+  figure moved; the one gate movement is the intended
+  recovery (rep-1 variant A exclusion 0.031 → 0.021, the
+  cert-hard-03 `"except:"` filing, now thin-flagged instead of
+  degenerate-excluded; its task score unmoved). Full record:
+  `UPGRADE-REPORT-2026-12-21.md`, round-2 section.
+- **P-05 — Line-set fallback is order-blind: LANDED
+  (hole sweep, 21 Dec 2026, Andy's order; LOCAL ONLY, push
+  held — the remote stays at `252ad199`).** Aether's candidate
+  from the P-03 landing, confirmed by probe: the per-line
+  containment fallback was a set-membership test, so a quote
+  whose lines appeared anywhere in the shown material in any
+  order anchored (`"charlie delta\nalpha bravo"` against
+  material lines in the opposite order), and one material line
+  quoted twice anchored against a single occurrence. The
+  fallback now requires the quote's lines to appear among the
+  material lines in the same order (`score_v4._lines_in_order`;
+  a subsequence — excerpting non-adjacent lines in order still
+  anchors; reordering and repetition do not). Corpus-tested
+  alone and combined with P-06: v3 PASS (101/101),
+  rescore-v4 PASS incl. Part F, example PASS (1.000) (gate
+  figures rig-only, recorded); recorded-board comparison shows
+  no score, exclusion, thin or degenerate figure moving
+  anywhere. Full record: `UPGRADE-REPORT-2026-12-21.md`,
+  hole-sweep section.
+- **P-06 — Marker stripping blurs code operators: LANDED
+  (hole sweep, 21 Dec 2026, Andy's order; LOCAL ONLY, push
+  held).** Found by the same sweep: P-01's `_strip_md` removed
+  every asterisk, so a quote of `"total = price ** qty"`, or
+  one dropping the operator entirely, anchored against
+  material reading `"total = price * qty"` — operator-distinct
+  code collapsed to the same stripped string. `_strip_md` now
+  strips backticks and `**` pairs only; a lone `*` is content.
+  Named trade-offs: a quote dropping single-asterisk italic
+  emphasis no longer anchors (no recorded filing uses that
+  shape; the failure is a reported phantom exclusion, not a
+  silent anchor), and a quote dropping a `**` still anchors —
+  bold and the power operator are the same characters,
+  irreducible in this scheme. Gates and board: no figure moved
+  anywhere (see P-05 record). Full record:
+  `UPGRADE-REPORT-2026-12-21.md`, hole-sweep section.
+- **P-07 — Presence measures the raw evidence; escape-dressing
+  pads a thin quote past it: PROPOSED, not landed (hole sweep,
+  21 Dec 2026).** `check_evidence.filing_problems` requires a
+  verbatim quote of >= 8 characters, measured on the raw
+  evidence string. P-03b's normalisation only shrinks a quote,
+  so escape-dressing inflates the raw count without adding
+  content: the evidence `"a\n\n\n\n"` (11 raw characters)
+  passes presence, normalises to the single character `a`, and
+  anchors against any material containing that letter. The
+  filing IS thin-flagged ("too thin to identify a defect")
+  under the round-2 rule, so the weakness is reported, not
+  silent. Not landed in the sweep for two reasons: presence is
+  `filing_problems`, imported unchanged by the scorer's
+  design; and Aether's round-2 ruling is that thin quotes are
+  scored normally and reported, never excluded — a floor on
+  the stripped length inside the evidence check would
+  re-open that ruling. Candidate fix, for Aether's next
+  round: measure the presence length on the stripped quote as
+  well as the raw one, or route sub-8 stripped quotes to the
+  degenerate reason. Until landed, the thin count keeps the
+  cost visible.

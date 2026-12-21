@@ -51,6 +51,7 @@ def matches(f, gt):
 def score_run(run_dir, legacy=False):
     run_dir = Path(run_dir)
     results, unanchored = {}, []
+    thin_flagged = []
     total_filings = 0
     for task in TASKS:
         gt = GT.get(task, [])
@@ -58,6 +59,7 @@ def score_run(run_dir, legacy=False):
         prompt_path = run_dir / "prompts" / f"{task}.txt"
         material = prompt_path.read_text() if prompt_path.exists() else None
         findings, received, excluded, unanchored_n = [], 0, 0, 0
+        thin_n, degenerate_n = 0, 0
         status = "ok"
         if not raw_path.exists():
             status = "not_run"
@@ -77,11 +79,12 @@ def score_run(run_dir, legacy=False):
                     total_filings += 1
                     problems = filing_problems(f)
                     pstate = "not_attempted"
-                    if not problems and score_v4._degenerate(
+                    if not problems and score_v4.is_degenerate_quote(
                             str(f.get("evidence", ""))):
                         # P-04 (21 Dec 2026): name the reason here
                         # too, not just in score_v4.evaluate_filing.
                         problems = ["degenerate evidence"]
+                        degenerate_n += 1
                     if not problems and material is not None:
                         if score_v4.quote_in_shown(str(f.get("evidence", "")), material):
                             pstate = "verified"
@@ -104,6 +107,16 @@ def score_run(run_dir, legacy=False):
                             excluded += 1
                     else:
                         findings.append(f)
+                    if (not problems or legacy) and score_v4.is_thin_quote(
+                            str(f.get("evidence", ""))):
+                        # Thin-quote annotation (Aether round-2,
+                        # 21 Dec 2026): scored normally, reported
+                        # as its own category — never an exclusion.
+                        thin_n += 1
+                        thin_flagged.append(
+                            {"task": task, "defect": f.get("defect"),
+                             "evidence": f.get("evidence"),
+                             "reason": "too thin to identify a defect"})
         filings = [[] for _ in gt]
         fps = 0
         for f in findings:
@@ -142,6 +155,8 @@ def score_run(run_dir, legacy=False):
                                             else (0.0 if received else None)),
                          "unanchored_rate": (round(unanchored_n / received, 3)
                                              if received else None),
+                         "thin_filings": thin_n,
+                         "degenerate_filings": degenerate_n,
                          "per_finding": per_finding,
                          "score": round(score, 3)}
     mean = round(sum(r["score"] for r in results.values()) / len(results), 3) if results else 0.0
@@ -156,6 +171,12 @@ def score_run(run_dir, legacy=False):
                                if total_filings else None),
             "unanchored_rate": (round(unanchored_total / total_filings, 3)
                                 if total_filings else None),
+            "thin_filings": len(thin_flagged),
+            "thin_rate": (round(len(thin_flagged) / total_filings, 3)
+                          if total_filings else None),
+            "thin_flagged_filings": thin_flagged,
+            "degenerate_filings": sum(r["degenerate_filings"]
+                                      for r in results.values()),
             "unanchored_filings": unanchored}
 
 
