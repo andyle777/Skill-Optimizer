@@ -13,6 +13,16 @@ Gate mode excludes failing filings before matching; legacy mode
 reports them and excludes nothing. Every score carries its
 exclusion rate (21 Dec 2026 reporting rule).
 
+Hole sweep 2 (21 Dec 2026, Andy's order) landed two patches here:
+P-08 — the thin-quote annotation now requires the filing to have
+passed presence, matching score_v4.evaluate_filing (legacy mode
+previously thin-flagged presence-failed filings, diverging from
+score_v4's counts); P-09 — a raw file whose JSON list contains a
+non-dict item is a parse failure of that file, not an
+AttributeError that kills the whole board run (the score_v4 half
+of P-09 is in score_v4.py). Full record:
+UPGRADE-REPORT-2026-12-21.md, hole-sweep-2 section.
+
 A run dir holds prompts/<task>.txt (the exact material the reviewer
 was shown) and raw/<task>.txt (a JSON array of filings).
 
@@ -71,6 +81,12 @@ def score_run(run_dir, legacy=False):
                 try:
                     data = json.loads(raw)
                     assert isinstance(data, list)
+                    # P-09 (hole sweep 2, 21 Dec 2026): a list of
+                    # non-filings (a stray string from a messy model
+                    # raw) is a parse failure of the file, not a
+                    # crash of the whole board run — filing_problems
+                    # died with AttributeError on the first .get.
+                    assert all(isinstance(x, dict) for x in data)
                 except (json.JSONDecodeError, AssertionError):
                     status = "parse_failed"
                     data = []
@@ -78,6 +94,7 @@ def score_run(run_dir, legacy=False):
                     received += 1
                     total_filings += 1
                     problems = filing_problems(f)
+                    presence_problems = problems
                     pstate = "not_attempted"
                     if not problems and score_v4.is_degenerate_quote(
                             str(f.get("evidence", ""))):
@@ -107,11 +124,21 @@ def score_run(run_dir, legacy=False):
                             excluded += 1
                     else:
                         findings.append(f)
-                    if (not problems or legacy) and score_v4.is_thin_quote(
-                            str(f.get("evidence", ""))):
+                    if (not presence_problems
+                            and (not problems or legacy)) \
+                            and score_v4.is_thin_quote(
+                                str(f.get("evidence", ""))):
                         # Thin-quote annotation (Aether round-2,
                         # 21 Dec 2026): scored normally, reported
                         # as its own category — never an exclusion.
+                        # P-08 (hole sweep 2, 21 Dec 2026): the
+                        # annotation requires the filing to have
+                        # PASSED presence, as in score_v4's
+                        # evaluate_filing — a presence-failed filing
+                        # is reported for having no usable evidence,
+                        # and thin-flagging it in legacy mode (the
+                        # old condition here) double-described it
+                        # and diverged from score_v4's counts.
                         thin_n += 1
                         thin_flagged.append(
                             {"task": task, "defect": f.get("defect"),

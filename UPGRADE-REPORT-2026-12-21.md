@@ -1121,3 +1121,209 @@ landing, then the combined code was verified end to end:
 *Hole-sweep pass executed 21 Dec 2026 at Andy's order. LOCAL
 ONLY — nothing pushed; the remote remains at `252ad199` with
 the round-2 state, and this sweep's state is local ahead of it.*
+
+---
+
+## Hole sweep 2 — P-08 + P-09 landed (21 Dec 2026, Andy's order; PUSHED at his follow-up order)
+
+Andy's order: "Push the follow up and continue scanning for
+holes once again... Then patch." Rationale, in his words and
+the record's: Aether caught the P-04 hole that Samus's own
+P-01 fix created — the misses live in the seams between fixes.
+Sweep 2's centre of mass was therefore the sweep-1 patches
+themselves (P-05's subsequence fallback, P-06's asterisk rule)
+and the round-2 changes (the zero-alphanumeric floor, the thin
+rule, the gate/legacy pairing), none of which had been
+adversarially swept since landing. Scope: `score_v4.py`
+(release + rig, kept byte-identical) and
+`cert-board/board_score.py`. IrohRedux was not re-run: it
+errored in sweep 1 (exit code 3, no findings), so this sweep
+ran on the end-to-end read plus a probe per candidate against
+the current code — 100+ probes in total, including sweep 1's
+full candidate table and the round-2 shape suite re-run as
+regressions (all behaved exactly as recorded; the only
+deviations from first-pass expectations were three probe-side
+errors, identified as such below).
+
+### Candidate table
+
+CONFIRMED (wrong behaviour reproduced) → patched:
+
+- **Thin-flag divergence between the two scorers (round-2
+  seam)** — the thin rule is implemented twice.
+  `score_v4.evaluate_filing` computes the annotation only
+  after presence passes; `board_score.py` counted it under
+  `(not problems or legacy)`, so in legacy mode a
+  presence-failed filing with a thin-shaped evidence quote was
+  thin-flagged on the cert board (probe: thin_filings 1) but
+  never on a rig run (evaluate_filing: thin None). Same rule,
+  two counts. → landed as **P-08**.
+- **Non-dict item in a raw list crashes both scorers** — the
+  raws are model outputs. A file parsing as a JSON list with a
+  stray string item was neither parse_failed nor handled:
+  board_score died with `AttributeError: 'str' object has no
+  attribute 'get'`; score_v4 died with `TypeError: 'str'
+  object does not support item assignment`. One malformed
+  item killed the entire run, no output. → landed as **P-09**.
+
+CONFIRMED as behaviour, classified NOT a hole (recorded, not
+patched):
+
+- **Marker-only line matches a different marker-only line in
+  the md line fallback** — quote line `**` anchors against a
+  material line ` ``` ` (both strip to ""), with the content
+  lines non-adjacent so no substring path applies; it does
+  NOT match a `***` material line (strips to `*`), and does
+  not anchor when the material has no marker-only line.
+  Recorded as a seam, not patched: a marker-only line carries
+  zero evidence content on either side (P-04's principle at
+  line level), so equating two of them anchors no content that
+  is absent — every content-bearing line must still match, in
+  order (an invented content line alongside fails). The
+  residue asymmetry (`**` ≡ ` ``` ` but ≢ `***`) cuts in the
+  fail-safe direction only. Any change here is a design ruling
+  of the same kind as P-07, not a repair; it is Andy's /
+  Aether's to make, not the sweep's.
+- **`**ptr` vs `*ptr`, `**.py` vs `x.py` anchor** (both True)
+  — P-06's named residual (bold and the power/dereference
+  operators are the same characters) compounded by the
+  documented substring design: the stripped quote is a
+  substring of the material token. Word-boundary matching was
+  already rejected in sweep 1 — it would break the partial-
+  line quoting that is the checker's core function.
+- **`a *** b` vs `a * b`, `***x***` vs `*x*` anchor** (both
+  True) — pair-stripping reduces `***` to `*`; bold-italic and
+  italic are formatting variants of the same content under
+  P-01/P-06 tolerance. Fail-safe in reverse: no content is
+  invented or lost.
+- **P-07 variants re-probed** (escape-dressed thin quotes,
+  real-newline and literal-`\n` forms): both still anchor and
+  are thin-flagged, exactly as recorded. OUT of scope for
+  patching — P-07 is Aether's pending decision in the round-3
+  brief; no variant found that escapes the thin flag.
+
+TESTED-CLEAN (probe shows correct or deliberately-designed
+behaviour):
+
+- **P-05 subsequence seams**: a quote's lines scattered across
+  opposite ends of a 200-line material anchor (the landed
+  design: in-order excerpting); a fragment line anchors only
+  via the cross-line collapse substring path when its material
+  lines are adjacent (the documented re-wrap tolerance), and
+  fails when they are non-adjacent — the line fallback itself
+  is whole-line equality, no per-line substring; blank lines
+  inside a quote are ignored on both sides; duplicate quote
+  lines need duplicate material lines (sufficient duplicates
+  anchor, insufficient fail); CRLF quote vs LF material
+  anchors; a real-newline quote against literal-`\n` material
+  still fails (quote-only repair, fail-safe).
+- **P-06 seams**: two power operators quoted against
+  single-star material fail; verbatim anchors; `** **`
+  degenerate; backtick-wrapped `*x*` anchors (P-01 tolerance);
+  a quote whose only alphanumerics sit inside a `**...**` span
+  anchors on that content and is thin-flagged (the round-2
+  rule working as designed).
+- **Floor/thin boundaries**: 7-char stripped quote is thin,
+  8-char is not; a 0-alphanumeric long quote is degenerate and
+  not thin; a 1-alphanumeric 8-char quote is neither; thin and
+  degenerate are mutually exclusive across the battery;
+  `evaluate_filing`'s thin annotation agrees with
+  `is_thin_quote` on every shape that passes presence
+  (raw-length presence failures return before the thin check,
+  by design, in both scorers after P-08).
+- **Thin/degenerate counting, remaining cells**: phantom thin
+  filings count in legacy and not in gate, in both scorers;
+  anchored thin filings count in gate; degenerate filings
+  passing presence count as degenerate in both scorers; a
+  degenerate quote that also fails presence is reported under
+  the presence reason and not double-counted (sweep 1's
+  nuance, re-verified).
+- **Composition attacks**: wrap + deprefix + backticks,
+  wrap + escaped-`\n` + markers, and a triple composition
+  (wrap + escape + bold + backtick) all anchor when genuine;
+  the same compositions with one invented content line fail;
+  an escaped-`\n` quote with an invented second line fails;
+  `---` and `--` content lines match symmetrically on both
+  sides; a quote split as `a **\nb` against one-line material
+  `a ** b` anchors via the collapse path (re-wrap tolerance).
+- **board_score aggregation**: zero-filing tasks report null
+  rates (rep-3 variant-a baseline, unchanged); non-string
+  evidence (int, dict, None) is coerced or presence-caught in
+  both scorers without crashing; a NaN `line` value passes
+  presence as the string "nan" and the filing still has to
+  anchor its evidence — a typing quirk, fail-safe; the
+  rep-pairing rule in `analyze_reps.py` (rep-1 pairing, later
+  reps contribute where completed, imbalances named) was
+  reviewed and its recorded outputs reproduced by the
+  baseline re-score.
+- **Sweep-1 regressions**: all 20 sweep-1 probes and all 11
+  round-2 shapes behaved exactly as recorded against the
+  pre-sweep-2 code, and again after the patches.
+
+### Patches landed
+
+**P-08 — board_score's thin annotation now requires a
+presence pass** (`cert-board/board_score.py`): `filing_problems`
+output is captured as `presence_problems` before the degenerate
+/ phantom branches reassign `problems`, and the thin condition
+is `(not presence_problems and (not problems or legacy))` —
+score_v4's semantics. Before → after (probe filing: no line,
+evidence stripping to the thin quote `` `abc def` ``):
+
+- board_score legacy thin_filings: 1 → **0** (agrees with
+  score_v4's thin None for the same filing)
+- board_score gate thin_filings: 0 → 0; phantom thin filing:
+  gate 0 / legacy 1, unchanged; anchored thin filing: 1,
+  unchanged
+
+**P-09 — a non-dict item in a raw list is a parse failure,
+not a crash** (`cert-board/board_score.py` +
+`score_v4.py`): board_score asserts every item is a dict
+alongside the existing list assertion; score_v4 validates in
+`score_run` on its own side of v3's `load_findings` (imported
+unchanged) and scores the axis `parse_failed`. Before → after:
+
+- board_score on `["not a dict at all"]`:
+  `AttributeError: 'str' object has no attribute 'get'` →
+  **status parse_failed, 0 received**
+- score_v4 on `["not a dict"]`:
+  `TypeError: 'str' object does not support item assignment`
+  → **status parse_failed, parse_failures 1, run completes**
+
+### Gates and board — scores unmoved; two thin counts corrected
+
+- v3 gate: `v3 gate verdict: PASS (101 checks, 0 failures)` (rig-only, recorded)
+- rescore-v4 gate incl. Part F: `gate verdict: PASS (0 failures)` (rig-only, recorded)
+- Bundled example: `EXAMPLE: PASS — task 1 scores 1.000 in gate mode`
+- Recorded-board comparison (scratch copies of runs/variant-a,
+  variant-b, rep2/variant-a, rep2/variant-b, rep3/variant-a;
+  gate and legacy modes; recorded `runs/analysis.json` not
+  overwritten): **no score moved anywhere** — every per-task
+  score, board mean, exclusion rate and degenerate count is
+  identical to the pre-sweep-2 baseline (rep-1 A gate 0.238 /
+  exclusion 0.021; rep-2 A gate 0.229 / exclusion 0.040;
+  legacy paired figures unchanged). The only movements are
+  the two P-08 thin-count corrections, both in legacy mode,
+  both filings whose thin flag was the bug: rep-1 variant-a
+  legacy thin 3 → 1 (cert-hard-01 and cert-hard-02, both
+  presence-failed with "no verbatim evidence quote"; the
+  surviving flag is cert-hard-03's anchored thin filing, and
+  legacy now agrees with gate's 1) and rep-2 variant-a legacy
+  thin 3 → 0 (cert-hard-01/02/03, all presence-failed; legacy
+  now agrees with gate's 0). No legacy SCORE moved — thin
+  counts are a report category, never an input to scoring.
+
+### Files changed in the hole-sweep-2 pass
+
+- `score_v4.py` — P-09 guard in `score_run` + header record
+  (rig + release, byte-identical, md5 `973d3ca5…`)
+- `cert-board/board_score.py` — P-08 (presence-gated thin
+  annotation) and the board half of P-09, header record
+- `rejected-edit-buffer.md` — P-08 and P-09 landing records
+- `UPGRADE-REPORT-2026-12-21.md` — this section
+
+*Hole-sweep-2 pass executed 21 Dec 2026 at Andy's order and
+pushed at his follow-up order the same day (the push that
+carries this section is the follow-up; its commit is recorded
+in the sync record, not in this text, which was written before
+it).*

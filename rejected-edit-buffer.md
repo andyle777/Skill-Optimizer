@@ -637,3 +637,48 @@ first.
   well as the raw one, or route sub-8 stripped quotes to the
   degenerate reason. Until landed, the thin count keeps the
   cost visible.
+- **P-08 — board_score thin-flagged presence-failed filings in
+  legacy mode, diverging from score_v4: LANDED (hole sweep 2,
+  21 Dec 2026, Andy's order).** The round-2 thin rule is
+  implemented twice: `score_v4.evaluate_filing` computes the
+  thin annotation only for a filing that has passed presence
+  (presence problems return before the thin check), while
+  `cert-board/board_score.py` counted it under
+  `(not problems or legacy)` — so in legacy mode a filing that
+  failed presence (e.g. no line, evidence stripping to a thin
+  quote) was thin-flagged on the cert board but never on a rig
+  run: the same rule, two counts. Probe before: a presence-
+  failed thin filing scored thin_filings 1 by board_score
+  legacy, thin None by evaluate_filing. The annotation now
+  requires the filing to have passed presence in both scorers
+  (`presence_problems` is captured before the degenerate /
+  phantom branches reassign `problems`). Board effect, named:
+  legacy thin counts on the recorded board fell where the
+  flagged filings were presence-failed — rep-1 variant-a
+  3 → 1 (cert-hard-01/02, both "no verbatim evidence quote";
+  the surviving flag is cert-hard-03's anchored thin filing),
+  rep-2 variant-a 3 → 0 (cert-hard-01/02/03, all presence-
+  failed) — and now agree with the gate-mode counts. No score,
+  exclusion or degenerate figure moved anywhere. Full record:
+  `UPGRADE-REPORT-2026-12-21.md`, hole-sweep-2 section.
+- **P-09 — A non-dict item in a raw list crashed both scorers:
+  LANDED (hole sweep 2, 21 Dec 2026, Andy's order).** The raws
+  are model outputs; a file that parses as a JSON list but
+  contains a non-dict item (a stray string) was neither
+  parse_failed nor handled — `board_score` died with
+  `AttributeError: 'str' object has no attribute 'get'` inside
+  `filing_problems`, and `score_v4` died with
+  `TypeError: 'str' object does not support item assignment`
+  at the `_axis_pass` assignment, in both cases killing the
+  whole run with no output. Both scorers now treat such a
+  file/axis as `parse_failed`, the rig's existing recorded
+  status for unusable raws: board_score asserts every item is
+  a dict alongside the existing list assertion; score_v4
+  guards in `score_run`, on its own side of v3's
+  `load_findings` (imported unchanged). Probes after: no
+  crash; the axis/file reports parse_failed (score_v4
+  parse_failures 1). No recorded set contains a non-dict
+  filing (every recorded run completed), and the gate re-run
+  + board comparison at landing show no score moving. Full
+  record: `UPGRADE-REPORT-2026-12-21.md`, hole-sweep-2
+  section.

@@ -153,6 +153,19 @@ recorded) and the recorded-board comparison show no score,
 exclusion, thin or degenerate figure moving anywhere. Full
 sweep record: UPGRADE-REPORT-2026-12-21.md, hole-sweep section.
 
+P-09 — non-dict filing guard (hole sweep 2, landed 21 Dec 2026,
+Andy's order): a raw file that parses as a JSON list containing
+a non-dict item (a stray string in a messy model output) crashed
+the whole scoring run — here with a TypeError at the _axis_pass
+assignment, in cert-board/board_score.py with an AttributeError
+inside filing_problems. Such an axis/file is now scored as
+parse_failed, the rig's existing recorded status for unusable
+raws. The guard sits in score_run, on this side of v3's
+load_findings (imported unchanged). No recorded set contains a
+non-dict filing (every recorded run completed), and the gate
+re-run + board comparison at landing show no figure moving.
+Full record: UPGRADE-REPORT-2026-12-21.md, hole-sweep-2 section.
+
 Regression gate (rescore-v4/gate-results.json): legacy sets and the
 30 probe repeats re-score identical to v3; round 4's rep dirs score
 in gate mode identical to their recorded v3 figures (38/38 filings
@@ -442,6 +455,18 @@ def score_run(run_dir, legacy=False):
         degenerate_n = 0
         for axis in ("standards", "spec"):
             status, found = v3.load_findings(raw_dir, task, axis)
+            if status == "ok" and not all(
+                    isinstance(x, dict) for x in found):
+                # P-09 (hole sweep 2, 21 Dec 2026): a raw file
+                # whose JSON list contains a non-dict item (a stray
+                # string in a messy model output) is a parse failure
+                # of that axis, not a TypeError crash of the whole
+                # run at the _axis_pass assignment below.
+                # load_findings itself is v3's, imported unchanged;
+                # the guard sits on this side of it. The cert-board
+                # half is in cert-board/board_score.py.
+                status = "parse_failed"
+                found = []
             statuses[axis] = status
             if status == "parse_failed":
                 parse_failures += 1
