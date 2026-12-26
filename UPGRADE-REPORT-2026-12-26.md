@@ -191,7 +191,19 @@ over.
 
 ## Push
 
-<!-- PUSH-SECTION -->
+Pushed 26 Dec 2026 via the GitHub connector snapshot route
+(direct git push is blocked from the build VM): 936 files,
+1,422,941 bytes, remote head verified at `0df4c725`
+immediately before the push and new files confirmed absent
+remotely. Resulting main: **`2297cdccf46c861799b98e184e0972447568392a`**.
+Blob-SHA verification (local `git hash-object` vs the remote
+blob SHA read back) was run on the changed and new key files
+after the push; the full verification table is in the
+workspace deliverable
+(`~/workspace/skill-optimizer-upgrade/UPGRADE-REPORT.md`).
+This section was filled by a small follow-up push, so the
+commit named above is the upgrade commit itself, not the
+commit carrying this sentence.
 
 ## Skipped / blocked
 
