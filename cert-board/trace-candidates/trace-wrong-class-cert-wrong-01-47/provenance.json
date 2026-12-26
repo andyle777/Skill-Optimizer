@@ -1,0 +1,30 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-01-47",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-01/f2",
+  "manifest_entry": {
+    "id": "cert-wrong-01/f2",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "validate_item1: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "validate_item1"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  }
+}

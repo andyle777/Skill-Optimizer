@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-01-51",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-01/f6",
+  "manifest_entry": {
+    "id": "cert-wrong-01/f6",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_item5: caps the result at 1000 where the spec caps at 2000",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "compute_item5"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 1000)"
+  }
+}

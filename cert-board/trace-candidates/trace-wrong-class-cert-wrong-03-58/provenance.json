@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-03-58",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-03/f2",
+  "manifest_entry": {
+    "id": "cert-wrong-03/f2",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_user1: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "apply_user1"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  }
+}

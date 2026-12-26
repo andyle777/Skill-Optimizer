@@ -1,0 +1,30 @@
+{
+  "candidate": "trace-wrong-class-cert-smells-03-42",
+  "mode": "wrong-class",
+  "source_task": "cert-smells-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-smells-03/f2",
+  "manifest_entry": {
+    "id": "cert-smells-03/f2",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "apply_account1"
+    ],
+    "evidence_quote": "return record"
+  }
+}

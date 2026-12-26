@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-missed-cert-smells-03-28",
+  "mode": "missed",
+  "source_task": "cert-smells-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 3,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-smells-03/f4",
+  "manifest_entry": {
+    "id": "cert-smells-03/f4",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "compute_account3"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  }
+}

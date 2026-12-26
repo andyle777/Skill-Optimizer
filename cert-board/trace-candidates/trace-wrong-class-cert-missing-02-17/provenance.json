@@ -1,0 +1,26 @@
+{
+  "candidate": "trace-wrong-class-cert-missing-02-17",
+  "mode": "wrong-class",
+  "source_task": "cert-missing-02",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-missing-02/f4",
+  "manifest_entry": {
+    "id": "cert-missing-02/f4",
+    "task": "cert-missing-02",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function filter_parcel3",
+    "file": "src/cart2.py",
+    "keywords_all": [
+      "filter_parcel3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `filter_parcel3(record)`: process one parcel record and return the result."
+  }
+}

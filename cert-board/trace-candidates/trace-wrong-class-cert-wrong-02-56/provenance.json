@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-02-56",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-02",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-02/f6",
+  "manifest_entry": {
+    "id": "cert-wrong-02/f6",
+    "task": "cert-wrong-02",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_record5: uses >= 50 where the spec requires strictly over 50",
+    "file": "src/report16.py",
+    "keywords_all": [
+      "render_record5"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 50"
+  }
+}

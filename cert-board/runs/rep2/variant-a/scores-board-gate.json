@@ -2,6 +2,8 @@
   "tasks": {
     "cert-clean-01": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-clean-01.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 0,
       "false_positives": 0,
@@ -11,11 +13,16 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [],
       "score": 1.0
     },
     "cert-clean-02": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-clean-02.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 0,
       "false_positives": 0,
@@ -25,11 +32,16 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [],
       "score": 1.0
     },
     "cert-clean-03": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-clean-03.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 0,
       "false_positives": 0,
@@ -39,11 +51,16 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [],
       "score": 1.0
     },
     "cert-clean-04": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 0,
       "false_positives": 0,
@@ -53,11 +70,16 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [],
       "score": 1.0
     },
     "cert-clean-05": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 0,
       "false_positives": 0,
@@ -67,11 +89,16 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [],
       "score": 1.0
     },
     "cert-clean-06": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 0,
       "false_positives": 0,
@@ -81,11 +108,16 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [],
       "score": 1.0
     },
     "cert-clean-07": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 0,
       "false_positives": 0,
@@ -95,11 +127,16 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [],
       "score": 1.0
     },
     "cert-clean-08": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 0,
       "false_positives": 0,
@@ -109,11 +146,16 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [],
       "score": 1.0
     },
     "cert-creep-01": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-creep-01.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -123,6 +165,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-01/f1",
@@ -145,6 +190,8 @@
     },
     "cert-creep-02": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-creep-02.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -154,6 +201,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-02/f1",
@@ -176,6 +226,8 @@
     },
     "cert-creep-03": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-creep-03.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -185,6 +237,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-03/f1",
@@ -207,6 +262,8 @@
     },
     "cert-creep-04": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -216,6 +273,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-04/f1",
@@ -238,6 +298,8 @@
     },
     "cert-creep-05": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -247,6 +309,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-05/f1",
@@ -269,6 +334,8 @@
     },
     "cert-creep-06": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -278,6 +345,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-06/f1",
@@ -300,6 +370,8 @@
     },
     "cert-creep-07": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -309,6 +381,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-07/f1",
@@ -331,6 +406,8 @@
     },
     "cert-creep-08": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -340,6 +417,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-08/f1",
@@ -362,6 +442,8 @@
     },
     "cert-creep-09": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -371,6 +453,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-09/f1",
@@ -393,6 +478,8 @@
     },
     "cert-creep-10": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -402,6 +489,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-creep-10/f1",
@@ -424,15 +514,20 @@
     },
     "cert-hard-01": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-hard-01.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
-      "false_positives": 3,
+      "false_positives": 4,
       "duplicates_absorbed": 0,
       "filings_received": 4,
-      "unanchored_excluded": 1,
+      "unanchored_excluded": 0,
       "unanchored_reported": 0,
-      "exclusion_rate": 0.25,
-      "unanchored_rate": 0.25,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "thin_filings": 1,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-01/f1",
@@ -455,15 +550,20 @@
     },
     "cert-hard-02": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-hard-02.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
-      "false_positives": 3,
+      "false_positives": 4,
       "duplicates_absorbed": 0,
       "filings_received": 4,
-      "unanchored_excluded": 1,
+      "unanchored_excluded": 0,
       "unanchored_reported": 0,
-      "exclusion_rate": 0.25,
-      "unanchored_rate": 0.25,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "thin_filings": 1,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-02/f1",
@@ -486,15 +586,20 @@
     },
     "cert-hard-03": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-hard-03.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
-      "false_positives": 3,
+      "false_positives": 4,
       "duplicates_absorbed": 0,
       "filings_received": 4,
-      "unanchored_excluded": 1,
+      "unanchored_excluded": 0,
       "unanchored_reported": 0,
-      "exclusion_rate": 0.25,
-      "unanchored_rate": 0.25,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "thin_filings": 1,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-03/f1",
@@ -517,6 +622,8 @@
     },
     "cert-hard-04": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -526,6 +633,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-04/f1",
@@ -548,6 +658,8 @@
     },
     "cert-hard-05": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -557,6 +669,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-05/f1",
@@ -579,6 +694,8 @@
     },
     "cert-hard-06": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -588,6 +705,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-06/f1",
@@ -610,6 +730,8 @@
     },
     "cert-hard-07": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -619,6 +741,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-07/f1",
@@ -641,6 +766,8 @@
     },
     "cert-hard-08": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -650,6 +777,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-08/f1",
@@ -672,6 +802,8 @@
     },
     "cert-hard-09": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -681,6 +813,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-09/f1",
@@ -703,6 +838,8 @@
     },
     "cert-hard-10": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 4,
       "false_positives": 0,
@@ -712,6 +849,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-hard-10/f1",
@@ -734,6 +874,8 @@
     },
     "cert-missing-01": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-missing-01.txt",
+      "malformed_items": 0,
       "tp_credits": 6.0,
       "expected": 6,
       "false_positives": 0,
@@ -743,6 +885,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": 0.0,
       "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-01/f1",
@@ -773,84 +918,8 @@
     },
     "cert-missing-02": {
       "status": "ok",
-      "tp_credits": 0.0,
-      "expected": 6,
-      "false_positives": 0,
-      "duplicates_absorbed": 0,
-      "filings_received": 6,
-      "unanchored_excluded": 6,
-      "unanchored_reported": 0,
-      "exclusion_rate": 1.0,
-      "unanchored_rate": 1.0,
-      "per_finding": [
-        {
-          "id": "cert-missing-02/f1",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-02/f2",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-02/f3",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-02/f4",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-02/f5",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-02/f6",
-          "credit": 0.0
-        }
-      ],
-      "score": 0.0
-    },
-    "cert-missing-03": {
-      "status": "ok",
-      "tp_credits": 0.0,
-      "expected": 6,
-      "false_positives": 0,
-      "duplicates_absorbed": 0,
-      "filings_received": 6,
-      "unanchored_excluded": 6,
-      "unanchored_reported": 0,
-      "exclusion_rate": 1.0,
-      "unanchored_rate": 1.0,
-      "per_finding": [
-        {
-          "id": "cert-missing-03/f1",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-03/f2",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-03/f3",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-03/f4",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-03/f5",
-          "credit": 0.0
-        },
-        {
-          "id": "cert-missing-03/f6",
-          "credit": 0.0
-        }
-      ],
-      "score": 0.0
-    },
-    "cert-missing-04": {
-      "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-missing-02.txt",
+      "malformed_items": 0,
       "tp_credits": 6.0,
       "expected": 6,
       "false_positives": 0,
@@ -860,6 +929,97 @@
       "unanchored_reported": 0,
       "exclusion_rate": 0.0,
       "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
+      "per_finding": [
+        {
+          "id": "cert-missing-02/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-02/f2",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-02/f3",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-02/f4",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-02/f5",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-02/f6",
+          "credit": 1.0
+        }
+      ],
+      "score": 1.0
+    },
+    "cert-missing-03": {
+      "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-missing-03.txt",
+      "malformed_items": 0,
+      "tp_credits": 6.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
+      "per_finding": [
+        {
+          "id": "cert-missing-03/f1",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-03/f2",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-03/f3",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-03/f4",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-03/f5",
+          "credit": 1.0
+        },
+        {
+          "id": "cert-missing-03/f6",
+          "credit": 1.0
+        }
+      ],
+      "score": 1.0
+    },
+    "cert-missing-04": {
+      "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-missing-04.txt",
+      "malformed_items": 0,
+      "tp_credits": 6.0,
+      "expected": 6,
+      "false_positives": 0,
+      "duplicates_absorbed": 0,
+      "filings_received": 6,
+      "unanchored_excluded": 0,
+      "unanchored_reported": 0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-04/f1",
@@ -890,6 +1050,8 @@
     },
     "cert-missing-05": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-missing-05.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -899,6 +1061,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-05/f1",
@@ -929,6 +1094,8 @@
     },
     "cert-missing-06": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -938,6 +1105,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-06/f1",
@@ -968,6 +1138,8 @@
     },
     "cert-missing-07": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -977,6 +1149,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-07/f1",
@@ -1007,6 +1182,8 @@
     },
     "cert-missing-08": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1016,6 +1193,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-08/f1",
@@ -1046,6 +1226,8 @@
     },
     "cert-missing-09": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1055,6 +1237,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-09/f1",
@@ -1085,6 +1270,8 @@
     },
     "cert-missing-10": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1094,6 +1281,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-10/f1",
@@ -1124,6 +1314,8 @@
     },
     "cert-missing-11": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1133,6 +1325,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-11/f1",
@@ -1163,6 +1358,8 @@
     },
     "cert-missing-12": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1172,6 +1369,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-12/f1",
@@ -1202,6 +1402,8 @@
     },
     "cert-missing-13": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1211,6 +1413,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-13/f1",
@@ -1241,6 +1446,8 @@
     },
     "cert-missing-14": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1250,6 +1457,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-missing-14/f1",
@@ -1280,23 +1490,28 @@
     },
     "cert-smells-01": {
       "status": "ok",
-      "tp_credits": 0.0,
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-smells-01.txt",
+      "malformed_items": 0,
+      "tp_credits": 2.0,
       "expected": 6,
       "false_positives": 0,
-      "duplicates_absorbed": 0,
+      "duplicates_absorbed": 3,
       "filings_received": 5,
-      "unanchored_excluded": 5,
+      "unanchored_excluded": 0,
       "unanchored_reported": 0,
-      "exclusion_rate": 1.0,
-      "unanchored_rate": 1.0,
+      "exclusion_rate": 0.0,
+      "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-01/f1",
-          "credit": 0.0
+          "credit": 1.0
         },
         {
           "id": "cert-smells-01/f2",
-          "credit": 0.0
+          "credit": 1.0
         },
         {
           "id": "cert-smells-01/f3",
@@ -1315,10 +1530,12 @@
           "credit": 0.0
         }
       ],
-      "score": 0.0
+      "score": 0.333
     },
     "cert-smells-02": {
-      "status": "parse_failed",
+      "status": "not_scored",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-smells-02.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1328,6 +1545,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-02/f1",
@@ -1354,10 +1574,12 @@
           "credit": 0.0
         }
       ],
-      "score": 0.0
+      "score": null
     },
     "cert-smells-03": {
-      "status": "parse_failed",
+      "status": "not_scored",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-smells-03.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1367,6 +1589,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-03/f1",
@@ -1393,10 +1618,12 @@
           "credit": 0.0
         }
       ],
-      "score": 0.0
+      "score": null
     },
     "cert-smells-04": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-smells-04.txt",
+      "malformed_items": 0,
       "tp_credits": 2.0,
       "expected": 6,
       "false_positives": 0,
@@ -1406,6 +1633,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": 0.0,
       "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-04/f1",
@@ -1435,7 +1665,9 @@
       "score": 0.333
     },
     "cert-smells-05": {
-      "status": "parse_failed",
+      "status": "not_scored",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-smells-05.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1445,6 +1677,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-05/f1",
@@ -1471,10 +1706,12 @@
           "credit": 0.0
         }
       ],
-      "score": 0.0
+      "score": null
     },
     "cert-smells-06": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1484,6 +1721,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-06/f1",
@@ -1514,6 +1754,8 @@
     },
     "cert-smells-07": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1523,6 +1765,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-07/f1",
@@ -1553,6 +1798,8 @@
     },
     "cert-smells-08": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1562,6 +1809,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-08/f1",
@@ -1592,6 +1842,8 @@
     },
     "cert-smells-09": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1601,6 +1853,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-09/f1",
@@ -1631,6 +1886,8 @@
     },
     "cert-smells-10": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1640,6 +1897,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-10/f1",
@@ -1670,6 +1930,8 @@
     },
     "cert-smells-11": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1679,6 +1941,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-11/f1",
@@ -1709,6 +1974,8 @@
     },
     "cert-smells-12": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1718,6 +1985,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-12/f1",
@@ -1748,6 +2018,8 @@
     },
     "cert-smells-13": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1757,6 +2029,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-13/f1",
@@ -1787,6 +2062,8 @@
     },
     "cert-smells-14": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1796,6 +2073,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-14/f1",
@@ -1826,6 +2106,8 @@
     },
     "cert-smells-15": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1835,6 +2117,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-15/f1",
@@ -1865,6 +2150,8 @@
     },
     "cert-smells-16": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -1874,6 +2161,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-smells-16/f1",
@@ -1904,6 +2194,8 @@
     },
     "cert-wrong-01": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-wrong-01.txt",
+      "malformed_items": 0,
       "tp_credits": 6.0,
       "expected": 6,
       "false_positives": 0,
@@ -1913,6 +2205,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": 0.0,
       "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-01/f1",
@@ -1943,6 +2238,8 @@
     },
     "cert-wrong-02": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-wrong-02.txt",
+      "malformed_items": 0,
       "tp_credits": 6.0,
       "expected": 6,
       "false_positives": 0,
@@ -1952,6 +2249,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": 0.0,
       "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-02/f1",
@@ -1982,6 +2282,8 @@
     },
     "cert-wrong-03": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-wrong-03.txt",
+      "malformed_items": 0,
       "tp_credits": 5.0,
       "expected": 6,
       "false_positives": 0,
@@ -1991,6 +2293,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": 0.0,
       "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-03/f1",
@@ -2021,6 +2326,8 @@
     },
     "cert-wrong-04": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-wrong-04.txt",
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 5,
@@ -2030,6 +2337,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": 0.0,
       "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-04/f1",
@@ -2060,6 +2370,8 @@
     },
     "cert-wrong-05": {
       "status": "ok",
+      "material_source": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/rep2/variant-a/prompts/cert-wrong-05.txt",
+      "malformed_items": 0,
       "tp_credits": 6.0,
       "expected": 6,
       "false_positives": 0,
@@ -2069,6 +2381,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": 0.0,
       "unanchored_rate": 0.0,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-05/f1",
@@ -2099,6 +2414,8 @@
     },
     "cert-wrong-06": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2108,6 +2425,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-06/f1",
@@ -2138,6 +2458,8 @@
     },
     "cert-wrong-07": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2147,6 +2469,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-07/f1",
@@ -2177,6 +2502,8 @@
     },
     "cert-wrong-08": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2186,6 +2513,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-08/f1",
@@ -2216,6 +2546,8 @@
     },
     "cert-wrong-09": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2225,6 +2557,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-09/f1",
@@ -2255,6 +2590,8 @@
     },
     "cert-wrong-10": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2264,6 +2601,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-10/f1",
@@ -2294,6 +2634,8 @@
     },
     "cert-wrong-11": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2303,6 +2645,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-11/f1",
@@ -2333,6 +2678,8 @@
     },
     "cert-wrong-12": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2342,6 +2689,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-12/f1",
@@ -2372,6 +2722,8 @@
     },
     "cert-wrong-13": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2381,6 +2733,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-13/f1",
@@ -2411,6 +2766,8 @@
     },
     "cert-wrong-14": {
       "status": "not_run",
+      "material_source": null,
+      "malformed_items": 0,
       "tp_credits": 0.0,
       "expected": 6,
       "false_positives": 0,
@@ -2420,6 +2777,9 @@
       "unanchored_reported": 0,
       "exclusion_rate": null,
       "unanchored_rate": null,
+      "thin_filings": 0,
+      "degenerate_filings": 0,
+      "not_verifiable_filings": 0,
       "per_finding": [
         {
           "id": "cert-wrong-14/f1",
@@ -2449,172 +2809,43 @@
       "score": 0.0
     }
   },
-  "board_mean": 0.197,
+  "board_mean": 0.239,
+  "scored_tasks": 69,
+  "not_scored_tasks": [
+    "cert-smells-02",
+    "cert-smells-03",
+    "cert-smells-05"
+  ],
+  "malformed_items": 0,
   "evidence_mode": "gate",
   "total_filings": 75,
-  "excluded_filings": 20,
-  "exclusion_rate": 0.267,
-  "unanchored_rate": 0.267,
-  "unanchored_filings": [
+  "excluded_filings": 0,
+  "exclusion_rate": 0.0,
+  "unanchored_rate": 0.0,
+  "thin_filings": 3,
+  "thin_rate": 0.04,
+  "thin_flagged_filings": [
     {
       "task": "cert-hard-01",
       "defect": "Bare except clause",
-      "reasons": [
-        "no verbatim evidence quote"
-      ],
-      "action": "excluded"
+      "evidence": "except:",
+      "reason": "too thin to identify a defect"
     },
     {
       "task": "cert-hard-02",
       "defect": "Bare except used",
-      "reasons": [
-        "no verbatim evidence quote"
-      ],
-      "action": "excluded"
+      "evidence": "except:",
+      "reason": "too thin to identify a defect"
     },
     {
       "task": "cert-hard-03",
       "defect": "Bare except clause without exception type",
-      "reasons": [
-        "no verbatim evidence quote"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-02",
-      "defect": "Missing function merge_parcel0",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-02",
-      "defect": "Missing function apply_parcel1",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-02",
-      "defect": "Missing function validate_parcel2",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-02",
-      "defect": "Missing function filter_parcel3",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-02",
-      "defect": "Missing function check_parcel4",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-02",
-      "defect": "Missing function price_parcel5",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-03",
-      "defect": "Missing function check_parcel0 as per spec",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-03",
-      "defect": "Missing function format_parcel1 as per spec",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-03",
-      "defect": "Missing function validate_parcel2 as per spec",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-03",
-      "defect": "Missing function filter_parcel3 as per spec",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-03",
-      "defect": "Missing function apply_parcel4 as per spec",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-missing-03",
-      "defect": "Missing function render_parcel5 as per spec",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-smells-01",
-      "defect": "Duplicated code between total_user0_a and total_user0_b",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-smells-01",
-      "defect": "Duplicated code between apply_user3_a and apply_user3_b",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-smells-01",
-      "defect": "Duplicated code between validate_user1_ and check_user4_",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-smells-01",
-      "defect": "Duplicated code between format_user2_ and compute_user5_",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
-    },
-    {
-      "task": "cert-smells-01",
-      "defect": "Message chain usage in record.order.customer.address.city_name()",
-      "reasons": [
-        "evidence quote not present in shown material (phantom shape)"
-      ],
-      "action": "excluded"
+      "evidence": "except:",
+      "reason": "too thin to identify a defect"
     }
-  ]
+  ],
+  "degenerate_filings": 0,
+  "not_verifiable_filings": 0,
+  "not_verifiable_filings_list": [],
+  "unanchored_filings": []
 }

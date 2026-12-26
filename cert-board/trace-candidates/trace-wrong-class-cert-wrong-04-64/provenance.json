@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-04-64",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-04",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-04/f2",
+  "manifest_entry": {
+    "id": "cert-wrong-04/f2",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_parcel1: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "check_parcel1"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  }
+}

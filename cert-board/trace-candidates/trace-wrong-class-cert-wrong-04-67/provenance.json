@@ -1,0 +1,30 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-04-67",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-04",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-04/f5",
+  "manifest_entry": {
+    "id": "cert-wrong-04/f5",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_parcel4: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "filter_parcel4"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  }
+}

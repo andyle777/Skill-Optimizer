@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-01-50",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-01/f5",
+  "manifest_entry": {
+    "id": "cert-wrong-01/f5",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "check_item4: applies the discount after tax where the spec requires discount before tax",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "check_item4"
+    ],
+    "keywords_any": [
+      "discount",
+      "tax",
+      "before",
+      "after",
+      "order"
+    ],
+    "evidence_quote": "return (price + tax) * (1 - discount)"
+  }
+}

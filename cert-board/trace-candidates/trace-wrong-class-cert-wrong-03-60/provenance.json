@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-03-60",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-03/f4",
+  "manifest_entry": {
+    "id": "cert-wrong-03/f4",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_user3: caps the result at 200 where the spec caps at 400",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "compute_user3"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 200)"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-hard-01-02",
+  "mode": "wrong-class",
+  "source_task": "cert-hard-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 3,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-01/f2",
+  "manifest_entry": {
+    "id": "cert-hard-01/f2",
+    "task": "cert-hard-01",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/planner55.py",
+    "keywords_all": [
+      "validate_invoice1"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  }
+}

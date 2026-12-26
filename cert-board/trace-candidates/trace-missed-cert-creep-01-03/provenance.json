@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-missed-cert-creep-01-03",
+  "mode": "missed",
+  "source_task": "cert-creep-01",
+  "traces": [
+    "runs/rep2/variant-a",
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 4,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-creep-01/f3",
+  "manifest_entry": {
+    "id": "cert-creep-01/f3",
+    "task": "cert-creep-01",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_invoice2)",
+    "file": "src/queue29.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "cache",
+      "_cache",
+      "caching",
+      "extra_invoice2"
+    ],
+    "evidence_quote": "return _CACHE[key]"
+  }
+}

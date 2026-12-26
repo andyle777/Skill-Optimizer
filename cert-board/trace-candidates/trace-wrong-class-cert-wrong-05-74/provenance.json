@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-05-74",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-05",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-05/f6",
+  "manifest_entry": {
+    "id": "cert-wrong-05/f6",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "price_invoice5: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "price_invoice5"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  }
+}

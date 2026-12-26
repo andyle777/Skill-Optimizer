@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-01-48",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-01/f3",
+  "manifest_entry": {
+    "id": "cert-wrong-01/f3",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_item2: raises ValueError where the spec requires KeyError",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "format_item2"
+    ],
+    "keywords_any": [
+      "keyerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  }
+}

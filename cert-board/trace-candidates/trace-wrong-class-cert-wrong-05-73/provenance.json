@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-05-73",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-05",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-05/f5",
+  "manifest_entry": {
+    "id": "cert-wrong-05/f5",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_invoice4: raises ValueError where the spec requires TypeError",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "merge_invoice4"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  }
+}

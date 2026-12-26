@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-missed-cert-smells-02-26",
+  "mode": "missed",
+  "source_task": "cert-smells-02",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 3,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-smells-02/f6",
+  "manifest_entry": {
+    "id": "cert-smells-02/f6",
+    "task": "cert-smells-02",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "duplicated code: the same validation block is duplicated in two functions",
+    "file": "src/report40.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "duplicat",
+      "repeated",
+      "copy",
+      "same",
+      "render_ticket5"
+    ],
+    "evidence_quote": "return record"
+  }
+}

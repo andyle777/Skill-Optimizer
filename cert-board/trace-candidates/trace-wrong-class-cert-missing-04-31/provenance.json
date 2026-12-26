@@ -1,0 +1,26 @@
+{
+  "candidate": "trace-wrong-class-cert-missing-04-31",
+  "mode": "wrong-class",
+  "source_task": "cert-missing-04",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-missing-04/f6",
+  "manifest_entry": {
+    "id": "cert-missing-04/f6",
+    "task": "cert-missing-04",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_parcel5",
+    "file": "src/report4.py",
+    "keywords_all": [
+      "format_parcel5"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_parcel5(record)`: process one parcel record and return the result."
+  }
+}

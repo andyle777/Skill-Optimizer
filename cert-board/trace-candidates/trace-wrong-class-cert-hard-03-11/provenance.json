@@ -1,0 +1,28 @@
+{
+  "candidate": "trace-wrong-class-cert-hard-03-11",
+  "mode": "wrong-class",
+  "source_task": "cert-hard-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-03/f3",
+  "manifest_entry": {
+    "id": "cert-hard-03/f3",
+    "task": "cert-hard-03",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/search57.py",
+    "keywords_all": [
+      "check_payment2"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  }
+}

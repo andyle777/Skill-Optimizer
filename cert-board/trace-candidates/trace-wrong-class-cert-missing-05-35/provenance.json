@@ -1,0 +1,26 @@
+{
+  "candidate": "trace-wrong-class-cert-missing-05-35",
+  "mode": "wrong-class",
+  "source_task": "cert-missing-05",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-missing-05/f4",
+  "manifest_entry": {
+    "id": "cert-missing-05/f4",
+    "task": "cert-missing-05",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function total_ticket3",
+    "file": "src/queue5.py",
+    "keywords_all": [
+      "total_ticket3"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `total_ticket3(record)`: process one ticket record and return the result."
+  }
+}

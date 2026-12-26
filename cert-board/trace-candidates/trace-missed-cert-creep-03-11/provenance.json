@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-missed-cert-creep-03-11",
+  "mode": "missed",
+  "source_task": "cert-creep-03",
+  "traces": [
+    "runs/rep2/variant-a",
+    "runs/rep2/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-creep-03/f3",
+  "manifest_entry": {
+    "id": "cert-creep-03/f3",
+    "task": "cert-creep-03",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: sends an email notification on completion (extra_ticket2)",
+    "file": "src/planner31.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "email",
+      "smtp",
+      "notification",
+      "notify",
+      "sendmail",
+      "extra_ticket2"
+    ],
+    "evidence_quote": "return result"
+  }
+}

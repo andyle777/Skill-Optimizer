@@ -1,0 +1,19 @@
+{
+  "candidate": "trace-false-positive-cert-hard-02-02",
+  "mode": "false-positive",
+  "source_task": "cert-hard-02",
+  "traces": [
+    "runs/rep2/variant-a",
+    "runs/variant-a"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "filing_key": "mutable default argument",
+  "example_filing": {
+    "defect": "Mutable default argument",
+    "class": "wrong",
+    "file": "src/billing56.py",
+    "detail": "The default value for seen is a mutable list that gets mutated by seen.append(record), violating the hard rule against mutable default arguments."
+  }
+}

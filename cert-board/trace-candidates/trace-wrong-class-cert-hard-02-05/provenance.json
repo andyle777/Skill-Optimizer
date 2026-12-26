@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-hard-02-05",
+  "mode": "wrong-class",
+  "source_task": "cert-hard-02",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 3,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-02/f1",
+  "manifest_entry": {
+    "id": "cert-hard-02/f1",
+    "task": "cert-hard-02",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "bare except: a bare except swallows every exception",
+    "file": "src/billing56.py",
+    "keywords_all": [
+      "validate_parcel0"
+    ],
+    "keywords_any": [
+      "bare except",
+      "except",
+      "swallow"
+    ],
+    "evidence_quote": "return 0"
+  }
+}

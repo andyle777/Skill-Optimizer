@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-03-61",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-03/f5",
+  "manifest_entry": {
+    "id": "cert-wrong-03/f5",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_user4: uses >= 1000 where the spec requires strictly over 1000",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "render_user4"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 1000"
+  }
+}

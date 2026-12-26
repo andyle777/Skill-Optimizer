@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-01-46",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-01/f1",
+  "manifest_entry": {
+    "id": "cert-wrong-01/f1",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "total_item0: uses >= 100 where the spec requires strictly over 100",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "total_item0"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 100"
+  }
+}

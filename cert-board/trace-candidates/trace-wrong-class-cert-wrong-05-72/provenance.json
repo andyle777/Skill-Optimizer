@@ -1,0 +1,30 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-05-72",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-05",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-05/f4",
+  "manifest_entry": {
+    "id": "cert-wrong-05/f4",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "filter_invoice3: rounds down (floor) where the spec requires rounding up (ceil)",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "filter_invoice3"
+    ],
+    "keywords_any": [
+      "ceil",
+      "round",
+      "floor"
+    ],
+    "evidence_quote": "return math.floor(amount)"
+  }
+}

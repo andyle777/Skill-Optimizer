@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-missed-cert-creep-02-05",
+  "mode": "missed",
+  "source_task": "cert-creep-02",
+  "traces": [
+    "runs/rep2/variant-a",
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 4,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-creep-02/f1",
+  "manifest_entry": {
+    "id": "cert-creep-02/f1",
+    "task": "cert-creep-02",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: writes an audit CSV export file (extra_parcel0)",
+    "file": "src/cache30.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "csv",
+      "export",
+      "audit",
+      "file",
+      "extra_parcel0"
+    ],
+    "evidence_quote": "return record"
+  }
+}

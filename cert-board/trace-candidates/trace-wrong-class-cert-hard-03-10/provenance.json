@@ -1,0 +1,30 @@
+{
+  "candidate": "trace-wrong-class-cert-hard-03-10",
+  "mode": "wrong-class",
+  "source_task": "cert-hard-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-03/f2",
+  "manifest_entry": {
+    "id": "cert-hard-03/f2",
+    "task": "cert-hard-03",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/search57.py",
+    "keywords_all": [
+      "apply_payment1"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  }
+}

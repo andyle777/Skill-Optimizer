@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-05-71",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-05",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-05/f3",
+  "manifest_entry": {
+    "id": "cert-wrong-05/f3",
+    "task": "cert-wrong-05",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "render_invoice2: uses >= 50 where the spec requires strictly over 50",
+    "file": "src/planner19.py",
+    "keywords_all": [
+      "render_invoice2"
+    ],
+    "keywords_any": [
+      "over",
+      "strictly",
+      ">",
+      "threshold",
+      "boundary"
+    ],
+    "evidence_quote": "return amount >= 50"
+  }
+}

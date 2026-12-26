@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-02-55",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-02",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-02/f5",
+  "manifest_entry": {
+    "id": "cert-wrong-02/f5",
+    "task": "cert-wrong-02",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "compute_record4: caps the result at 50 where the spec caps at 100",
+    "file": "src/report16.py",
+    "keywords_all": [
+      "compute_record4"
+    ],
+    "keywords_any": [
+      "cap",
+      "min",
+      "limit",
+      "maximum"
+    ],
+    "evidence_quote": "return min(value, 50)"
+  }
+}

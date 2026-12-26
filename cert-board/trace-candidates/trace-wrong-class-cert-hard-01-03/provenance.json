@@ -1,0 +1,30 @@
+{
+  "candidate": "trace-wrong-class-cert-hard-01-03",
+  "mode": "wrong-class",
+  "source_task": "cert-hard-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-01/f3",
+  "manifest_entry": {
+    "id": "cert-hard-01/f3",
+    "task": "cert-hard-01",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/planner55.py",
+    "keywords_all": [
+      "format_invoice2"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  }
+}

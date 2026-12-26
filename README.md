@@ -87,6 +87,29 @@ short version.
 - **The rejected-edit buffer** (`rejected-edit-buffer.md`) — every
   rejected, rolled-back, or deferred change, with its reason,
   standing as a required read before any new edit is proposed.
+- **Trace → eval authorship** (`cert-board/trace_eval.py`,
+  26 Dec 2026) — the board's recorded runs are censused for
+  recurring failure modes (missed findings, wrong-class filings,
+  false positives, evidence-gate exclusions), and any failure
+  that recurs in at least two distinct recorded traces authors
+  a candidate eval task in board layout: a focused re-test
+  cloned from the source fixture, with provenance. Candidates
+  are proposals — nothing enters `board/` without a human
+  decision (principle 8). First pass over the four recorded
+  traces (rep 1 + rep 2, both arms): 546 failure instances
+  censused, 122 candidates authored.
+- **The sealed held-out regression gate**
+  (`cert-board/heldout_gate.py`, 26 Dec 2026) — a deterministic,
+  stratified third of the board (27 of 72 tasks) is sealed by
+  per-task fixture fingerprints, with its margins pre-declared
+  in the seal (no mean regression; no single task past the
+  ±0.5-credit floor). `analyze.py` gate-checks its paired arms
+  against the seal automatically; a tampered fixture breaks the
+  seal and the gate refuses rather than runs. First verdicts on
+  the recorded pairs: ADOPT on both reps (gate-mode held-out
+  mean diff +0.103 rep 1, +0.093 rep 2). The gate is a
+  regression guard, not a certification — every verdict states
+  its N-limit on its face.
 
 **Final confirmation:** two consecutive full-regime rounds
 (rounds 4 and 5, reports included) reproduced the same result —
@@ -115,7 +138,20 @@ passes per round, per-task scores identical between the rounds.
   anchored brief without reaching significance (+0.087, 95% CI
   [−0.035, +0.206], p = 0.142). The unscored remainder awaits
   reviewer budget (Groq free-tier daily caps); certification-grade
-  resolution is not claimed.
+  resolution is not claimed. Re-measured 26 Dec 2026 with the
+  current scorer: the paired figures reproduce exactly
+  (+0.0868, [−0.035, +0.206], p = 0.142 legacy; +0.3871,
+  p = 0.0002 gate) — the trace→eval and held-out-gate upgrade
+  of that date changed no scorer behaviour and moved no
+  recorded number.
+- **Trace-derived candidates are unadopted proposals.** The 122
+  candidate tasks under `cert-board/trace-candidates/` were
+  authored from recorded failures, not hand-verified as board
+  material; a stratified sample was live re-tested under the
+  anchored brief (results in `UPGRADE-REPORT-2026-12-26.md`),
+  but no candidate has entered the board, and scores on
+  narrowed candidates are not comparable to scores on their
+  source tasks.
 - **Transfer is untested.** Results are for one skill, one board,
   and the routes exercised. Nothing here claims the numbers carry
   to other skills or other models.

@@ -1,0 +1,33 @@
+{
+  "candidate": "trace-missed-cert-smells-03-30",
+  "mode": "missed",
+  "source_task": "cert-smells-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 3,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-smells-03/f6",
+  "manifest_entry": {
+    "id": "cert-smells-03/f6",
+    "task": "cert-smells-03",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/queue41.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  }
+}

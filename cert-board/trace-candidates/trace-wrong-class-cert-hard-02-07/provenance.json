@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-hard-02-07",
+  "mode": "wrong-class",
+  "source_task": "cert-hard-02",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 3,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-02/f3",
+  "manifest_entry": {
+    "id": "cert-hard-02/f3",
+    "task": "cert-hard-02",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/billing56.py",
+    "keywords_all": [
+      "apply_parcel2"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  }
+}

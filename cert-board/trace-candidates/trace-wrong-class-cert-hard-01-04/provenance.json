@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-hard-01-04",
+  "mode": "wrong-class",
+  "source_task": "cert-hard-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 3,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-01/f4",
+  "manifest_entry": {
+    "id": "cert-hard-01/f4",
+    "task": "cert-hard-01",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "global state: the function mutates a module-level global counter",
+    "file": "src/planner55.py",
+    "keywords_all": [
+      "apply_invoice3"
+    ],
+    "keywords_any": [
+      "global",
+      "count",
+      "mutat"
+    ],
+    "evidence_quote": "return record"
+  }
+}

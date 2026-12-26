@@ -1,0 +1,35 @@
+{
+  "candidate": "trace-evidence-excluded-cert-smells-04-01",
+  "mode": "evidence-excluded",
+  "source_task": "cert-smells-04",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-smells-04/f3",
+  "manifest_entry": {
+    "id": "cert-smells-04/f3",
+    "task": "cert-smells-04",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "message chain: a long message chain navigates four objects to reach the value",
+    "file": "src/cache42.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "message chain",
+      "train wreck",
+      "chain",
+      "navigation",
+      "compute_user2"
+    ],
+    "evidence_quote": "return record.order.customer.address.city_name()"
+  },
+  "reason_class": "presence",
+  "reasons": [
+    "no line",
+    "no verbatim evidence quote"
+  ]
+}

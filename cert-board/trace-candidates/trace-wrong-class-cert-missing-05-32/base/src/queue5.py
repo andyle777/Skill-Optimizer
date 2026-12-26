@@ -1,0 +1,1 @@
+"""Module queue5."""

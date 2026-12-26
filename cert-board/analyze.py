@@ -152,6 +152,20 @@ def main():
                                 for k, v in sorted(per_slice.items())},
         "per_slice_legacy_mode": per_slice_legacy(scores, paired),
     }
+    # Held-out regression gate (26 Dec 2026, heldout_gate.py):
+    # when a seal exists, the paired arms are gate-checked on
+    # the sealed subset (baseline = variant-b, candidate =
+    # variant-a) and the verdict rides along in the analysis.
+    # A broken seal or a gate error attaches its verdict; the
+    # analysis itself is never blocked.
+    try:
+        import heldout_gate
+        if heldout_gate.DEFAULT_MANIFEST.is_file():
+            out["heldout_gate"] = heldout_gate.evaluate(
+                RUNS / "variant-b", RUNS / "variant-a")
+    except Exception as exc:  # gate machinery, not data
+        out["heldout_gate"] = {"verdict": "ERROR",
+                               "reason": f"{type(exc).__name__}: {exc}"}
     (RUNS / "analysis.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
     return 0

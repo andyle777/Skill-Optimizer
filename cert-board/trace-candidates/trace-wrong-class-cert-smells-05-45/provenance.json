@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-smells-05-45",
+  "mode": "wrong-class",
+  "source_task": "cert-smells-05",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-smells-05/f1",
+  "manifest_entry": {
+    "id": "cert-smells-05/f1",
+    "task": "cert-smells-05",
+    "axis": "standards",
+    "class": "judgement",
+    "defect": "mysterious name: variables named d and x2 carry the whole computation",
+    "file": "src/planner43.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "mysterious",
+      "name",
+      "unclear",
+      "meaningless",
+      "opaque",
+      "d",
+      "x2"
+    ],
+    "evidence_quote": "return x2"
+  }
+}

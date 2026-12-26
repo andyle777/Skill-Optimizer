@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-03-57",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-03/f1",
+  "manifest_entry": {
+    "id": "cert-wrong-03/f1",
+    "task": "cert-wrong-03",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "format_user0: raises ValueError where the spec requires LookupError",
+    "file": "src/queue17.py",
+    "keywords_all": [
+      "format_user0"
+    ],
+    "keywords_any": [
+      "lookuperror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  }
+}

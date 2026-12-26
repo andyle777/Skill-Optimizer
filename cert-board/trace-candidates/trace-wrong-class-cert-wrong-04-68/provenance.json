@@ -1,0 +1,31 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-04-68",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-04",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-04/f6",
+  "manifest_entry": {
+    "id": "cert-wrong-04/f6",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "merge_parcel5: raises ValueError where the spec requires TypeError",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "merge_parcel5"
+    ],
+    "keywords_any": [
+      "typeerror",
+      "valueerror",
+      "exception",
+      "error"
+    ],
+    "evidence_quote": "raise ValueError('invalid record')"
+  }
+}

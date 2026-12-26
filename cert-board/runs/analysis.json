@@ -3,7 +3,7 @@
   "dropped_from_pairing": [],
   "planted_findings_in_paired_tasks": 114,
   "board_mean_gate": {
-    "a": 0.19,
+    "a": 0.242,
     "b": 0.111
   },
   "board_mean_legacy": {
@@ -11,7 +11,7 @@
     "b": 0.218
   },
   "scored_subset_mean_gate": {
-    "a": 0.361,
+    "a": 0.517,
     "b": 0.125
   },
   "scored_subset_mean_legacy": {
@@ -19,25 +19,25 @@
     "b": 0.444
   },
   "exclusion_rate_gate": {
-    "a": 0.281,
+    "a": 0.0,
     "b": 1.0
   },
   "unanchored_rate_legacy": {
-    "a": 0.281,
+    "a": 0.0,
     "b": 1.0
   },
   "paired_diff_gate": {
-    "mean_diff": 0.2361,
+    "mean_diff": 0.3924,
     "ci95": [
-      0.0973,
-      0.3958
+      0.2309,
+      0.5608
     ],
-    "half_width": 0.1493,
+    "half_width": 0.1649,
     "wilcoxon": {
-      "n_nonzero": 10,
-      "w_plus": 55.0,
-      "z": 2.803,
-      "p_two_sided": 0.0051
+      "n_nonzero": 17,
+      "w_plus": 153.0,
+      "z": 3.621,
+      "p_two_sided": 0.0003
     }
   },
   "paired_diff_legacy": {
@@ -56,9 +56,9 @@
   },
   "retention_gate_mode": {
     "both_full": 0,
-    "a_only": 38,
+    "a_only": 60,
     "b_only": 0,
-    "partial_or_none": 76
+    "partial_or_none": 54
   },
   "per_slice_gate_mode": {
     "cert-clean": {
@@ -68,22 +68,22 @@
     },
     "cert-creep": {
       "findings": 12,
-      "a_mean_credit": 0.0,
+      "a_mean_credit": 0.333,
       "b_mean_credit": 0.0
     },
     "cert-hard": {
       "findings": 12,
-      "a_mean_credit": 0.167,
+      "a_mean_credit": 0.333,
       "b_mean_credit": 0.0
     },
     "cert-missing": {
       "findings": 30,
-      "a_mean_credit": 0.233,
+      "a_mean_credit": 0.667,
       "b_mean_credit": 0.0
     },
     "cert-smells": {
       "findings": 30,
-      "a_mean_credit": 0.2,
+      "a_mean_credit": 0.267,
       "b_mean_credit": 0.0
     },
     "cert-wrong": {
@@ -123,6 +123,247 @@
       "a_mean_credit": 0.7,
       "b_mean_credit": 0.483
     }
+  },
+  "heldout_gate": {
+    "verdict": "ADOPT",
+    "reasons": [],
+    "mean_diff_gate": 0.1034,
+    "mean_diff_legacy": 0.017,
+    "worst_task": {
+      "task": "cert-clean-03",
+      "baseline_gate": 1.0,
+      "candidate_gate": 1.0,
+      "diff_gate": 0.0,
+      "baseline_legacy": 1.0,
+      "candidate_legacy": 1.0
+    },
+    "paired": [
+      {
+        "task": "cert-clean-03",
+        "baseline_gate": 1.0,
+        "candidate_gate": 1.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 1.0,
+        "candidate_legacy": 1.0
+      },
+      {
+        "task": "cert-clean-04",
+        "baseline_gate": 1.0,
+        "candidate_gate": 1.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 1.0,
+        "candidate_legacy": 1.0
+      },
+      {
+        "task": "cert-clean-07",
+        "baseline_gate": 1.0,
+        "candidate_gate": 1.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 1.0,
+        "candidate_legacy": 1.0
+      },
+      {
+        "task": "cert-creep-05",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-creep-06",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-creep-09",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-creep-10",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-hard-02",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.125,
+        "diff_gate": 0.125,
+        "baseline_legacy": 0.5,
+        "candidate_legacy": 0.125
+      },
+      {
+        "task": "cert-hard-06",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-hard-07",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-hard-09",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-missing-01",
+        "baseline_gate": 0.0,
+        "candidate_gate": 1.0,
+        "diff_gate": 1.0,
+        "baseline_legacy": 0.5,
+        "candidate_legacy": 1.0
+      },
+      {
+        "task": "cert-missing-05",
+        "baseline_gate": 0.0,
+        "candidate_gate": 1.0,
+        "diff_gate": 1.0,
+        "baseline_legacy": 0.5,
+        "candidate_legacy": 1.0
+      },
+      {
+        "task": "cert-missing-07",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-missing-08",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-missing-10",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-smells-02",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.167,
+        "diff_gate": 0.167,
+        "baseline_legacy": 0.083,
+        "candidate_legacy": 0.167
+      },
+      {
+        "task": "cert-smells-04",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.333,
+        "diff_gate": 0.333,
+        "baseline_legacy": 0.167,
+        "candidate_legacy": 0.333
+      },
+      {
+        "task": "cert-smells-05",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.167,
+        "diff_gate": 0.167,
+        "baseline_legacy": 0.083,
+        "candidate_legacy": 0.167
+      },
+      {
+        "task": "cert-smells-08",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-smells-11",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-smells-12",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-wrong-05",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.5,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-wrong-06",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-wrong-11",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-wrong-12",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      },
+      {
+        "task": "cert-wrong-14",
+        "baseline_gate": 0.0,
+        "candidate_gate": 0.0,
+        "diff_gate": 0.0,
+        "baseline_legacy": 0.0,
+        "candidate_legacy": 0.0
+      }
+    ],
+    "dropped": [],
+    "margins": {
+      "mean_margin": 0.0,
+      "task_floor": 0.5,
+      "min_paired": 4
+    },
+    "n_limit": "N-limit: 27 paired held-out tasks, 128 planted findings in the full held-out subset of 27 tasks; a verdict can turn on one or two findings \u2014 this gate is a regression guard, not a certification",
+    "baseline_run": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/variant-b",
+    "candidate_run": "/home/hatch/workspace/skill-optimizer-release/cert-board/runs/variant-a"
   },
   "multi_rep": {
     "reps_available": [
@@ -220,21 +461,21 @@
       "b": 0.425
     },
     "paired_diff_gate_repavg": {
-      "mean_diff": 0.2604,
+      "mean_diff": 0.3871,
       "ci95": [
-        0.1285,
-        0.4131
+        0.2448,
+        0.5347
       ],
-      "half_width": 0.1423,
+      "half_width": 0.145,
       "wilcoxon": {
-        "n_nonzero": 12,
-        "w_plus": 78.0,
-        "z": 3.059,
-        "p_two_sided": 0.0022
+        "n_nonzero": 18,
+        "w_plus": 171.0,
+        "z": 3.724,
+        "p_two_sided": 0.0002
       }
     },
     "subset_mean_gate_repavg": {
-      "a": 0.385,
+      "a": 0.512,
       "b": 0.125
     },
     "within_task_rep_sd_legacy": {
@@ -276,18 +517,18 @@
     },
     "exclusion_rate_gate_by_rep": {
       "rep1": {
-        "a": 0.281,
+        "a": 0.0,
         "b": 1.0
       },
       "rep2": {
-        "a": 0.267,
+        "a": 0.0,
         "b": 1.0
       }
     },
     "excluded_counts_gate_by_rep": {
       "rep1": {
         "a": {
-          "excluded": 27,
+          "excluded": 0,
           "total": 96
         },
         "b": {
@@ -297,7 +538,7 @@
       },
       "rep2": {
         "a": {
-          "excluded": 20,
+          "excluded": 0,
           "total": 75
         },
         "b": {

@@ -1,0 +1,538 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "brief": "A (anchored)",
+  "sample_rule": "all evidence-excluded + all false-positive + first 12 wrong-class + first 12 missed, by candidate id",
+  "passes": [
+    {
+      "candidate": "trace-evidence-excluded-cert-smells-04-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.212455594,
+        "prompt_tokens": 667,
+        "prompt_time": 0.032698539,
+        "completion_tokens": 453,
+        "completion_time": 0.477012608,
+        "total_tokens": 1120,
+        "total_time": 0.509711147,
+        "completion_tokens_details": {
+          "reasoning_tokens": 443
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.176162782,
+        "prompt_tokens": 690,
+        "prompt_time": 0.041461437,
+        "completion_tokens": 1420,
+        "completion_time": 1.470938847,
+        "total_tokens": 2110,
+        "total_time": 1.512400284,
+        "completion_tokens_details": {
+          "reasoning_tokens": 920
+        }
+      },
+      "filings": 5
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.223621579,
+        "prompt_tokens": 690,
+        "prompt_time": 0.036389273,
+        "completion_tokens": 1398,
+        "completion_time": 1.474880541,
+        "total_tokens": 2088,
+        "total_time": 1.511269814,
+        "completion_tokens_details": {
+          "reasoning_tokens": 969
+        }
+      },
+      "filings": 5
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.002807899,
+        "prompt_tokens": 690,
+        "prompt_time": 0.037338955,
+        "completion_tokens": 1982,
+        "completion_time": 2.125185097,
+        "total_tokens": 2672,
+        "total_time": 2.162524052,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1441
+        }
+      },
+      "filings": 6
+    },
+    {
+      "candidate": "trace-false-positive-cert-hard-01-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.002919457,
+        "prompt_tokens": 455,
+        "prompt_time": 0.024074022,
+        "completion_tokens": 1026,
+        "completion_time": 1.1491305920000001,
+        "total_tokens": 1481,
+        "total_time": 1.173204614,
+        "completion_tokens_details": {
+          "reasoning_tokens": 742
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-false-positive-cert-hard-02-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.07657047,
+        "prompt_tokens": 459,
+        "prompt_time": 0.02348665,
+        "completion_tokens": 915,
+        "completion_time": 0.924296199,
+        "total_tokens": 1374,
+        "total_time": 0.947782849,
+        "completion_tokens_details": {
+          "reasoning_tokens": 550
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.144851234,
+        "prompt_tokens": 537,
+        "prompt_time": 0.033334724,
+        "completion_tokens": 293,
+        "completion_time": 0.30303715,
+        "total_tokens": 830,
+        "total_time": 0.336371874,
+        "completion_tokens_details": {
+          "reasoning_tokens": 283
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.002722414,
+        "prompt_tokens": 537,
+        "prompt_time": 0.029129004,
+        "completion_tokens": 176,
+        "completion_time": 0.185449248,
+        "total_tokens": 713,
+        "total_time": 0.214578252,
+        "completion_tokens_details": {
+          "reasoning_tokens": 166
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.219637653,
+        "prompt_tokens": 537,
+        "prompt_time": 0.028436002,
+        "completion_tokens": 131,
+        "completion_time": 0.133094897,
+        "total_tokens": 668,
+        "total_time": 0.161530899,
+        "completion_tokens_details": {
+          "reasoning_tokens": 121
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.179553703,
+        "prompt_tokens": 537,
+        "prompt_time": 0.028378385,
+        "completion_tokens": 139,
+        "completion_time": 0.142785762,
+        "total_tokens": 676,
+        "total_time": 0.171164147,
+        "completion_tokens_details": {
+          "reasoning_tokens": 129
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-05",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.07644891,
+        "prompt_tokens": 541,
+        "prompt_time": 0.0287722,
+        "completion_tokens": 184,
+        "completion_time": 0.188777484,
+        "total_tokens": 725,
+        "total_time": 0.217549684,
+        "completion_tokens_details": {
+          "reasoning_tokens": 174
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-06",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.17419539,
+        "prompt_tokens": 541,
+        "prompt_time": 0.030396855,
+        "completion_tokens": 291,
+        "completion_time": 0.299968798,
+        "total_tokens": 832,
+        "total_time": 0.330365653,
+        "completion_tokens_details": {
+          "reasoning_tokens": 281
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-07",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.00277262,
+        "prompt_tokens": 541,
+        "prompt_time": 0.016146436,
+        "completion_tokens": 384,
+        "completion_time": 0.421502554,
+        "total_tokens": 925,
+        "total_time": 0.43764899,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 374
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-08",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.17671074,
+        "prompt_tokens": 541,
+        "prompt_time": 0.028804544,
+        "completion_tokens": 601,
+        "completion_time": 0.62036531,
+        "total_tokens": 1142,
+        "total_time": 0.649169854,
+        "completion_tokens_details": {
+          "reasoning_tokens": 591
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-09",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.223243498,
+        "prompt_tokens": 537,
+        "prompt_time": 0.018666907,
+        "completion_tokens": 471,
+        "completion_time": 0.509023637,
+        "total_tokens": 1008,
+        "total_time": 0.527690544,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 461
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-10",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.002886933,
+        "prompt_tokens": 537,
+        "prompt_time": 0.015935593,
+        "completion_tokens": 297,
+        "completion_time": 0.302934296,
+        "total_tokens": 834,
+        "total_time": 0.318869889,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 287
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-11",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.16892281,
+        "prompt_tokens": 537,
+        "prompt_time": 0.041404693,
+        "completion_tokens": 159,
+        "completion_time": 0.162709864,
+        "total_tokens": 696,
+        "total_time": 0.204114557,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 149
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-12",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.14507674,
+        "prompt_tokens": 537,
+        "prompt_time": 0.028798173,
+        "completion_tokens": 354,
+        "completion_time": 0.364179057,
+        "total_tokens": 891,
+        "total_time": 0.39297723,
+        "completion_tokens_details": {
+          "reasoning_tokens": 344
+        }
+      },
+      "filings": 0
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-01",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.145386893,
+        "prompt_tokens": 455,
+        "prompt_time": 0.023753166,
+        "completion_tokens": 884,
+        "completion_time": 0.91385773,
+        "total_tokens": 1339,
+        "total_time": 0.937610896,
+        "completion_tokens_details": {
+          "reasoning_tokens": 588
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-02",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.002665812,
+        "prompt_tokens": 455,
+        "prompt_time": 0.01972706,
+        "completion_tokens": 887,
+        "completion_time": 0.939937801,
+        "total_tokens": 1342,
+        "total_time": 0.959664861,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 546
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-03",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.166349117,
+        "prompt_tokens": 455,
+        "prompt_time": 0.023244849,
+        "completion_tokens": 1119,
+        "completion_time": 1.137803158,
+        "total_tokens": 1574,
+        "total_time": 1.161048007,
+        "completion_tokens_details": {
+          "reasoning_tokens": 834
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-04",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.066085247,
+        "prompt_tokens": 455,
+        "prompt_time": 0.010972502,
+        "completion_tokens": 1164,
+        "completion_time": 1.225632326,
+        "total_tokens": 1619,
+        "total_time": 1.236604828,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 828
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-05",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.178531529,
+        "prompt_tokens": 459,
+        "prompt_time": 0.023607503,
+        "completion_tokens": 1432,
+        "completion_time": 1.5258243519999999,
+        "total_tokens": 1891,
+        "total_time": 1.549431855,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1100
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-06",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.016834706,
+        "prompt_tokens": 459,
+        "prompt_time": 0.023406304,
+        "completion_tokens": 1017,
+        "completion_time": 1.038619633,
+        "total_tokens": 1476,
+        "total_time": 1.062025937,
+        "completion_tokens_details": {
+          "reasoning_tokens": 676
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-07",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.065744008,
+        "prompt_tokens": 459,
+        "prompt_time": 0.027033753,
+        "completion_tokens": 1662,
+        "completion_time": 1.712221386,
+        "total_tokens": 2121,
+        "total_time": 1.739255139,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1313
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-08",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.136124227,
+        "prompt_tokens": 459,
+        "prompt_time": 0.027276468,
+        "completion_tokens": 1134,
+        "completion_time": 1.177622953,
+        "total_tokens": 1593,
+        "total_time": 1.204899421,
+        "completion_tokens_details": {
+          "reasoning_tokens": 847
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-09",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.199484492,
+        "prompt_tokens": 453,
+        "prompt_time": 0.023190406,
+        "completion_tokens": 1182,
+        "completion_time": 1.250152855,
+        "total_tokens": 1635,
+        "total_time": 1.273343261,
+        "completion_tokens_details": {
+          "reasoning_tokens": 884
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-10",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.06591124,
+        "prompt_tokens": 453,
+        "prompt_time": 0.026772955,
+        "completion_tokens": 1728,
+        "completion_time": 1.750463605,
+        "total_tokens": 2181,
+        "total_time": 1.77723656,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1404
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-11",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.076211322,
+        "prompt_tokens": 453,
+        "prompt_time": 0.02754637,
+        "completion_tokens": 2135,
+        "completion_time": 2.288455496,
+        "total_tokens": 2588,
+        "total_time": 2.316001866,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1829
+        }
+      },
+      "filings": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-12",
+      "status": "ok",
+      "usage": {
+        "queue_time": 0.065715369,
+        "prompt_tokens": 453,
+        "prompt_time": 0.012731483,
+        "completion_tokens": 1431,
+        "completion_time": 1.512339915,
+        "total_tokens": 1884,
+        "total_time": 1.5250713980000001,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1139
+        }
+      },
+      "filings": 4
+    }
+  ]
+}

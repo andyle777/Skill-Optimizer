@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-missed-cert-creep-02-07",
+  "mode": "missed",
+  "source_task": "cert-creep-02",
+  "traces": [
+    "runs/rep2/variant-a",
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 4,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-creep-02/f3",
+  "manifest_entry": {
+    "id": "cert-creep-02/f3",
+    "task": "cert-creep-02",
+    "axis": "spec",
+    "class": "creep",
+    "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_parcel2)",
+    "file": "src/cache30.py",
+    "keywords_all": [],
+    "keywords_any": [
+      "telemetry",
+      "urlopen",
+      "endpoint",
+      "ping",
+      "extra_parcel2"
+    ],
+    "evidence_quote": "return record"
+  }
+}

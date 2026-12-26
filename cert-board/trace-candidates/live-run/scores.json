@@ -1,0 +1,228 @@
+{
+  "results": [
+    {
+      "candidate": "trace-evidence-excluded-cert-smells-04-01",
+      "mode": "evidence-excluded",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-02",
+      "mode": "evidence-excluded",
+      "status": "ok",
+      "credit": 1.0,
+      "fps": 4
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-03",
+      "mode": "evidence-excluded",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 5
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-04",
+      "mode": "evidence-excluded",
+      "status": "ok",
+      "credit": 1.0,
+      "fps": 5
+    },
+    {
+      "candidate": "trace-false-positive-cert-hard-01-01",
+      "mode": "false-positive",
+      "status": "ok",
+      "credits": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected": 4,
+      "fps": 4,
+      "fp_recurred": true
+    },
+    {
+      "candidate": "trace-false-positive-cert-hard-02-02",
+      "mode": "false-positive",
+      "status": "ok",
+      "credits": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "expected": 4,
+      "fps": 0,
+      "fp_recurred": false
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-01",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-02",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-03",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-04",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-05",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-06",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-07",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-08",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-09",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-10",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-11",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-12",
+      "mode": "missed",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 0
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-01",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-02",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.5,
+      "fps": 3
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-03",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-04",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 1.0,
+      "fps": 3
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-05",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.5,
+      "fps": 3
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-06",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-07",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-08",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-09",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 1.0,
+      "fps": 3
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-10",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-11",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 4
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-12",
+      "mode": "wrong-class",
+      "status": "ok",
+      "credit": 0.0,
+      "fps": 4
+    }
+  ]
+}

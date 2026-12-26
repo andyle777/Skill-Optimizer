@@ -1,0 +1,26 @@
+{
+  "candidate": "trace-wrong-class-cert-missing-03-21",
+  "mode": "wrong-class",
+  "source_task": "cert-missing-03",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-missing-03/f2",
+  "manifest_entry": {
+    "id": "cert-missing-03/f2",
+    "task": "cert-missing-03",
+    "axis": "spec",
+    "class": "missing",
+    "defect": "Missing required function format_parcel1",
+    "file": "src/invoice3.py",
+    "keywords_all": [
+      "format_parcel1"
+    ],
+    "keywords_any": [],
+    "evidence_quote": "- `format_parcel1(record)`: process one parcel record and return the result."
+  }
+}

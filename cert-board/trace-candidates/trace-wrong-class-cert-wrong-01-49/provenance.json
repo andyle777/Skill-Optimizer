@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-01-49",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-01",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-01/f4",
+  "manifest_entry": {
+    "id": "cert-wrong-01/f4",
+    "task": "cert-wrong-01",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_item3: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/invoice15.py",
+    "keywords_all": [
+      "apply_item3"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "candidate": "trace-false-positive-cert-hard-01-01",
+  "mode": "false-positive",
+  "source_task": "cert-hard-01",
+  "traces": [
+    "runs/rep2/variant-a",
+    "runs/variant-a"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "filing_key": "mutable default argument",
+  "example_filing": {
+    "defect": "mutable default argument",
+    "class": "wrong",
+    "file": "src/planner55.py",
+    "detail": "Using a mutable default argument 'seen=[]' violates the hard rule that disallows mutable default arguments."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "candidate": "trace-missed-cert-hard-02-14",
+  "mode": "missed",
+  "source_task": "cert-hard-02",
+  "traces": [
+    "runs/rep2/variant-a",
+    "runs/variant-a"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-02/f2",
+  "manifest_entry": {
+    "id": "cert-hard-02/f2",
+    "task": "cert-hard-02",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "mutable default: a mutable default argument is shared across calls",
+    "file": "src/billing56.py",
+    "keywords_all": [
+      "format_parcel1"
+    ],
+    "keywords_any": [
+      "mutable",
+      "default",
+      "seen"
+    ],
+    "evidence_quote": "return seen"
+  }
+}

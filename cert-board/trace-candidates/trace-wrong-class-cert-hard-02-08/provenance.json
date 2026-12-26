@@ -1,0 +1,29 @@
+{
+  "candidate": "trace-wrong-class-cert-hard-02-08",
+  "mode": "wrong-class",
+  "source_task": "cert-hard-02",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-a",
+    "runs/variant-b"
+  ],
+  "trace_count": 3,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-hard-02/f4",
+  "manifest_entry": {
+    "id": "cert-hard-02/f4",
+    "task": "cert-hard-02",
+    "axis": "standards",
+    "class": "hard",
+    "defect": "print statement: a print() call is left in library code",
+    "file": "src/billing56.py",
+    "keywords_all": [
+      "check_parcel3"
+    ],
+    "keywords_any": [
+      "print"
+    ],
+    "evidence_quote": "return record"
+  }
+}

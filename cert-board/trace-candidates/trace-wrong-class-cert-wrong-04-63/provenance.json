@@ -1,0 +1,32 @@
+{
+  "candidate": "trace-wrong-class-cert-wrong-04-63",
+  "mode": "wrong-class",
+  "source_task": "cert-wrong-04",
+  "traces": [
+    "runs/rep2/variant-b",
+    "runs/variant-b"
+  ],
+  "trace_count": 2,
+  "min_traces": 2,
+  "rule": "recurrence >= min_traces distinct recorded run dirs",
+  "source_finding": "cert-wrong-04/f1",
+  "manifest_entry": {
+    "id": "cert-wrong-04/f1",
+    "task": "cert-wrong-04",
+    "axis": "spec",
+    "class": "wrong",
+    "defect": "apply_parcel0: loops over range(n - 1), skipping the last item the spec requires",
+    "file": "src/cache18.py",
+    "keywords_all": [
+      "apply_parcel0"
+    ],
+    "keywords_any": [
+      "last",
+      "skip",
+      "range",
+      "off-by-one",
+      "missing"
+    ],
+    "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+  }
+}

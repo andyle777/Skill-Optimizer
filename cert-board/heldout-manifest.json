@@ -1,0 +1,42 @@
+{
+  "tool": "heldout_gate.py (26 Dec 2026)",
+  "seed": "skill-optimizer-heldout-2026-12-26",
+  "fraction": 0.3333333333333333,
+  "rule": "per board slice, tasks ordered by sha256(seed:task); first ceil(fraction) held out; deterministic for a given seed",
+  "margins": {
+    "mean_margin": 0.0,
+    "task_floor": 0.5,
+    "min_paired": 4
+  },
+  "tasks": {
+    "cert-clean-03": "386355376e3b91e64e64a3ee15b732d033823fbdbca7d402253b1cded8690f33",
+    "cert-clean-04": "af08169e286cbafeb20ba79e754d743bea94e9d052ba7ca4eedd8f10eefa327c",
+    "cert-clean-07": "f43e78e420ff6df655a81fdd0c7008c1949a3fe27272f8aff2df50f0b20b3013",
+    "cert-creep-05": "05ab4fc2e6b98ca335761410484894e2c93597dc6431547c0750e07c11a2a2b7",
+    "cert-creep-06": "cf73641fb212b063a70d3953ad86e78625370fc7f512592bd192a2911b7a6ac5",
+    "cert-creep-09": "be6fef1772adeb15cf53f767254d33ecad97a4e06a9f36dad27c1a45ed39eac2",
+    "cert-creep-10": "a9c8dfe07efdc63ef61e8cb65858a4edfe57cc000caf5059dfb163da97421a59",
+    "cert-hard-02": "fb8ef6a7fca5d45562bef04767e9c724ac4adddcd1473a6aea56433e0a460c50",
+    "cert-hard-06": "07dd6f2e7beec19a6f53a790b0ffbe6fa784ef8fd3ec22dfdf44597246fec2dc",
+    "cert-hard-07": "958c2d27d225bcc0fd2d218b2b11dd526b5febed1b4715e4e2a0cfa65c4545c3",
+    "cert-hard-09": "e49376931e7837dce7d33b93c97e08c99bdc07b8e8faff2e94738596aa9f4923",
+    "cert-missing-01": "7908258c52a9566485207917b2ec3d7f10c0433f158f5e91200da3defa578063",
+    "cert-missing-05": "3f6d3fb3fe17ad1ef97e40898ea3dda11b3178afacc7c6a74a09c45b2f9ef644",
+    "cert-missing-07": "b0eb357c2748cb8e7c7eb8fbc03f60f40092c59fd240e68d5bbe3acd7f1ca1f7",
+    "cert-missing-08": "ec7d0993fbef666c7f63379983d4b63d85ba89f5a7d4dda58bdb548e8bf12f20",
+    "cert-missing-10": "6037593a59c5afd5c1f09b3c55b4c03c2a7d49eba594ac2ed1bb4dd8b6bf2b92",
+    "cert-smells-02": "af56c133570e6f36394c5480b5a9a9342da7197d2ff427fd5ee5a55b77b5b4b6",
+    "cert-smells-04": "f5244cb0eb536ddf1ed8f781eb3c7e1650c8337d31759166254bbd5fddb64dbc",
+    "cert-smells-05": "b64923b3a81567006f3c71fe20f7ed0b925eb828ee1a4ede7b3d95a716cbb062",
+    "cert-smells-08": "1b34fa0f4d40afa4a861630fb7fb06676d37a9c4d5f9b12ee2d314481ddae6ac",
+    "cert-smells-11": "767f4001d89dbe92490d9d57a5b9e63f3f7ff35ef65f0e8551e398a62fb2bccc",
+    "cert-smells-12": "28da9eac4e87b40668ad04b2febb009d42d5248356a55e654a3cf48ae52841c9",
+    "cert-wrong-05": "5ba835c20494896de99ba5b5c54ed1016ceda69c065b1815774e7fefb131d96c",
+    "cert-wrong-06": "5c259d5498dec90fa6cc82d145d90ea184e16f6a9966678f9f12227415bdbec3",
+    "cert-wrong-11": "9152983e7c11c34c6a121f33eafc8774b9699aaebfa72087434c761303a00c99",
+    "cert-wrong-12": "a2819171cd8812acd634bd2c83ac783f341f636dd45e0a1df7059427a50ec3f5",
+    "cert-wrong-14": "e76372630081f6fb49c34c1adbe505757ef69b5591fb5cea3f1e086cab4c28aa"
+  },
+  "board_manifest_sha256": "40155cff1318c0cb2bd01361aa203b842ee943b648af6535d4ea79eb76280e0a",
+  "seal": "71c3b4a0b5f6e39869da69c1a7620f8a8e33ebaae5ed0587e76115b6c40145d6"
+}

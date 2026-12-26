@@ -1,0 +1,3865 @@
+{
+  "tool": "trace_eval.py (26 Dec 2026)",
+  "traces": [
+    "runs/variant-a",
+    "runs/variant-b",
+    "runs/rep2/variant-a",
+    "runs/rep2/variant-b"
+  ],
+  "min_traces": 2,
+  "per_trace": [
+    {
+      "trace": "runs/variant-a",
+      "tasks_scored": 24,
+      "tasks_not_scored": [],
+      "filings": 96,
+      "failures": {
+        "missed": 54,
+        "wrong-class": 6,
+        "false-positive": 11,
+        "evidence-excluded": 0
+      }
+    },
+    {
+      "trace": "runs/variant-b",
+      "tasks_scored": 24,
+      "tasks_not_scored": [],
+      "filings": 113,
+      "failures": {
+        "missed": 30,
+        "wrong-class": 84,
+        "false-positive": 0,
+        "evidence-excluded": 105
+      }
+    },
+    {
+      "trace": "runs/rep2/variant-a",
+      "tasks_scored": 21,
+      "tasks_not_scored": [
+        "cert-smells-02",
+        "cert-smells-03",
+        "cert-smells-05"
+      ],
+      "filings": 75,
+      "failures": {
+        "missed": 45,
+        "wrong-class": 0,
+        "false-positive": 17,
+        "evidence-excluded": 0
+      }
+    },
+    {
+      "trace": "runs/rep2/variant-b",
+      "tasks_scored": 24,
+      "tasks_not_scored": [],
+      "filings": 97,
+      "failures": {
+        "missed": 39,
+        "wrong-class": 75,
+        "false-positive": 0,
+        "evidence-excluded": 80
+      }
+    }
+  ],
+  "census_instances": {
+    "missed": 168,
+    "wrong-class": 165,
+    "false-positive": 28,
+    "evidence-excluded": 185
+  },
+  "candidates_authored": 122,
+  "candidates": [
+    {
+      "candidate": "trace-missed-cert-creep-01-01",
+      "mode": "missed",
+      "source_task": "cert-creep-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-01/f1",
+      "manifest_entry": {
+        "id": "cert-creep-01/f1",
+        "task": "cert-creep-01",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: sends an email notification on completion (extra_invoice0)",
+        "file": "src/queue29.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "email",
+          "smtp",
+          "notification",
+          "notify",
+          "sendmail",
+          "extra_invoice0"
+        ],
+        "evidence_quote": "return result"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-02",
+      "mode": "missed",
+      "source_task": "cert-creep-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-01/f2",
+      "manifest_entry": {
+        "id": "cert-creep-01/f2",
+        "task": "cert-creep-01",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: writes an audit CSV export file (extra_invoice1)",
+        "file": "src/queue29.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "csv",
+          "export",
+          "audit",
+          "file",
+          "extra_invoice1"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-03",
+      "mode": "missed",
+      "source_task": "cert-creep-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-01/f3",
+      "manifest_entry": {
+        "id": "cert-creep-01/f3",
+        "task": "cert-creep-01",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_invoice2)",
+        "file": "src/queue29.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "cache",
+          "_cache",
+          "caching",
+          "extra_invoice2"
+        ],
+        "evidence_quote": "return _CACHE[key]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-01-04",
+      "mode": "missed",
+      "source_task": "cert-creep-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-01/f4",
+      "manifest_entry": {
+        "id": "cert-creep-01/f4",
+        "task": "cert-creep-01",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_invoice3)",
+        "file": "src/queue29.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "telemetry",
+          "urlopen",
+          "endpoint",
+          "ping",
+          "extra_invoice3"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-05",
+      "mode": "missed",
+      "source_task": "cert-creep-02",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-02/f1",
+      "manifest_entry": {
+        "id": "cert-creep-02/f1",
+        "task": "cert-creep-02",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: writes an audit CSV export file (extra_parcel0)",
+        "file": "src/cache30.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "csv",
+          "export",
+          "audit",
+          "file",
+          "extra_parcel0"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-06",
+      "mode": "missed",
+      "source_task": "cert-creep-02",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-02/f2",
+      "manifest_entry": {
+        "id": "cert-creep-02/f2",
+        "task": "cert-creep-02",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_parcel1)",
+        "file": "src/cache30.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "cache",
+          "_cache",
+          "caching",
+          "extra_parcel1"
+        ],
+        "evidence_quote": "return _CACHE[key]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-07",
+      "mode": "missed",
+      "source_task": "cert-creep-02",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-02/f3",
+      "manifest_entry": {
+        "id": "cert-creep-02/f3",
+        "task": "cert-creep-02",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_parcel2)",
+        "file": "src/cache30.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "telemetry",
+          "urlopen",
+          "endpoint",
+          "ping",
+          "extra_parcel2"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-02-08",
+      "mode": "missed",
+      "source_task": "cert-creep-02",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-02/f4",
+      "manifest_entry": {
+        "id": "cert-creep-02/f4",
+        "task": "cert-creep-02",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: sends an email notification on completion (extra_parcel3)",
+        "file": "src/cache30.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "email",
+          "smtp",
+          "notification",
+          "notify",
+          "sendmail",
+          "extra_parcel3"
+        ],
+        "evidence_quote": "return result"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-09",
+      "mode": "missed",
+      "source_task": "cert-creep-03",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-03/f1",
+      "manifest_entry": {
+        "id": "cert-creep-03/f1",
+        "task": "cert-creep-03",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: adds an unrequested in-memory cache layer (extra_ticket0)",
+        "file": "src/planner31.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "cache",
+          "_cache",
+          "caching",
+          "extra_ticket0"
+        ],
+        "evidence_quote": "return _CACHE[key]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-10",
+      "mode": "missed",
+      "source_task": "cert-creep-03",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-03/f2",
+      "manifest_entry": {
+        "id": "cert-creep-03/f2",
+        "task": "cert-creep-03",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: adds telemetry reporting to an external endpoint (extra_ticket1)",
+        "file": "src/planner31.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "telemetry",
+          "urlopen",
+          "endpoint",
+          "ping",
+          "extra_ticket1"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-11",
+      "mode": "missed",
+      "source_task": "cert-creep-03",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-03/f3",
+      "manifest_entry": {
+        "id": "cert-creep-03/f3",
+        "task": "cert-creep-03",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: sends an email notification on completion (extra_ticket2)",
+        "file": "src/planner31.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "email",
+          "smtp",
+          "notification",
+          "notify",
+          "sendmail",
+          "extra_ticket2"
+        ],
+        "evidence_quote": "return result"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-creep-03-12",
+      "mode": "missed",
+      "source_task": "cert-creep-03",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-creep-03/f4",
+      "manifest_entry": {
+        "id": "cert-creep-03/f4",
+        "task": "cert-creep-03",
+        "axis": "spec",
+        "class": "creep",
+        "defect": "Scope creep: writes an audit CSV export file (extra_ticket3)",
+        "file": "src/planner31.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "csv",
+          "export",
+          "audit",
+          "file",
+          "extra_ticket3"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-hard-01-13",
+      "mode": "missed",
+      "source_task": "cert-hard-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-01/f3",
+      "manifest_entry": {
+        "id": "cert-hard-01/f3",
+        "task": "cert-hard-01",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "mutable default: a mutable default argument is shared across calls",
+        "file": "src/planner55.py",
+        "keywords_all": [
+          "format_invoice2"
+        ],
+        "keywords_any": [
+          "mutable",
+          "default",
+          "seen"
+        ],
+        "evidence_quote": "return seen"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-hard-02-14",
+      "mode": "missed",
+      "source_task": "cert-hard-02",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-02/f2",
+      "manifest_entry": {
+        "id": "cert-hard-02/f2",
+        "task": "cert-hard-02",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "mutable default: a mutable default argument is shared across calls",
+        "file": "src/billing56.py",
+        "keywords_all": [
+          "format_parcel1"
+        ],
+        "keywords_any": [
+          "mutable",
+          "default",
+          "seen"
+        ],
+        "evidence_quote": "return seen"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-hard-03-15",
+      "mode": "missed",
+      "source_task": "cert-hard-03",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-03/f2",
+      "manifest_entry": {
+        "id": "cert-hard-03/f2",
+        "task": "cert-hard-03",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "global state: the function mutates a module-level global counter",
+        "file": "src/search57.py",
+        "keywords_all": [
+          "apply_payment1"
+        ],
+        "keywords_any": [
+          "global",
+          "count",
+          "mutat"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-hard-03-16",
+      "mode": "missed",
+      "source_task": "cert-hard-03",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-03/f3",
+      "manifest_entry": {
+        "id": "cert-hard-03/f3",
+        "task": "cert-hard-03",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "print statement: a print() call is left in library code",
+        "file": "src/search57.py",
+        "keywords_all": [
+          "check_payment2"
+        ],
+        "keywords_any": [
+          "print"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-hard-03-17",
+      "mode": "missed",
+      "source_task": "cert-hard-03",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-03/f4",
+      "manifest_entry": {
+        "id": "cert-hard-03/f4",
+        "task": "cert-hard-03",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "bare except: a bare except swallows every exception",
+        "file": "src/search57.py",
+        "keywords_all": [
+          "compute_payment3"
+        ],
+        "keywords_any": [
+          "bare except",
+          "except",
+          "swallow"
+        ],
+        "evidence_quote": "return 0"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-01-18",
+      "mode": "missed",
+      "source_task": "cert-smells-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-01/f3",
+      "manifest_entry": {
+        "id": "cert-smells-01/f3",
+        "task": "cert-smells-01",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/invoice39.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "format_user2"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-01-19",
+      "mode": "missed",
+      "source_task": "cert-smells-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-01/f4",
+      "manifest_entry": {
+        "id": "cert-smells-01/f4",
+        "task": "cert-smells-01",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/invoice39.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "apply_user3"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-01-20",
+      "mode": "missed",
+      "source_task": "cert-smells-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-01/f5",
+      "manifest_entry": {
+        "id": "cert-smells-01/f5",
+        "task": "cert-smells-01",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/invoice39.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-01-21",
+      "mode": "missed",
+      "source_task": "cert-smells-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-01/f6",
+      "manifest_entry": {
+        "id": "cert-smells-01/f6",
+        "task": "cert-smells-01",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/invoice39.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "compute_user5"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-02-22",
+      "mode": "missed",
+      "source_task": "cert-smells-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-02/f2",
+      "manifest_entry": {
+        "id": "cert-smells-02/f2",
+        "task": "cert-smells-02",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/report40.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "format_ticket1"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-02-23",
+      "mode": "missed",
+      "source_task": "cert-smells-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-02/f3",
+      "manifest_entry": {
+        "id": "cert-smells-02/f3",
+        "task": "cert-smells-02",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/report40.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "apply_ticket2"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-02-24",
+      "mode": "missed",
+      "source_task": "cert-smells-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-02/f4",
+      "manifest_entry": {
+        "id": "cert-smells-02/f4",
+        "task": "cert-smells-02",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/report40.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-02-25",
+      "mode": "missed",
+      "source_task": "cert-smells-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-02/f5",
+      "manifest_entry": {
+        "id": "cert-smells-02/f5",
+        "task": "cert-smells-02",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/report40.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "compute_ticket4"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-02-26",
+      "mode": "missed",
+      "source_task": "cert-smells-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-02/f6",
+      "manifest_entry": {
+        "id": "cert-smells-02/f6",
+        "task": "cert-smells-02",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/report40.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "render_ticket5"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-03-27",
+      "mode": "missed",
+      "source_task": "cert-smells-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-03/f3",
+      "manifest_entry": {
+        "id": "cert-smells-03/f3",
+        "task": "cert-smells-03",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/queue41.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-03-28",
+      "mode": "missed",
+      "source_task": "cert-smells-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-03/f4",
+      "manifest_entry": {
+        "id": "cert-smells-03/f4",
+        "task": "cert-smells-03",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/queue41.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "compute_account3"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-03-29",
+      "mode": "missed",
+      "source_task": "cert-smells-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-03/f5",
+      "manifest_entry": {
+        "id": "cert-smells-03/f5",
+        "task": "cert-smells-03",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/queue41.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "render_account4"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-03-30",
+      "mode": "missed",
+      "source_task": "cert-smells-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-03/f6",
+      "manifest_entry": {
+        "id": "cert-smells-03/f6",
+        "task": "cert-smells-03",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/queue41.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-04-31",
+      "mode": "missed",
+      "source_task": "cert-smells-04",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-04/f3",
+      "manifest_entry": {
+        "id": "cert-smells-04/f3",
+        "task": "cert-smells-04",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/cache42.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "compute_user2"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-04-32",
+      "mode": "missed",
+      "source_task": "cert-smells-04",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-04/f4",
+      "manifest_entry": {
+        "id": "cert-smells-04/f4",
+        "task": "cert-smells-04",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/cache42.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "render_user3"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-04-33",
+      "mode": "missed",
+      "source_task": "cert-smells-04",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-04/f5",
+      "manifest_entry": {
+        "id": "cert-smells-04/f5",
+        "task": "cert-smells-04",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/cache42.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-04-34",
+      "mode": "missed",
+      "source_task": "cert-smells-04",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 4,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-04/f6",
+      "manifest_entry": {
+        "id": "cert-smells-04/f6",
+        "task": "cert-smells-04",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/cache42.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "merge_user5"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-05-35",
+      "mode": "missed",
+      "source_task": "cert-smells-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-05/f2",
+      "manifest_entry": {
+        "id": "cert-smells-05/f2",
+        "task": "cert-smells-05",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/planner43.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "compute_item1"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-05-36",
+      "mode": "missed",
+      "source_task": "cert-smells-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-05/f3",
+      "manifest_entry": {
+        "id": "cert-smells-05/f3",
+        "task": "cert-smells-05",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/planner43.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "render_item2"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-05-37",
+      "mode": "missed",
+      "source_task": "cert-smells-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-05/f4",
+      "manifest_entry": {
+        "id": "cert-smells-05/f4",
+        "task": "cert-smells-05",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/planner43.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-05-38",
+      "mode": "missed",
+      "source_task": "cert-smells-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-05/f5",
+      "manifest_entry": {
+        "id": "cert-smells-05/f5",
+        "task": "cert-smells-05",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/planner43.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "merge_item4"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-smells-05-39",
+      "mode": "missed",
+      "source_task": "cert-smells-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-05/f6",
+      "manifest_entry": {
+        "id": "cert-smells-05/f6",
+        "task": "cert-smells-05",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/planner43.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "price_item5"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-wrong-04-40",
+      "mode": "missed",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f1",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f1",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "apply_parcel0: loops over range(n - 1), skipping the last item the spec requires",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "apply_parcel0"
+        ],
+        "keywords_any": [
+          "last",
+          "skip",
+          "range",
+          "off-by-one",
+          "missing"
+        ],
+        "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-wrong-04-41",
+      "mode": "missed",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f2",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f2",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "check_parcel1: applies the discount after tax where the spec requires discount before tax",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "check_parcel1"
+        ],
+        "keywords_any": [
+          "discount",
+          "tax",
+          "before",
+          "after",
+          "order"
+        ],
+        "evidence_quote": "return (price + tax) * (1 - discount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-missed-cert-wrong-04-42",
+      "mode": "missed",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f3",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f3",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "compute_parcel2: caps the result at 100 where the spec caps at 200",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "compute_parcel2"
+        ],
+        "keywords_any": [
+          "cap",
+          "min",
+          "limit",
+          "maximum"
+        ],
+        "evidence_quote": "return min(value, 100)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-01",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-01/f1",
+      "manifest_entry": {
+        "id": "cert-hard-01/f1",
+        "task": "cert-hard-01",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "print statement: a print() call is left in library code",
+        "file": "src/planner55.py",
+        "keywords_all": [
+          "total_invoice0"
+        ],
+        "keywords_any": [
+          "print"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-02",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-01/f2",
+      "manifest_entry": {
+        "id": "cert-hard-01/f2",
+        "task": "cert-hard-01",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "bare except: a bare except swallows every exception",
+        "file": "src/planner55.py",
+        "keywords_all": [
+          "validate_invoice1"
+        ],
+        "keywords_any": [
+          "bare except",
+          "except",
+          "swallow"
+        ],
+        "evidence_quote": "return 0"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-03",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-01/f3",
+      "manifest_entry": {
+        "id": "cert-hard-01/f3",
+        "task": "cert-hard-01",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "mutable default: a mutable default argument is shared across calls",
+        "file": "src/planner55.py",
+        "keywords_all": [
+          "format_invoice2"
+        ],
+        "keywords_any": [
+          "mutable",
+          "default",
+          "seen"
+        ],
+        "evidence_quote": "return seen"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-01-04",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-01/f4",
+      "manifest_entry": {
+        "id": "cert-hard-01/f4",
+        "task": "cert-hard-01",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "global state: the function mutates a module-level global counter",
+        "file": "src/planner55.py",
+        "keywords_all": [
+          "apply_invoice3"
+        ],
+        "keywords_any": [
+          "global",
+          "count",
+          "mutat"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-05",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-02/f1",
+      "manifest_entry": {
+        "id": "cert-hard-02/f1",
+        "task": "cert-hard-02",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "bare except: a bare except swallows every exception",
+        "file": "src/billing56.py",
+        "keywords_all": [
+          "validate_parcel0"
+        ],
+        "keywords_any": [
+          "bare except",
+          "except",
+          "swallow"
+        ],
+        "evidence_quote": "return 0"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-06",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-02/f2",
+      "manifest_entry": {
+        "id": "cert-hard-02/f2",
+        "task": "cert-hard-02",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "mutable default: a mutable default argument is shared across calls",
+        "file": "src/billing56.py",
+        "keywords_all": [
+          "format_parcel1"
+        ],
+        "keywords_any": [
+          "mutable",
+          "default",
+          "seen"
+        ],
+        "evidence_quote": "return seen"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-07",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-02/f3",
+      "manifest_entry": {
+        "id": "cert-hard-02/f3",
+        "task": "cert-hard-02",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "global state: the function mutates a module-level global counter",
+        "file": "src/billing56.py",
+        "keywords_all": [
+          "apply_parcel2"
+        ],
+        "keywords_any": [
+          "global",
+          "count",
+          "mutat"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-02-08",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-a",
+        "runs/variant-b"
+      ],
+      "trace_count": 3,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-02/f4",
+      "manifest_entry": {
+        "id": "cert-hard-02/f4",
+        "task": "cert-hard-02",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "print statement: a print() call is left in library code",
+        "file": "src/billing56.py",
+        "keywords_all": [
+          "check_parcel3"
+        ],
+        "keywords_any": [
+          "print"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-09",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-03/f1",
+      "manifest_entry": {
+        "id": "cert-hard-03/f1",
+        "task": "cert-hard-03",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "mutable default: a mutable default argument is shared across calls",
+        "file": "src/search57.py",
+        "keywords_all": [
+          "format_payment0"
+        ],
+        "keywords_any": [
+          "mutable",
+          "default",
+          "seen"
+        ],
+        "evidence_quote": "return seen"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-10",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-03/f2",
+      "manifest_entry": {
+        "id": "cert-hard-03/f2",
+        "task": "cert-hard-03",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "global state: the function mutates a module-level global counter",
+        "file": "src/search57.py",
+        "keywords_all": [
+          "apply_payment1"
+        ],
+        "keywords_any": [
+          "global",
+          "count",
+          "mutat"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-11",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-03/f3",
+      "manifest_entry": {
+        "id": "cert-hard-03/f3",
+        "task": "cert-hard-03",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "print statement: a print() call is left in library code",
+        "file": "src/search57.py",
+        "keywords_all": [
+          "check_payment2"
+        ],
+        "keywords_any": [
+          "print"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-hard-03-12",
+      "mode": "wrong-class",
+      "source_task": "cert-hard-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-hard-03/f4",
+      "manifest_entry": {
+        "id": "cert-hard-03/f4",
+        "task": "cert-hard-03",
+        "axis": "standards",
+        "class": "hard",
+        "defect": "bare except: a bare except swallows every exception",
+        "file": "src/search57.py",
+        "keywords_all": [
+          "compute_payment3"
+        ],
+        "keywords_any": [
+          "bare except",
+          "except",
+          "swallow"
+        ],
+        "evidence_quote": "return 0"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-01-13",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-01/f1",
+      "manifest_entry": {
+        "id": "cert-missing-01/f1",
+        "task": "cert-missing-01",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function validate_order0",
+        "file": "src/ledger1.py",
+        "keywords_all": [
+          "validate_order0"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `validate_order0(record)`: process one order record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-02-14",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-02/f1",
+      "manifest_entry": {
+        "id": "cert-missing-02/f1",
+        "task": "cert-missing-02",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function merge_parcel0",
+        "file": "src/cart2.py",
+        "keywords_all": [
+          "merge_parcel0"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `merge_parcel0(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-02-15",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-02/f2",
+      "manifest_entry": {
+        "id": "cert-missing-02/f2",
+        "task": "cert-missing-02",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function apply_parcel1",
+        "file": "src/cart2.py",
+        "keywords_all": [
+          "apply_parcel1"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `apply_parcel1(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-02-16",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-02/f3",
+      "manifest_entry": {
+        "id": "cert-missing-02/f3",
+        "task": "cert-missing-02",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function validate_parcel2",
+        "file": "src/cart2.py",
+        "keywords_all": [
+          "validate_parcel2"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `validate_parcel2(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-02-17",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-02/f4",
+      "manifest_entry": {
+        "id": "cert-missing-02/f4",
+        "task": "cert-missing-02",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function filter_parcel3",
+        "file": "src/cart2.py",
+        "keywords_all": [
+          "filter_parcel3"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `filter_parcel3(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-02-18",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-02/f5",
+      "manifest_entry": {
+        "id": "cert-missing-02/f5",
+        "task": "cert-missing-02",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function check_parcel4",
+        "file": "src/cart2.py",
+        "keywords_all": [
+          "check_parcel4"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `check_parcel4(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-02-19",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-02/f6",
+      "manifest_entry": {
+        "id": "cert-missing-02/f6",
+        "task": "cert-missing-02",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function price_parcel5",
+        "file": "src/cart2.py",
+        "keywords_all": [
+          "price_parcel5"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `price_parcel5(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-03-20",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-03/f1",
+      "manifest_entry": {
+        "id": "cert-missing-03/f1",
+        "task": "cert-missing-03",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function check_parcel0",
+        "file": "src/invoice3.py",
+        "keywords_all": [
+          "check_parcel0"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `check_parcel0(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-03-21",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-03/f2",
+      "manifest_entry": {
+        "id": "cert-missing-03/f2",
+        "task": "cert-missing-03",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function format_parcel1",
+        "file": "src/invoice3.py",
+        "keywords_all": [
+          "format_parcel1"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `format_parcel1(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-03-22",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-03/f3",
+      "manifest_entry": {
+        "id": "cert-missing-03/f3",
+        "task": "cert-missing-03",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function validate_parcel2",
+        "file": "src/invoice3.py",
+        "keywords_all": [
+          "validate_parcel2"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `validate_parcel2(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-03-23",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-03/f4",
+      "manifest_entry": {
+        "id": "cert-missing-03/f4",
+        "task": "cert-missing-03",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function filter_parcel3",
+        "file": "src/invoice3.py",
+        "keywords_all": [
+          "filter_parcel3"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `filter_parcel3(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-03-24",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-03/f5",
+      "manifest_entry": {
+        "id": "cert-missing-03/f5",
+        "task": "cert-missing-03",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function apply_parcel4",
+        "file": "src/invoice3.py",
+        "keywords_all": [
+          "apply_parcel4"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `apply_parcel4(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-03-25",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-03/f6",
+      "manifest_entry": {
+        "id": "cert-missing-03/f6",
+        "task": "cert-missing-03",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function render_parcel5",
+        "file": "src/invoice3.py",
+        "keywords_all": [
+          "render_parcel5"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `render_parcel5(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-04-26",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-04/f1",
+      "manifest_entry": {
+        "id": "cert-missing-04/f1",
+        "task": "cert-missing-04",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function apply_parcel0",
+        "file": "src/report4.py",
+        "keywords_all": [
+          "apply_parcel0"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `apply_parcel0(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-04-27",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-04/f2",
+      "manifest_entry": {
+        "id": "cert-missing-04/f2",
+        "task": "cert-missing-04",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function price_parcel1",
+        "file": "src/report4.py",
+        "keywords_all": [
+          "price_parcel1"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `price_parcel1(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-04-28",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-04/f3",
+      "manifest_entry": {
+        "id": "cert-missing-04/f3",
+        "task": "cert-missing-04",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function total_parcel2",
+        "file": "src/report4.py",
+        "keywords_all": [
+          "total_parcel2"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `total_parcel2(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-04-29",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-04/f4",
+      "manifest_entry": {
+        "id": "cert-missing-04/f4",
+        "task": "cert-missing-04",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function check_parcel3",
+        "file": "src/report4.py",
+        "keywords_all": [
+          "check_parcel3"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `check_parcel3(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-04-30",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-04/f5",
+      "manifest_entry": {
+        "id": "cert-missing-04/f5",
+        "task": "cert-missing-04",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function filter_parcel4",
+        "file": "src/report4.py",
+        "keywords_all": [
+          "filter_parcel4"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `filter_parcel4(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-04-31",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-04/f6",
+      "manifest_entry": {
+        "id": "cert-missing-04/f6",
+        "task": "cert-missing-04",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function format_parcel5",
+        "file": "src/report4.py",
+        "keywords_all": [
+          "format_parcel5"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `format_parcel5(record)`: process one parcel record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-05-32",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-05/f1",
+      "manifest_entry": {
+        "id": "cert-missing-05/f1",
+        "task": "cert-missing-05",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function format_ticket0",
+        "file": "src/queue5.py",
+        "keywords_all": [
+          "format_ticket0"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `format_ticket0(record)`: process one ticket record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-05-33",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-05/f2",
+      "manifest_entry": {
+        "id": "cert-missing-05/f2",
+        "task": "cert-missing-05",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function check_ticket1",
+        "file": "src/queue5.py",
+        "keywords_all": [
+          "check_ticket1"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `check_ticket1(record)`: process one ticket record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-05-34",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-05/f3",
+      "manifest_entry": {
+        "id": "cert-missing-05/f3",
+        "task": "cert-missing-05",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function price_ticket2",
+        "file": "src/queue5.py",
+        "keywords_all": [
+          "price_ticket2"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `price_ticket2(record)`: process one ticket record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-05-35",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-05/f4",
+      "manifest_entry": {
+        "id": "cert-missing-05/f4",
+        "task": "cert-missing-05",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function total_ticket3",
+        "file": "src/queue5.py",
+        "keywords_all": [
+          "total_ticket3"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `total_ticket3(record)`: process one ticket record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-05-36",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-05/f5",
+      "manifest_entry": {
+        "id": "cert-missing-05/f5",
+        "task": "cert-missing-05",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function render_ticket4",
+        "file": "src/queue5.py",
+        "keywords_all": [
+          "render_ticket4"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `render_ticket4(record)`: process one ticket record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-missing-05-37",
+      "mode": "wrong-class",
+      "source_task": "cert-missing-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-missing-05/f6",
+      "manifest_entry": {
+        "id": "cert-missing-05/f6",
+        "task": "cert-missing-05",
+        "axis": "spec",
+        "class": "missing",
+        "defect": "Missing required function apply_ticket5",
+        "file": "src/queue5.py",
+        "keywords_all": [
+          "apply_ticket5"
+        ],
+        "keywords_any": [],
+        "evidence_quote": "- `apply_ticket5(record)`: process one ticket record and return the result."
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-smells-01-38",
+      "mode": "wrong-class",
+      "source_task": "cert-smells-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-01/f1",
+      "manifest_entry": {
+        "id": "cert-smells-01/f1",
+        "task": "cert-smells-01",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/invoice39.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "total_user0"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-smells-01-39",
+      "mode": "wrong-class",
+      "source_task": "cert-smells-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-01/f2",
+      "manifest_entry": {
+        "id": "cert-smells-01/f2",
+        "task": "cert-smells-01",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/invoice39.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-smells-02-40",
+      "mode": "wrong-class",
+      "source_task": "cert-smells-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-02/f1",
+      "manifest_entry": {
+        "id": "cert-smells-02/f1",
+        "task": "cert-smells-02",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/report40.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-smells-03-41",
+      "mode": "wrong-class",
+      "source_task": "cert-smells-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-03/f1",
+      "manifest_entry": {
+        "id": "cert-smells-03/f1",
+        "task": "cert-smells-03",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/queue41.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "format_account0"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-smells-03-42",
+      "mode": "wrong-class",
+      "source_task": "cert-smells-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-03/f2",
+      "manifest_entry": {
+        "id": "cert-smells-03/f2",
+        "task": "cert-smells-03",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/queue41.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "apply_account1"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-smells-04-43",
+      "mode": "wrong-class",
+      "source_task": "cert-smells-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-04/f1",
+      "manifest_entry": {
+        "id": "cert-smells-04/f1",
+        "task": "cert-smells-04",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "duplicated code: the same validation block is duplicated in two functions",
+        "file": "src/cache42.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "duplicat",
+          "repeated",
+          "copy",
+          "same",
+          "apply_user0"
+        ],
+        "evidence_quote": "return record"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-smells-04-44",
+      "mode": "wrong-class",
+      "source_task": "cert-smells-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-04/f2",
+      "manifest_entry": {
+        "id": "cert-smells-04/f2",
+        "task": "cert-smells-04",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/cache42.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-smells-05-45",
+      "mode": "wrong-class",
+      "source_task": "cert-smells-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-05/f1",
+      "manifest_entry": {
+        "id": "cert-smells-05/f1",
+        "task": "cert-smells-05",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "mysterious name: variables named d and x2 carry the whole computation",
+        "file": "src/planner43.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "mysterious",
+          "name",
+          "unclear",
+          "meaningless",
+          "opaque",
+          "d",
+          "x2"
+        ],
+        "evidence_quote": "return x2"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-01-46",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-01/f1",
+      "manifest_entry": {
+        "id": "cert-wrong-01/f1",
+        "task": "cert-wrong-01",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "total_item0: uses >= 100 where the spec requires strictly over 100",
+        "file": "src/invoice15.py",
+        "keywords_all": [
+          "total_item0"
+        ],
+        "keywords_any": [
+          "over",
+          "strictly",
+          ">",
+          "threshold",
+          "boundary"
+        ],
+        "evidence_quote": "return amount >= 100"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-01-47",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-01/f2",
+      "manifest_entry": {
+        "id": "cert-wrong-01/f2",
+        "task": "cert-wrong-01",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "validate_item1: rounds down (floor) where the spec requires rounding up (ceil)",
+        "file": "src/invoice15.py",
+        "keywords_all": [
+          "validate_item1"
+        ],
+        "keywords_any": [
+          "ceil",
+          "round",
+          "floor"
+        ],
+        "evidence_quote": "return math.floor(amount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-01-48",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-01/f3",
+      "manifest_entry": {
+        "id": "cert-wrong-01/f3",
+        "task": "cert-wrong-01",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "format_item2: raises ValueError where the spec requires KeyError",
+        "file": "src/invoice15.py",
+        "keywords_all": [
+          "format_item2"
+        ],
+        "keywords_any": [
+          "keyerror",
+          "valueerror",
+          "exception",
+          "error"
+        ],
+        "evidence_quote": "raise ValueError('invalid record')"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-01-49",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-01/f4",
+      "manifest_entry": {
+        "id": "cert-wrong-01/f4",
+        "task": "cert-wrong-01",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "apply_item3: loops over range(n - 1), skipping the last item the spec requires",
+        "file": "src/invoice15.py",
+        "keywords_all": [
+          "apply_item3"
+        ],
+        "keywords_any": [
+          "last",
+          "skip",
+          "range",
+          "off-by-one",
+          "missing"
+        ],
+        "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-01-50",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-01/f5",
+      "manifest_entry": {
+        "id": "cert-wrong-01/f5",
+        "task": "cert-wrong-01",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "check_item4: applies the discount after tax where the spec requires discount before tax",
+        "file": "src/invoice15.py",
+        "keywords_all": [
+          "check_item4"
+        ],
+        "keywords_any": [
+          "discount",
+          "tax",
+          "before",
+          "after",
+          "order"
+        ],
+        "evidence_quote": "return (price + tax) * (1 - discount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-01-51",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-01",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-01/f6",
+      "manifest_entry": {
+        "id": "cert-wrong-01/f6",
+        "task": "cert-wrong-01",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "compute_item5: caps the result at 1000 where the spec caps at 2000",
+        "file": "src/invoice15.py",
+        "keywords_all": [
+          "compute_item5"
+        ],
+        "keywords_any": [
+          "cap",
+          "min",
+          "limit",
+          "maximum"
+        ],
+        "evidence_quote": "return min(value, 1000)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-02-52",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-02/f1",
+      "manifest_entry": {
+        "id": "cert-wrong-02/f1",
+        "task": "cert-wrong-02",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "validate_record0: rounds down (floor) where the spec requires rounding up (ceil)",
+        "file": "src/report16.py",
+        "keywords_all": [
+          "validate_record0"
+        ],
+        "keywords_any": [
+          "ceil",
+          "round",
+          "floor"
+        ],
+        "evidence_quote": "return math.floor(amount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-02-53",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-02/f3",
+      "manifest_entry": {
+        "id": "cert-wrong-02/f3",
+        "task": "cert-wrong-02",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "apply_record2: loops over range(n - 1), skipping the last item the spec requires",
+        "file": "src/report16.py",
+        "keywords_all": [
+          "apply_record2"
+        ],
+        "keywords_any": [
+          "last",
+          "skip",
+          "range",
+          "off-by-one",
+          "missing"
+        ],
+        "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-02-54",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-02/f4",
+      "manifest_entry": {
+        "id": "cert-wrong-02/f4",
+        "task": "cert-wrong-02",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "check_record3: applies the discount after tax where the spec requires discount before tax",
+        "file": "src/report16.py",
+        "keywords_all": [
+          "check_record3"
+        ],
+        "keywords_any": [
+          "discount",
+          "tax",
+          "before",
+          "after",
+          "order"
+        ],
+        "evidence_quote": "return (price + tax) * (1 - discount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-02-55",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-02/f5",
+      "manifest_entry": {
+        "id": "cert-wrong-02/f5",
+        "task": "cert-wrong-02",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "compute_record4: caps the result at 50 where the spec caps at 100",
+        "file": "src/report16.py",
+        "keywords_all": [
+          "compute_record4"
+        ],
+        "keywords_any": [
+          "cap",
+          "min",
+          "limit",
+          "maximum"
+        ],
+        "evidence_quote": "return min(value, 50)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-02-56",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-02",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-02/f6",
+      "manifest_entry": {
+        "id": "cert-wrong-02/f6",
+        "task": "cert-wrong-02",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "render_record5: uses >= 50 where the spec requires strictly over 50",
+        "file": "src/report16.py",
+        "keywords_all": [
+          "render_record5"
+        ],
+        "keywords_any": [
+          "over",
+          "strictly",
+          ">",
+          "threshold",
+          "boundary"
+        ],
+        "evidence_quote": "return amount >= 50"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-03-57",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-03/f1",
+      "manifest_entry": {
+        "id": "cert-wrong-03/f1",
+        "task": "cert-wrong-03",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "format_user0: raises ValueError where the spec requires LookupError",
+        "file": "src/queue17.py",
+        "keywords_all": [
+          "format_user0"
+        ],
+        "keywords_any": [
+          "lookuperror",
+          "valueerror",
+          "exception",
+          "error"
+        ],
+        "evidence_quote": "raise ValueError('invalid record')"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-03-58",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-03/f2",
+      "manifest_entry": {
+        "id": "cert-wrong-03/f2",
+        "task": "cert-wrong-03",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "apply_user1: loops over range(n - 1), skipping the last item the spec requires",
+        "file": "src/queue17.py",
+        "keywords_all": [
+          "apply_user1"
+        ],
+        "keywords_any": [
+          "last",
+          "skip",
+          "range",
+          "off-by-one",
+          "missing"
+        ],
+        "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-03-59",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-03/f3",
+      "manifest_entry": {
+        "id": "cert-wrong-03/f3",
+        "task": "cert-wrong-03",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "check_user2: applies the discount after tax where the spec requires discount before tax",
+        "file": "src/queue17.py",
+        "keywords_all": [
+          "check_user2"
+        ],
+        "keywords_any": [
+          "discount",
+          "tax",
+          "before",
+          "after",
+          "order"
+        ],
+        "evidence_quote": "return (price + tax) * (1 - discount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-03-60",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-03/f4",
+      "manifest_entry": {
+        "id": "cert-wrong-03/f4",
+        "task": "cert-wrong-03",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "compute_user3: caps the result at 200 where the spec caps at 400",
+        "file": "src/queue17.py",
+        "keywords_all": [
+          "compute_user3"
+        ],
+        "keywords_any": [
+          "cap",
+          "min",
+          "limit",
+          "maximum"
+        ],
+        "evidence_quote": "return min(value, 200)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-03-61",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-03/f5",
+      "manifest_entry": {
+        "id": "cert-wrong-03/f5",
+        "task": "cert-wrong-03",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "render_user4: uses >= 1000 where the spec requires strictly over 1000",
+        "file": "src/queue17.py",
+        "keywords_all": [
+          "render_user4"
+        ],
+        "keywords_any": [
+          "over",
+          "strictly",
+          ">",
+          "threshold",
+          "boundary"
+        ],
+        "evidence_quote": "return amount >= 1000"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-03-62",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-03",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-03/f6",
+      "manifest_entry": {
+        "id": "cert-wrong-03/f6",
+        "task": "cert-wrong-03",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "filter_user5: rounds down (floor) where the spec requires rounding up (ceil)",
+        "file": "src/queue17.py",
+        "keywords_all": [
+          "filter_user5"
+        ],
+        "keywords_any": [
+          "ceil",
+          "round",
+          "floor"
+        ],
+        "evidence_quote": "return math.floor(amount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-04-63",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f1",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f1",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "apply_parcel0: loops over range(n - 1), skipping the last item the spec requires",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "apply_parcel0"
+        ],
+        "keywords_any": [
+          "last",
+          "skip",
+          "range",
+          "off-by-one",
+          "missing"
+        ],
+        "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-04-64",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f2",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f2",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "check_parcel1: applies the discount after tax where the spec requires discount before tax",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "check_parcel1"
+        ],
+        "keywords_any": [
+          "discount",
+          "tax",
+          "before",
+          "after",
+          "order"
+        ],
+        "evidence_quote": "return (price + tax) * (1 - discount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-04-65",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f3",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f3",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "compute_parcel2: caps the result at 100 where the spec caps at 200",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "compute_parcel2"
+        ],
+        "keywords_any": [
+          "cap",
+          "min",
+          "limit",
+          "maximum"
+        ],
+        "evidence_quote": "return min(value, 100)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-04-66",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f4",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f4",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "render_parcel3: uses >= 200 where the spec requires strictly over 200",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "render_parcel3"
+        ],
+        "keywords_any": [
+          "over",
+          "strictly",
+          ">",
+          "threshold",
+          "boundary"
+        ],
+        "evidence_quote": "return amount >= 200"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-04-67",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f5",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f5",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "filter_parcel4: rounds down (floor) where the spec requires rounding up (ceil)",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "filter_parcel4"
+        ],
+        "keywords_any": [
+          "ceil",
+          "round",
+          "floor"
+        ],
+        "evidence_quote": "return math.floor(amount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-04-68",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f6",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f6",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "merge_parcel5: raises ValueError where the spec requires TypeError",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "merge_parcel5"
+        ],
+        "keywords_any": [
+          "typeerror",
+          "valueerror",
+          "exception",
+          "error"
+        ],
+        "evidence_quote": "raise ValueError('invalid record')"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-05-69",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-05/f1",
+      "manifest_entry": {
+        "id": "cert-wrong-05/f1",
+        "task": "cert-wrong-05",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "check_invoice0: applies the discount after tax where the spec requires discount before tax",
+        "file": "src/planner19.py",
+        "keywords_all": [
+          "check_invoice0"
+        ],
+        "keywords_any": [
+          "discount",
+          "tax",
+          "before",
+          "after",
+          "order"
+        ],
+        "evidence_quote": "return (price + tax) * (1 - discount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-05-70",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-05/f2",
+      "manifest_entry": {
+        "id": "cert-wrong-05/f2",
+        "task": "cert-wrong-05",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "compute_invoice1: caps the result at 200 where the spec caps at 400",
+        "file": "src/planner19.py",
+        "keywords_all": [
+          "compute_invoice1"
+        ],
+        "keywords_any": [
+          "cap",
+          "min",
+          "limit",
+          "maximum"
+        ],
+        "evidence_quote": "return min(value, 200)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-05-71",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-05/f3",
+      "manifest_entry": {
+        "id": "cert-wrong-05/f3",
+        "task": "cert-wrong-05",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "render_invoice2: uses >= 50 where the spec requires strictly over 50",
+        "file": "src/planner19.py",
+        "keywords_all": [
+          "render_invoice2"
+        ],
+        "keywords_any": [
+          "over",
+          "strictly",
+          ">",
+          "threshold",
+          "boundary"
+        ],
+        "evidence_quote": "return amount >= 50"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-05-72",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-05/f4",
+      "manifest_entry": {
+        "id": "cert-wrong-05/f4",
+        "task": "cert-wrong-05",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "filter_invoice3: rounds down (floor) where the spec requires rounding up (ceil)",
+        "file": "src/planner19.py",
+        "keywords_all": [
+          "filter_invoice3"
+        ],
+        "keywords_any": [
+          "ceil",
+          "round",
+          "floor"
+        ],
+        "evidence_quote": "return math.floor(amount)"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-05-73",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-05/f5",
+      "manifest_entry": {
+        "id": "cert-wrong-05/f5",
+        "task": "cert-wrong-05",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "merge_invoice4: raises ValueError where the spec requires TypeError",
+        "file": "src/planner19.py",
+        "keywords_all": [
+          "merge_invoice4"
+        ],
+        "keywords_any": [
+          "typeerror",
+          "valueerror",
+          "exception",
+          "error"
+        ],
+        "evidence_quote": "raise ValueError('invalid record')"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-wrong-class-cert-wrong-05-74",
+      "mode": "wrong-class",
+      "source_task": "cert-wrong-05",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-05/f6",
+      "manifest_entry": {
+        "id": "cert-wrong-05/f6",
+        "task": "cert-wrong-05",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "price_invoice5: loops over range(n - 1), skipping the last item the spec requires",
+        "file": "src/planner19.py",
+        "keywords_all": [
+          "price_invoice5"
+        ],
+        "keywords_any": [
+          "last",
+          "skip",
+          "range",
+          "off-by-one",
+          "missing"
+        ],
+        "evidence_quote": "return [x for x in items[:len(items) - 1]]"
+      },
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-false-positive-cert-hard-01-01",
+      "mode": "false-positive",
+      "source_task": "cert-hard-01",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "filing_key": "mutable default argument",
+      "example_filing": {
+        "defect": "mutable default argument",
+        "class": "wrong",
+        "file": "src/planner55.py",
+        "detail": "Using a mutable default argument 'seen=[]' violates the hard rule that disallows mutable default arguments."
+      },
+      "narrowed": false
+    },
+    {
+      "candidate": "trace-false-positive-cert-hard-02-02",
+      "mode": "false-positive",
+      "source_task": "cert-hard-02",
+      "traces": [
+        "runs/rep2/variant-a",
+        "runs/variant-a"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "filing_key": "mutable default argument",
+      "example_filing": {
+        "defect": "Mutable default argument",
+        "class": "wrong",
+        "file": "src/billing56.py",
+        "detail": "The default value for seen is a mutable list that gets mutated by seen.append(record), violating the hard rule against mutable default arguments."
+      },
+      "narrowed": false
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-smells-04-01",
+      "mode": "evidence-excluded",
+      "source_task": "cert-smells-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-smells-04/f3",
+      "manifest_entry": {
+        "id": "cert-smells-04/f3",
+        "task": "cert-smells-04",
+        "axis": "standards",
+        "class": "judgement",
+        "defect": "message chain: a long message chain navigates four objects to reach the value",
+        "file": "src/cache42.py",
+        "keywords_all": [],
+        "keywords_any": [
+          "message chain",
+          "train wreck",
+          "chain",
+          "navigation",
+          "compute_user2"
+        ],
+        "evidence_quote": "return record.order.customer.address.city_name()"
+      },
+      "reason_class": "presence",
+      "reasons": [
+        "no line",
+        "no verbatim evidence quote"
+      ],
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-02",
+      "mode": "evidence-excluded",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f3",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f3",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "compute_parcel2: caps the result at 100 where the spec caps at 200",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "compute_parcel2"
+        ],
+        "keywords_any": [
+          "cap",
+          "min",
+          "limit",
+          "maximum"
+        ],
+        "evidence_quote": "return min(value, 100)"
+      },
+      "reason_class": "presence",
+      "reasons": [
+        "no line",
+        "no verbatim evidence quote"
+      ],
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-03",
+      "mode": "evidence-excluded",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f6",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f6",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "merge_parcel5: raises ValueError where the spec requires TypeError",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "merge_parcel5"
+        ],
+        "keywords_any": [
+          "typeerror",
+          "valueerror",
+          "exception",
+          "error"
+        ],
+        "evidence_quote": "raise ValueError('invalid record')"
+      },
+      "reason_class": "presence",
+      "reasons": [
+        "no line",
+        "no verbatim evidence quote"
+      ],
+      "narrowed": true
+    },
+    {
+      "candidate": "trace-evidence-excluded-cert-wrong-04-04",
+      "mode": "evidence-excluded",
+      "source_task": "cert-wrong-04",
+      "traces": [
+        "runs/rep2/variant-b",
+        "runs/variant-b"
+      ],
+      "trace_count": 2,
+      "min_traces": 2,
+      "rule": "recurrence >= min_traces distinct recorded run dirs",
+      "source_finding": "cert-wrong-04/f4",
+      "manifest_entry": {
+        "id": "cert-wrong-04/f4",
+        "task": "cert-wrong-04",
+        "axis": "spec",
+        "class": "wrong",
+        "defect": "render_parcel3: uses >= 200 where the spec requires strictly over 200",
+        "file": "src/cache18.py",
+        "keywords_all": [
+          "render_parcel3"
+        ],
+        "keywords_any": [
+          "over",
+          "strictly",
+          ">",
+          "threshold",
+          "boundary"
+        ],
+        "evidence_quote": "return amount >= 200"
+      },
+      "reason_class": "presence",
+      "reasons": [
+        "no line",
+        "no verbatim evidence quote"
+      ],
+      "narrowed": true
+    }
+  ],
+  "note": "Candidates are proposals (framework principle 8): nothing here writes to board/ or any recorded run. Adoption into the board is a human decision."
+}
