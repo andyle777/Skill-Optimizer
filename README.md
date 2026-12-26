@@ -14,6 +14,25 @@ that the ledger cannot support.
 The full framework is in `reforged-framework.md`. This README is the
 short version.
 
+## Current status (27 Dec 2026)
+
+- `main` head: `f89ad278` — the 26 Dec 2026 upgrade (trace-to-eval
+  authorship in `cert-board/trace_eval.py` plus the sealed held-out
+  regression gate in `cert-board/heldout_gate.py`; full record in
+  `UPGRADE-REPORT-2026-12-26.md`).
+- Test suite: **101 / 0** (v3 gate 101/101, rescore-v4 gate parts
+  A-F PASS, bundled example scoring 1.000), run twice for the
+  upgrade with identical results.
+- Certification board: 114 of 344 findings scored (33.1%). The
+  headline paired result stands at +0.0868 (p = 0.1422) — **not
+  significant**, and token savings remain **unproven**. Both
+  figures are stated with their denominators on purpose; see
+  Honest limits.
+- The 122 trace-authored candidate tasks under
+  `cert-board/trace-candidates/` are proposals only, held
+  unadopted at the owner's decision (principle 8 below).
+
+
 ## The eight principles
 
 1. **No anchor, no prune.** Compression is only ever applied to a
