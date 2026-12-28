@@ -16,7 +16,9 @@ short version.
 
 ## Current status (27 Dec 2026)
 
-- `main` head: `f89ad278` — the 26 Dec 2026 upgrade (trace-to-eval
+The `6b23a4ea` follow-up was documentation-only; the held-out and cost claims remain tied to the recorded 26 Dec evidence, not a new benchmark.
+
+- Upgrade evidence commit: `f89ad278` — the 26 Dec 2026 upgrade (trace-to-eval
   authorship in `cert-board/trace_eval.py` plus the sealed held-out
   regression gate in `cert-board/heldout_gate.py`; full record in
   `UPGRADE-REPORT-2026-12-26.md`).
