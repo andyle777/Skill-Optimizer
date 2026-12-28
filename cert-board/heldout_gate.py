@@ -145,6 +145,11 @@ def seal(seed=DEFAULT_SEED, fraction=DEFAULT_FRACTION,
     return body
 
 
+def _valid_digest(value):
+    return (isinstance(value, str) and len(value) == 64
+            and all(c in "0123456789abcdef" for c in value))
+
+
 def load_manifest(manifest_path=DEFAULT_MANIFEST):
     manifest_path = Path(manifest_path)
     if not manifest_path.is_file():
@@ -153,13 +158,30 @@ def load_manifest(manifest_path=DEFAULT_MANIFEST):
     try:
         body = json.loads(manifest_path.read_text(
             encoding="utf-8", errors="replace"))
-    except json.JSONDecodeError as exc:
-        return None, f"seal at {manifest_path} is malformed " \
-                     f"JSON ({exc}) — gate refuses"
-    if not isinstance(body, dict) or "seal" not in body \
-            or "tasks" not in body:
-        return None, f"seal at {manifest_path} lacks the " \
-                     f"expected fields — gate refuses"
+    except (OSError, json.JSONDecodeError) as exc:
+        return None, (f"seal at {manifest_path} is unreadable or "
+                      f"malformed JSON ({exc}) — gate refuses")
+    if not isinstance(body, dict):
+        return None, f"seal at {manifest_path} is not an object — gate refuses"
+    tasks = body.get("tasks")
+    if (not _valid_digest(body.get("seal"))
+            or not _valid_digest(body.get("board_manifest_sha256"))
+            or not isinstance(tasks, dict) or not tasks
+            or any(task not in board_score.TASKS or not _valid_digest(fp)
+                   for task, fp in tasks.items())):
+        return None, (f"seal at {manifest_path} has invalid fingerprints "
+                      f"or unknown tasks — gate refuses")
+    margins = body.get("margins")
+    if not isinstance(margins, dict):
+        return None, f"seal at {manifest_path} lacks margins — gate refuses"
+    for key in ("mean_margin", "task_floor"):
+        value = margins.get(key)
+        if (type(value) not in (int, float) or value < 0
+                or (type(value) is float and not math.isfinite(value))):
+            return None, f"seal at {manifest_path} has invalid {key} — gate refuses"
+    minimum = margins.get("min_paired")
+    if type(minimum) is not int or minimum < 1:
+        return None, f"seal at {manifest_path} has invalid min_paired — gate refuses"
     return body, None
 
 
@@ -169,6 +191,11 @@ def verify(manifest_path=DEFAULT_MANIFEST):
     body, err = load_manifest(manifest_path)
     if err:
         return False, {"error": err}
+    return _verify_manifest(body)
+
+
+def _verify_manifest(body):
+    """Verify the already parsed, validated manifest snapshot."""
     claimed = body["seal"]
     recomputed_body = {k: v for k, v in body.items() if k != "seal"}
     seal_ok = _sha(_canonical(recomputed_body)) == claimed
@@ -189,13 +216,16 @@ def evaluate(baseline_dir, candidate_dir,
     tasks, apply the pre-declared margins. Returns the verdict
     dict (never raises for data-shaped problems; setup failures
     come back as verdict REFUSED/ERROR with the reason named)."""
-    ok, detail = verify(manifest_path)
+    body, err = load_manifest(manifest_path)
+    if err:
+        ok, detail = False, {"error": err}
+    else:
+        ok, detail = _verify_manifest(body)
     if not ok:
         return {"verdict": "REFUSED", "reason":
                 "held-out seal does not verify — the gate does "
                 "not run on ground it cannot fingerprint",
                 "verify": detail}
-    body, _err = load_manifest(manifest_path)
     margins = body["margins"]
     heldout = sorted(body["tasks"])
     findings_in_heldout = sum(
