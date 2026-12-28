@@ -54,6 +54,21 @@ Usage:
 Prints a JSON summary: per-rep axis scores (TP credits / FPs, scored
 with score_v3's matchers), the kept set with vote counts, the abstain
 list, and the aggregated pass's axis score.
+
+Distribution reporting (29 Dec 2026, Google-150 programme B1;
+GOOGLE-BENCHMARK-RATERS-TRADEOFF-2026 — "disagreement is data
+about the item, not noise about the rater"; a majority-vote
+label presents a divided judgment as a single truth): every
+aggregated entry now also carries `vote_share` (votes / reps)
+and `contested` — True when the reps disagreed about the
+identity's presence (votes < reps) or about its class (two or
+more distinct classes filed). main()'s summary lists the
+contested identities under `contested_identities`. Reporting
+only: the kept/abstain rule (strict majority), the class rule
+(modal, ties to earliest rep) and every representative are
+exactly as before, so no recorded figure can move — the v3
+gate's Part C compares kept identities+votes, abstain counts
+and the aggregated score, none of which this touches.
 """
 import json
 import re
@@ -199,6 +214,13 @@ def aggregate(reps, task, axis):
             modal_cls = earliest.get("class")
         rep_filing = min(g["filings"], key=lambda rf: rf[0])[1]
         entry = {"identity": f"{kind}:{key}", "votes": votes, "of_reps": n,
+                 "vote_share": round(votes / n, 3) if n else 0.0,
+                 # Contested (29 Dec 2026, B1): the reps split on
+                 # this item — on its presence (not every rep
+                 # filed it) or on its class (two or more
+                 # distinct classes). The majority verdict above
+                 # stands; the split is reported, not erased.
+                 "contested": votes < n or len(classes) > 1,
                  "class_votes": dict(classes),
                  # D-03 (15 Dec 2026): the representative also carries the
                  # rep filing's line/evidence citation — before this, the
@@ -263,6 +285,11 @@ def main():
         "task": task, "axis": axis, "reps": len(reps),
         "per_rep": per_rep,
         "kept": kept, "abstain": abstain,
+        # The divided items, named (29 Dec 2026, B1): a reader
+        # of the summary can see which identities the reps
+        # split on without diffing the kept/abstain lists.
+        "contested_identities": sorted(
+            e["identity"] for e in kept + abstain if e["contested"]),
         "aggregated": score_axis(agg_filings, task, axis),
     }
     print(json.dumps(result, indent=2))

@@ -68,6 +68,81 @@ dir — so no recorded figure moves.
 from pathlib import Path
 
 
+def _probe_candidate(cand, prompts_resolved):
+    """Classify one candidate path without returning its text:
+    (status, text_or_None). Mirrors resolve_shown_material's
+    P-19 guards exactly — a candidate is usable only as a
+    regular file whose resolved parent is the prompts dir it
+    was built under, read with errors="replace". Statuses:
+    "not_regular" (missing, directory, FIFO — refused before
+    any read), "escapes_prompts_dir" (traversal / subdir /
+    symlink out), "unreadable" (OSError/RuntimeError on the
+    guarded read), "empty" (no non-whitespace content, P-13),
+    "usable"."""
+    try:
+        if not cand.is_file():
+            return "not_regular", None
+        if cand.resolve().parent != prompts_resolved:
+            return "escapes_prompts_dir", None
+        text = cand.read_text(encoding="utf-8", errors="replace")
+    except (OSError, RuntimeError):
+        return "unreadable", None
+    if not text.strip():
+        return "empty", None
+    return "usable", text
+
+
+def explain_resolution(run_dir, task, axis=None):
+    """Sufficient-context feedback for the resolver (29 Dec
+    2026, Google-150 programme B1; GOOGLE-AGENTIC-RAG-
+    SUFFICIENT-CONTEXT-2026 — the checker "doesn't emit a bare
+    'insufficient' verdict — it writes a specific
+    Reason/Feedback log" naming what was found and what is
+    missing). resolve_shown_material's (None, None) outcome
+    told a driver only THAT no material was locatable; a
+    not_verifiable filing's report now also carries this
+    explanation: every candidate path in the fixed search
+    order with its per-candidate status, and the winner when
+    one exists. Pure reporting — the resolution outcome is
+    computed by the same probes in the same order, so a
+    winner here is exactly resolve_shown_material's winner
+    (pinned by test_shown_material.py). Returns
+    {"winner": str|None, "candidates": [{"path", "status"}]}
+    with the winning candidate's status "winner" and any
+    candidates after it "shadowed"."""
+    run_dir = Path(run_dir)
+    names = []
+    if axis:
+        names.append(f"{task}-{axis}.txt")
+    names.append(f"{task}.txt")
+    candidates = []
+    winner = None
+    for base in (run_dir, run_dir.parent):
+        prompts_dir = base / "prompts"
+        try:
+            prompts_resolved = prompts_dir.resolve()
+        except (OSError, RuntimeError):
+            for name in names:
+                candidates.append({"path": str(prompts_dir / name),
+                                   "status": "unreadable"})
+            continue
+        for name in names:
+            cand = prompts_dir / name
+            if winner is not None:
+                candidates.append({"path": str(cand),
+                                   "status": "shadowed"})
+                continue
+            status, _text = _probe_candidate(cand, prompts_resolved)
+            if status == "usable":
+                winner = str(cand)
+                candidates.append({"path": str(cand),
+                                   "status": "winner"})
+            else:
+                candidates.append({"path": str(cand),
+                                   "status": status})
+    return {"winner": winner, "candidates": candidates}
+
+
 def candidate_paths(run_dir, task, axis=None):
     run_dir = Path(run_dir)
     names = []

@@ -53,7 +53,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from check_evidence import filing_problems  # noqa: E402
-from shown_material import resolve_shown_material  # noqa: E402  (P-10)
+from shown_material import (explain_resolution,  # noqa: E402  (B1, 29 Dec 2026)
+                            resolve_shown_material)  # noqa: E402  (P-10)
 import score_v4  # noqa: E402  (for the text anchor relation)
 from verdict_core import (accumulate_credits,  # noqa: E402
                           evaluate_citation)
@@ -92,6 +93,13 @@ def score_run(run_dir, legacy=False):
         # P-10 (round-4 ruling 2a): ONE shared resolver with
         # score_v4 — fixed search order, winning path recorded.
         material, material_source = resolve_shown_material(run_dir, task)
+        # B1 (29 Dec 2026): when no material is locatable, the
+        # per-candidate feedback log is computed once per task
+        # and attached to that task's not_verifiable entries —
+        # the verdict names the specific missing piece (see
+        # shown_material.explain_resolution). Reporting only.
+        material_search = (explain_resolution(run_dir, task)
+                           if material is None else None)
         findings, received, excluded, unanchored_n = [], 0, 0, 0
         thin_n, degenerate_n = 0, 0
         nv_n = 0
@@ -175,7 +183,8 @@ def score_run(run_dir, legacy=False):
                         not_verifiable.append(
                             {"task": task, "defect": f.get("defect"),
                              "class": f.get("class"),
-                             "file": f.get("file")})
+                             "file": f.get("file"),
+                             "material_search": material_search})
                     if problems:
                         unanchored_n += 1
                         unanchored.append({"task": task,

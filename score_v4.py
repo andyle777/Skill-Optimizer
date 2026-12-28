@@ -285,7 +285,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import score_v3 as v3  # noqa: E402  (canonical v3; imported, not edited here)
 from check_evidence import filing_problems  # noqa: E402
-from shown_material import resolve_shown_material  # noqa: E402  (P-10)
+from shown_material import (explain_resolution,  # noqa: E402  (B1, 29 Dec 2026)
+                            resolve_shown_material)  # noqa: E402  (P-10)
 from verdict_core import (AnchorRelation, accumulate_credits,  # noqa: E402
                           evaluate_citation)
 
@@ -342,6 +343,24 @@ def shown_material_source(run_dir, task, axis):
     no candidate exists. Recorded in score_run's output so a
     verdict names the material it was judged against."""
     return _resolve_cached(run_dir, task, axis)[1]
+
+
+_explain_cache = {}
+
+
+def material_search(run_dir, task, axis):
+    """Why the resolver found no material for (task, axis):
+    shown_material.explain_resolution's per-candidate feedback
+    log (29 Dec 2026, B1 — sufficient-context pattern: a
+    not_verifiable verdict names the specific missing piece,
+    not just the bare state). Cached per (run_dir, task, axis)
+    like the resolution itself; attached to not_verifiable
+    filing entries only, so no recorded score or count moves
+    (zero recorded filings sit in that state)."""
+    key = (str(run_dir), task, axis)
+    if key not in _explain_cache:
+        _explain_cache[key] = explain_resolution(run_dir, task, axis)
+    return _explain_cache[key]
 
 
 def _strip_md(s):
@@ -884,7 +903,9 @@ def score_run(run_dir, legacy=False):
                         {"task": task, "axis": axis,
                          "defect": f.get("defect"),
                          "class": f.get("class"),
-                         "file": f.get("file")})
+                         "file": f.get("file"),
+                         "material_search": material_search(
+                             run_dir, task, axis)})
                 for mode_legacy in (False, True):
                     st = stats[mode_legacy]
                     st["received"] += 1
@@ -1108,7 +1129,9 @@ def score_board_run(run_dir, legacy=False):
                     {"task": task, "axis": None,
                      "defect": f.get("defect"),
                      "class": f.get("class"),
-                     "file": f.get("file")})
+                     "file": f.get("file"),
+                     "material_search": material_search(
+                         run_dir, task, None)})
             verdicts.append({"task": task, "defect": f.get("defect"),
                              "anchored": anchored, "reasons": reasons,
                              "phantom_state": pstate,
