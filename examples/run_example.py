@@ -3,8 +3,17 @@
 brief, then score the sample reviewer outputs for task 1 with
 scorer v4 in gate mode.
 
-The pre-flight (check_brief.py) runs FIRST, with its baseline
-PINNED to the copy bundled in this repo
+Three pre-flights run FIRST, before any scoring (29 Dec 2026:
+check_leakage.py and check_usage.py added beside check_brief.py
+— Google-150 supplement S159, MLE-STAR's checker agents): the
+brief's reference integrity (check_brief.py), the candidate
+prompts against held-out scoring material — this task's
+expected.md and the cert board's sealed held-out set
+(check_leakage.py) — and the prompts against the sources
+TASK.md provides for the review (check_usage.py). A candidate
+that leaks or ignores is not scored.
+
+The check_brief pre-flight's baseline is PINNED to the copy bundled in this repo
 (skill/references/smell-baseline.md). Pinning is what makes the
 example self-contained (buffer F-07): check_brief's default
 precedence prefers a live skill's baseline wherever one exists,
@@ -36,13 +45,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import check_brief  # noqa: E402
+import check_leakage  # noqa: E402
+import check_usage  # noqa: E402
 import score_v3  # noqa: E402
 import score_v4  # noqa: E402
 
 TASK = "task-1-builtin-dispatch"
-SAMPLE_RUN = Path(__file__).resolve().parent / TASK / "sample-run"
-BRIEF = (Path(__file__).resolve().parent / TASK / "prompts"
-         / f"{TASK}-standards.txt")
+TASK_DIR = Path(__file__).resolve().parent / TASK
+SAMPLE_RUN = TASK_DIR / "sample-run"
+BRIEF = TASK_DIR / "prompts" / f"{TASK}-standards.txt"
+SPEC_BRIEF = TASK_DIR / "prompts" / f"{TASK}-spec.txt"
 BUNDLED_BASELINE = ROOT / "skill" / "references" / "smell-baseline.md"
 
 
@@ -52,6 +64,31 @@ def main():
     if not check_brief.check(BRIEF, baseline=BUNDLED_BASELINE):
         print("EXAMPLE: FAIL — the bundled brief fails its own "
               "pre-flight against the bundled baseline; not scored.")
+        return 1
+    print("Pre-flight (check_leakage.py, S159): the candidate "
+          "prompts against held-out scoring material (this "
+          "task's expected.md + the cert board's sealed "
+          "held-out set; the task's legitimate material — "
+          "TASK.md, spec, standards, diff — is excluded, since "
+          "a line the reviewer was entitled to see cannot leak):")
+    legit = [(TASK_DIR / name).read_text() for name in
+             ("TASK.md", f"{TASK}.diff")]
+    legit += [(TASK_DIR / "base" / name).read_text() for name in
+              ("spec.md", "CODING_STANDARDS.md")]
+    items = check_leakage.heldout_lines(
+        check_leakage.board_heldout_sources()
+        + [(f"{TASK}/expected.md",
+            (TASK_DIR / "expected.md").read_text())],
+        exclude_texts=legit)
+    if not check_leakage.check([SPEC_BRIEF, BRIEF], items):
+        print("EXAMPLE: FAIL — the bundled prompts leak "
+              "held-out scoring material; not scored.")
+        return 1
+    print("Pre-flight (check_usage.py, S159): the candidate "
+          "prompts against the sources TASK.md provides:")
+    if not check_usage.check([SPEC_BRIEF, BRIEF], TASK_DIR):
+        print("EXAMPLE: FAIL — the bundled prompts ignore a "
+              "provided source; not scored.")
         return 1
     score_v3.ALL_TASKS = [TASK]  # the bundle ships one task; see header
     result = score_v4.score_run(SAMPLE_RUN, legacy=False)
