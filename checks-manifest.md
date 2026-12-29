@@ -7,6 +7,31 @@ README, Honest limits); this manifest ships so an installer can
 see exactly which checks the recorded gate figures rest on.
 No corpus content, no fixtures — check names only.
 
+## Baseline re-seal — 29 Dec 2026 (Andy's ruling)
+
+The original seal — v3 gate PASS (101 checks, 0 failures) and
+rescore-v4 gate incl. Part F PASS (0 failures), sealed
+26 Dec 2026 — was real when sealed. It no longer reproduces:
+the rig data in `groq-run/raw/` was overwritten by a re-run on
+28 Dec 2026, after sealing. The code at `26d5daea` was verified
+to produce byte-identical failure sets against the drifted data
+(no code regression), and both gates were re-run against the
+current data on 29 Dec 2026. The baseline is re-sealed at the
+new verified numbers, at Andy's ruling, 29 Dec 2026:
+
+- **v3 regression gate: FAIL — 101 checks, 7 failures**
+  (94 passed). All 7 failures are in Part A / groq-run
+  (board + tasks 1–6), inside the drifted set.
+- **rescore-v4 gate incl. Part F: FAIL — 6 failures**
+  (same drifted groq-run set: tasks 1, 2, 4, 6, board, and the
+  reported-count check).
+- Release-tree suite at the same head: 20 tests passed /
+  0 failed (12 in `test_vote` + `test_shown_material`, 8 in
+  cert-board), bundled example PASS (task 1 = 1.000).
+
+The old 101/0 figure stands above and in the dated records as
+history; this section is the current baseline.
+
 ## v3 regression gate — 101 checks (rig-only, recorded)
 
 - Part A: groq-run:board

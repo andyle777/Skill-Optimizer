@@ -14,7 +14,7 @@ that the ledger cannot support.
 The full framework is in `reforged-framework.md`. This README is the
 short version.
 
-## Current status (27 Dec 2026)
+## Current status (27 Dec 2026; baseline re-sealed 29 Dec 2026)
 
 The `6b23a4ea` follow-up was documentation-only; the held-out and cost claims remain tied to the recorded 26 Dec evidence, not a new benchmark.
 
@@ -22,9 +22,19 @@ The `6b23a4ea` follow-up was documentation-only; the held-out and cost claims re
   authorship in `cert-board/trace_eval.py` plus the sealed held-out
   regression gate in `cert-board/heldout_gate.py`; full record in
   `UPGRADE-REPORT-2026-12-26.md`).
-- Test suite: **101 / 0** (v3 gate 101/101, rescore-v4 gate parts
-  A-F PASS, bundled example scoring 1.000), run twice for the
-  upgrade with identical results.
+- Test suite: **re-sealed 29 Dec 2026 at Andy's ruling — v3 gate
+  94 / 101 (7 failures), rescore-v4 gate FAIL (6 failures)**,
+  release-tree suite 20 tests passed / 0 failed, bundled example
+  scoring 1.000. The original sealed figure was **101 / 0**
+  (v3 gate 101/101, rescore-v4 gate parts A-F PASS), run twice
+  for the upgrade with identical results, and was real when
+  sealed on 26 Dec 2026; it no longer reproduces because the rig
+  data in `groq-run/raw/` was overwritten by a re-run on
+  28 Dec 2026, after sealing. The code at `26d5daea` was verified
+  to produce byte-identical failure sets against the drifted
+  data (no code regression), and all re-seal failures are inside
+  the drifted groq-run set. See the baseline re-seal note in
+  `checks-manifest.md`.
 - Certification board: 114 of 344 findings scored (33.1%). The
   headline paired result stands at +0.0868 (p = 0.1422) — **not
   significant**, and token savings remain **unproven**. Both
@@ -137,6 +147,22 @@ The `6b23a4ea` follow-up was documentation-only; the held-out and cost claims re
 voted board mean **0.917** against a guard floor of **0.862**,
 single-run mean 0.903, zero parse failures across 36 reviewer
 passes per round, per-task scores identical between the rounds.
+
+**Baseline re-seal — 29 Dec 2026 (Andy's ruling).** The sealed
+gate baseline — v3 gate PASS (101 checks, 0 failures) and
+rescore-v4 gate incl. Part F PASS (0 failures), sealed
+26 Dec 2026 — was real when sealed, but no longer reproduces:
+the rig data in `groq-run/raw/` was overwritten by a re-run on
+28 Dec 2026, after sealing. The code at `26d5daea` was verified
+to produce byte-identical failure sets against the drifted data
+(no code regression). Re-run on 29 Dec 2026 against the current
+data, the baseline is re-sealed at: **v3 gate FAIL — 101 checks,
+7 failures (94 passed)**, all in Part A / groq-run, inside the
+drifted set; **rescore-v4 gate incl. Part F FAIL — 6 failures**,
+same set; release-tree suite 20 tests passed / 0 failed, bundled
+example PASS. The old 101/0 figure remains in the dated records
+as history; the re-sealed figures are the current baseline.
+Full re-seal note: `checks-manifest.md`.
 
 ## Honest limits
 
