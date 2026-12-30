@@ -14,7 +14,7 @@ that the ledger cannot support.
 The full framework is in `reforged-framework.md`. This README is the
 short version.
 
-## Current status (27 Dec 2026; baseline re-sealed 29 Dec 2026)
+## Current status (27 Dec 2026; baseline re-sealed 29 Dec 2026; candidate triage 30 Dec 2026)
 
 The `6b23a4ea` follow-up was documentation-only; the held-out and cost claims remain tied to the recorded 26 Dec evidence, not a new benchmark.
 
@@ -43,6 +43,9 @@ The `6b23a4ea` follow-up was documentation-only; the held-out and cost claims re
 - The 122 trace-authored candidate tasks under
   `cert-board/trace-candidates/` are proposals only, held
   unadopted at the owner's decision (principle 8 below).
+  Triaged 30 Dec 2026: 20 of 122 candidates assessed adoptable
+  (staged only — not adopted), 64 of 122 needs-evidence, and
+  38 of 122 rejected. Nothing has entered the board.
 
 
 ## The eight principles
