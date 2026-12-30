@@ -245,6 +245,16 @@ def aggregate(reps, task, axis):
 
 def main():
     args = sys.argv[1:]
+    # Missing required flags are a clean usage ERROR on stderr
+    # and exit 2, never a traceback — the same P-23 contract the
+    # file-level guards below honour (bare invocation previously
+    # raised an uncaught ValueError from args.index).
+    if ("--task" not in args or "--axis" not in args
+            or args.index("--task") + 1 >= len(args)
+            or args.index("--axis") + 1 >= len(args)):
+        print("usage: vote.py --task <task> --axis <axis> "
+              "[--out <file>] <filings.txt> [...]", file=sys.stderr)
+        return 2
     task = args[args.index("--task") + 1]
     axis = args[args.index("--axis") + 1]
     out = None
